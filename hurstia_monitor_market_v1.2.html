@@ -29,7 +29,7 @@ body{margin:0;background:#1a1a20;font-family:HurstiaJura,system-ui,sans-serif;fo
 .raised{position:relative}
 .raised::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
  background:linear-gradient(180deg,rgba(255,225,140,.20),rgba(90,45,0,.22));
- box-shadow:inset 0 1px 0 rgba(255,235,170,.50),inset 0 -1px 0 rgba(70,35,0,.50)}
+ box-shadow:inset 0 -1px 0 rgba(70,35,0,.50)}
 .row{display:flex;justify-content:space-between;align-items:center}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .tile{padding:9px 12px}
@@ -56,10 +56,27 @@ svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-l
 .rd.on{border-color:var(--accent);background:radial-gradient(var(--accent) 0 38%,transparent 42%)}
 .btn{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:12px;color:var(--accent);font-weight:700;font-size:14px}
 .pr{padding:11px 14px}.pr+.pr{border-top:1px solid var(--sep)}
+.srch{display:flex;align-items:center;gap:8px;padding:9px 12px;color:var(--muted)}
+.cov{font-size:10px;padding:1px 6px;border-radius:8px;border:1px solid var(--accent-line);color:var(--quiet);white-space:nowrap}
+.cov.full{color:var(--accent)}
+.crow{display:flex;justify-content:space-between;align-items:center;padding:9px 14px}
+.crow+.crow{border-top:1px solid var(--sep)}
+.tk{font-weight:700}.nm{font-size:11px;color:var(--muted)}
+.star{color:var(--accent)}
+.back{width:34px;height:34px;border-radius:50%;background:var(--glass);border:1px solid var(--accent-line);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11px;padding:3px 9px;border-radius:12px;border:1px solid var(--accent-line);color:var(--text)}
+.chip.on{background:var(--accent);color:var(--on-accent);font-weight:700;border-color:var(--accent)}
+.ex{font-size:10px;color:var(--muted);padding:1px 7px;border-radius:9px;background:rgba(255,255,255,.05)}
+.nb{font-size:11px;color:var(--muted);line-height:1.35;margin-top:3px}
+.mrow{padding:9px 14px}.mrow+.mrow{border-top:1px solid var(--sep)}
+.mrow b{font-size:16px;font-weight:600}
+.tv{height:110px;border-radius:10px;border:1px dashed var(--accent-line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;margin-top:8px}
+.btnmain{display:block;text-align:center;padding:10px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="note">Hurstia Monitor — экран «Рынок», макет v1.2.5 (17.12.2026), принят за базу. Справа — выбор языка (13 языков). Дизайн как в Terminal: Jura, «стеклянные» карточки с рамкой акцента 1 px (радиус 12), «выпуклый» слой на кнопках, фон-картинка с затемнением (картинка — заглушка из Terminal, будет заменена). Акцент — золото #E3AF35 (вариант B, выбран 17.12 «пока»). Структура — в hurstia_monitor.md §3.1; цифры условные.</div>
+<div class="note">Hurstia Monitor — экран «Рынок», макет v1.2.6 (17.12.2026), принят за базу. Рядом — выбор языка (13 языков), вкладка «Монеты» и карточка монеты; у «выпуклых» кнопок нет светлой линии сверху (как Terminal 1.0.72). Дизайн как в Terminal: Jura, «стеклянные» карточки с рамкой акцента 1 px (радиус 12), «выпуклый» слой на кнопках, фон-картинка с затемнением (картинка — заглушка из Terminal, будет заменена). Акцент — золото #E3AF35 (вариант B, выбран 17.12 «пока»). Структура — в hurstia_monitor.md §3.1; цифры условные.</div>
 
 <div class="pair"><div class="pcol"><div class="cap">Экран «Рынок» (база)</div><div class="phone">
 <div class="scrim"></div>
@@ -132,6 +149,58 @@ svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-l
 </div>
 </div>
 <div class="dim"><div class="dlg"><h4>Язык / Language</h4><div class="li"><span class="rd on"></span>System default</div><div class="li"><span class="rd"></span>English</div><div class="li"><span class="rd"></span>Русский</div><div class="li"><span class="rd"></span>Español</div><div class="li"><span class="rd"></span>Français</div><div class="li"><span class="rd"></span>Türkçe</div><div class="li"><span class="rd"></span>中文</div><div class="li"><span class="rd"></span>Srpski (latinica)</div><div class="li"><span class="rd"></span>Português (Brasil)</div><div class="li"><span class="rd"></span>Tiếng Việt</div><div class="li"><span class="rd"></span>Bahasa Indonesia</div><div class="li"><span class="rd"></span>한국어</div><div class="li"><span class="rd"></span>Українська</div><div class="li"><span class="rd"></span>Deutsch</div><div style="text-align:right"><span class="btn">Отмена</span></div></div></div>
+</div></div>
+<div class="pcol"><div class="cap">Вкладка «Монеты»: поиск (с уровнем покрытия) и «Мои монеты» со строкой «где сейчас».</div>
+<div class="phone"><div class="scrim"></div><div class="col">
+<div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+<div class="head"><div class="word">HURSTIA <span class="sub">Monitor</span></div><div class="date">Монеты</div></div>
+<div class="scroll">
+<div class="card srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span style="color:var(--text)">av</span><span style="margin-left:auto;font-size:11px">тикер или название</span></div>
+<div class="card" style="margin-top:6px"><div class="crow"><div><span class="tk">AVAX</span> <span class="nm">Avalanche</span></div><div style="display:flex;gap:8px;align-items:center"><span class="cov full">полные данные</span><svg viewBox="0 0 24 24" style="color:var(--accent)"><path d="M9 6l6 6-6 6"/></svg></div></div><div class="crow"><div><span class="tk">AAVE</span> <span class="nm">Aave</span></div><div style="display:flex;gap:8px;align-items:center"><span class="cov full">полные данные</span><svg viewBox="0 0 24 24" style="color:var(--accent)"><path d="M9 6l6 6-6 6"/></svg></div></div><div class="crow"><div><span class="tk">AVNT</span> <span class="nm">Avantis</span></div><div style="display:flex;gap:8px;align-items:center"><span class="cov">описание</span><svg viewBox="0 0 24 24" style="color:var(--accent)"><path d="M9 6l6 6-6 6"/></svg></div></div><div class="crow"><div><span class="tk">AVL</span> <span class="nm">Avalon</span></div><div style="display:flex;gap:8px;align-items:center"><span class="cov">только в списке</span><svg viewBox="0 0 24 24" style="color:var(--accent)"><path d="M9 6l6 6-6 6"/></svg></div></div></div>
+<div class="nb" style="padding:4px 4px 0">«Полные данные» — топ-50 по обороту за 30 дней: место, HZ, группа. «Описание» — что за монета. «Только в списке» — торгуется на биржах, данных пока нет.</div>
+<div class="lbl" style="padding:12px 4px 4px">Мои монеты · место в топ-100 · изменение за 7 дн · группа</div>
+<div class="card"><div class="crow"><div><span class="star">★</span> <span class="tk">AVAX</span><div class="nm">группа «L1-платформы»</div></div><div style="display:flex;gap:8px;align-items:center"><span style="color:var(--quiet)">#47 &nbsp;<span style="color:var(--text)">+6</span></span><svg viewBox="0 0 24 24" style="color:var(--accent)"><path d="M9 6l6 6-6 6"/></svg></div></div><div class="crow"><div><span class="star">★</span> <span class="tk">LINK</span><div class="nm">группа «DeFi-ядро»</div></div><div style="display:flex;gap:8px;align-items:center"><span style="color:var(--quiet)">#18 &nbsp;<span style="color:var(--text)">−3</span></span><svg viewBox="0 0 24 24" style="color:var(--accent)"><path d="M9 6l6 6-6 6"/></svg></div></div><div class="crow"><div><span class="star">★</span> <span class="tk">PEPE</span><div class="nm">группа «Мемы»</div></div><div style="display:flex;gap:8px;align-items:center"><span style="color:var(--quiet)">#72 &nbsp;<span style="color:var(--text)">+11</span></span><svg viewBox="0 0 24 24" style="color:var(--accent)"><path d="M9 6l6 6-6 6"/></svg></div></div></div>
+<div class="nb" style="padding:4px 4px 10px">Место — позиция монеты среди 100 крупнейших по силе роста за 28 дней. Это не оценка монеты и не прогноз.</div>
+</div>
+<div class="tabs">
+<div class="tab"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Рынок</div>
+<div class="tab on raised"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1M12 6v2m0 8v2"/></svg>Монеты</div>
+<div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Портфель</div>
+<div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Профиль</div>
+</div>
 </div></div></div>
+<div class="pcol"><div class="cap">Карточка монеты (режим новичка: пояснение под каждым числом). Описание и метки — из образца AVAX 17.12; числа условные.</div>
+<div class="phone"><div class="scrim"></div><div class="col">
+<div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+<div class="head" style="padding-top:10px"><div class="back raised"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></div><div style="text-align:center"><div class="acc" style="font-size:18px;font-weight:700">AVAX</div><div class="nm">Avalanche</div></div><div class="back raised"><span style="font-size:16px">★</span></div></div>
+<div class="scroll">
+<div class="chips" style="justify-content:center;margin-bottom:8px"><span class="ex">Binance</span><span class="ex">Bybit</span><span class="ex">OKX</span><span class="ex">Bitget</span><span class="ex">Hyperliquid</span></div>
+<div class="card" style="padding:10px 14px">
+<div style="font-size:12.5px">Монета Avalanche — платформы первого уровня, где проекты запускают собственные сети. Комиссии и стейкинг; разработчик — Ava Labs.</div>
+<div class="lbl" style="margin:9px 0 5px">С чем связан токен</div>
+<div class="chips"><span class="chip on">Комиссии сети</span><span class="chip">Стейкинг</span><span class="chip">Сжигание или выкуп</span><span class="chip">Активность сети</span></div>
+<div class="nb">Комиссии сети: монетой оплачивают транзакции в её сети.</div>
+</div>
+<div class="card" style="margin-top:8px">
+<div class="mrow"><div class="row"><span class="lbl">Место в топ-100 по моментуму</span><span><b>#47</b> <span style="color:var(--quiet)">+6 за 7 дн</span></span></div><div class="nb">Позиция среди 100 крупнейших монет по росту за 28 дней. +6 — поднялась на 6 мест за неделю.</div></div>
+<div class="mrow"><div class="row"><span class="lbl">HZ · Hurstia Z</span><b>+0.4</b></div><div class="nb">Насколько рост монеты за 28 дней отличается от среднего по топ-100. Около 0 — как рынок.</div></div>
+<div class="mrow"><div class="row"><span class="lbl">Группа на карте</span><span>L1-платформы</span></div><div class="nb">Ходит вместе с SOL, NEAR, SUI. Группы меняются: в среднем живут около двух месяцев.</div></div>
+<div class="mrow"><div class="row"><span class="lbl">Обычный дневной ход</span><b>±4.1%</b></div><div class="nb">Типичное движение за день за 180 дней. Больше, чем у 68% монет топ-100.</div></div>
+</div>
+<div class="card" style="margin-top:8px;padding:10px 14px">
+<div class="lbl">График цены · TradingView</div>
+<div class="tv">виджет TradingView</div>
+</div>
+<div class="btnmain raised">☆ В мои монеты</div>
+<div style="font-size:11px;color:var(--muted);text-align:center;padding:10px 6px 12px">Описание и измерения, не прогноз и не совет. Решения — ваши.</div>
+</div>
+<div class="tabs">
+<div class="tab"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Рынок</div>
+<div class="tab on raised"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1M12 6v2m0 8v2"/></svg>Монеты</div>
+<div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Портфель</div>
+<div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Профиль</div>
+</div>
+</div></div></div>
+</div>
 </body>
 </html>
