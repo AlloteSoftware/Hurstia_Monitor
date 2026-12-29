@@ -111,10 +111,6 @@
                 </LinearLayout>
 
                 <TextView
-                    android:id="@+id/btnMine"
-                    style="@style/MainButton"/>
-
-                <TextView
                     style="@style/Text.Label"
                     android:layout_width="match_parent"
                     android:gravity="center"

@@ -47,15 +47,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 if (now().day == null) {
-                    val day = withContext(Dispatchers.IO) { store.saved(TODAY, Day::parse) }
+                    val day = withContext(Dispatchers.IO) { store.saved(Store.TODAY, Day::parse) }
                     if (day != null) {
                         state.value = now().copy(day = day)
                         week(day, savedOnly = true)
                     }
                 }
-                val day = withContext(Dispatchers.IO) { store.fetch(TODAY, Day::parse) }
+                val day = withContext(Dispatchers.IO) { store.fetch(Store.TODAY, Day::parse) }
                 state.value = now().copy(day = day, problem = null)
                 freshAt = SystemClock.elapsedRealtime()
+                Notices.seen(getApplication(), day)
                 week(day, savedOnly = false)
                 state.value = now().copy(loading = false)
             } catch (e: HttpFail) {
@@ -166,7 +167,6 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private fun now(): MarketState = state.value ?: MarketState()
 
     private companion object {
-        const val TODAY = "/v1/today"
         const val COINS = "/v1/coins"
         const val FRESH_MS = 10 * 60 * 1000L
         val FIRST_DAY: LocalDate = LocalDate.of(2026, 12, 1)       // раньше на сервере файлов нет

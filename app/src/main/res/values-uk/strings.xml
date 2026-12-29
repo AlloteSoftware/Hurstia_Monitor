@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_tag">uk</string>
+    <string name="date_pattern">d MMM</string>
+
+    <string name="tab_market">Ринок</string>
+    <string name="tab_coins">Монети</string>
+    <string name="tab_portfolio">Портфель</string>
+    <string name="tab_profile">Профіль</string>
+
+    <string name="data_for">дані за %1$s</string>
+    <string name="state_loading">Завантаження…</string>
+    <string name="state_offline">Немає зв’язку: показано збережені дані за %1$s</string>
+    <string name="state_offline_empty">Немає зв’язку. Потягніть донизу, щоб повторити.</string>
+    <string name="state_server">Сервер не відповідає: показано збережені дані за %1$s</string>
+    <string name="state_server_empty">Сервер не відповідає. Потягніть донизу, щоб повторити.</string>
+    <string name="state_update">Ця версія вже не вміє читати нові дані. Оновіть застосунок.</string>
+
+    <string name="regime_label">Режим · %1$s</string>
+    <string name="regime_day">день %1$d</string>
+    <string name="threshold">найближчий поріг: %1$s %2$s</string>
+    <string name="threshold_left">залишилося %1$s</string>
+    <string name="momentum_label">Чи працює моментум · тиждень до %1$s</string>
+    <string name="momentum_norm">Сильні проти слабких, зазвичай для режиму %1$s</string>
+    <string name="momentum_no_norm">Сильні монети проти слабких</string>
+    <string name="majors_title">Мейджори · місце за моментумом у топ-100 · зміна за 7 дн</string>
+
+    <string name="ph_trends_diverging">Кожна монета йде своїм шляхом: що у вас у портфелі, важливіше за те, куди йде ринок.</string>
+    <string name="ph_unison_market">Більшість монет рухається разом із ринком: його напрямок важливіший за вибір монет.</string>
+    <string name="ph_mixed">Чіткої картини немає: монети частково йдуть за ринком, частково своїм шляхом.</string>
+    <string name="ph_pending">Підтверджується перехід у %1$s (%2$d/%3$d дн).</string>
+    <string name="ph_breadth_down">За 28 днів більшість монет у мінусі</string>
+    <string name="ph_breadth_balanced">За 28 днів монет, що зростають і падають, приблизно порівну</string>
+    <string name="ph_breadth_up">За 28 днів більшість монет у плюсі</string>
+    <string name="ph_majors_strongest">великі монети серед найсильніших</string>
+    <string name="ph_majors_mid">великі монети в середині списку</string>
+    <string name="ph_majors_lag">великі монети слабші за більшість</string>
+    <string name="ph_move_up">\u0020і за тиждень піднялися</string>
+    <string name="ph_move_down">\u0020і за тиждень опустилися</string>
+    <string name="ph_move_flat">, за тиждень майже без змін</string>
+    <string name="ph_lag_up">, але за тиждень піднялися</string>
+    <string name="ph_lag_down">\u0020і за тиждень опустилися</string>
+
+    <string name="ph_sep">;\u0020</string>
+    <string name="ph_end">.</string>
+
+    <string name="info_regime_title">Режим ринку</string>
+    <string name="info_regime"><b>TRENDS DIVERGING</b> — fission ≥ 0.19 і unison ≤ 0.75: кожна монета йде своїм шляхом.\n\n<b>UNISON MARKET</b> — unison ≥ 0.80: усе рухається разом, вибір окремих монет важить менше.\n\n<b>MIXED</b> — усе, що між.\n\nРежим вмикається за цими порогами і тримається, доки показники не пройдуть другий, м’якший поріг: UNISON MARKET — поки unison ≥ 0.77, TRENDS DIVERGING — поки fission ≥ 0.17 і unison ≤ 0.77. Смуга показує, наскільки близько найближчий із цих порогів.</string>
+    <string name="info_breadth">Частка монет із додатним 28-денним моментумом.</string>
+    <string name="info_fission">Наскільки по-різному монети рухалися за 28 днів: high — ринок розколовся на сильні й слабкі, low — монети рухаються однаково.\n\nНижче 0.14 — low, 0.14–0.24 — near (близько до порогу режиму), від 0.24 — high.</string>
+    <string name="info_unison">Наскільки монети рухаються разом із ринком за останні 28 днів (середня кореляція, від 0 до 1).\n\nНижче 0.70 — low, 0.70–0.80 — near (близько до порогу режиму), від 0.80 — high.</string>
+    <string name="info_breakaway">Наскільки лідери відірвалися від типової монети за 28 днів.\n\nlow — лідери не відриваються, near — звичайний рівень, high — кілька монет побігли далеко вперед. Слово порівнює сьогоднішнє значення з медіаною за останні 365 днів.\n\nЦе опис ринку зараз, а не прогноз.</string>
+    <string name="info_momentum_title">Чи працює моментум</string>
+    <string name="info_momentum">20 найсильніших монет топ-100 (за 28-денним місцем) мінус 20 найслабших: різниця їхньої дохідності за наступні 7 днів. Вище нуля — сильні лишилися сильнішими, нижче нуля — краще йшли слабкі.\n\nПоруч — звичайне значення для поточного режиму. Рахується раз на тиждень, промахи включено.</string>
+    <string name="info_majors_title">Мейджори</string>
+    <string name="info_majors">Місце серед 100 найліквідніших монет за зміною ціни за 28 днів: #1 — найсильніша, #100 — найслабша.\n\nПраворуч — як місце змінилося за 7 днів: +5 — піднялася на п’ять місць, −2 — опустилася на два.\n\nЦе те, де монета зараз, а не прогноз.</string>
+
+    <string name="soon">Незабаром</string>
+    <string name="soon_portfolio">Як ваші монети рухаються разом</string>
+
+    <string name="row_language">Мова / Language</string>
+    <string name="row_about">Про застосунок</string>
+    <string name="lang_system">Як у системі</string>
+    <string name="btn_cancel">Скасувати</string>
+    <string name="about_version">Версія %1$s</string>
+    <string name="disclaimer_short">Алгоритмічні виміри, не прогнози й не фінансова порада. Рішення — ваші.</string>
+    <string name="disclaimer">Hurstia публікує алгоритмічні виміри та статистику, а не прогнози чи торгові рекомендації. Ніщо тут не є фінансовою порадою. Торгові рішення ви ухвалюєте самі. Криптоактиви дуже волатильні.</string>
+
+    <string name="search_hint">тикер або назва</string>
+    <string name="sort_hand">Вручну</string>
+    <string name="hand_hint">Утримуйте плитку й перетягніть її, щоб змінити порядок</string>
+    <string name="pin_add">Закріпити</string>
+    <string name="pin_remove">Відкріпити</string>
+    <string name="sort_launch">Запуск</string>
+    <string name="sort_turnover">Оборот</string>
+    <string name="sort_mine">☆ Мої</string>
+    <string name="mine_empty">Натисніть ☆ біля монети, щоб додати її сюди</string>
+    <string name="not_found">Нічого не знайдено</string>
+    <string name="tap_retry">Натисніть, щоб повторити</string>
+    <string name="mine_add">До моїх монет</string>
+    <string name="mine_remove">Прибрати з моїх монет</string>
+    <string name="mine_need_account">Без акаунта можна позначити одну монету, з безкоштовним акаунтом — 4. BTC і ETH не враховуються. Решту можна дізнатися на сайті.</string>
+    <string name="mine_full">Ліміт вашого тарифу: %1$d (BTC і ETH не враховуються). Щоб додати цю монету, приберіть одну зі своїх. Решту можна дізнатися на сайті.</string>
+    <string name="mine_change">Щоб вибрати іншу монету, приберіть позначену.</string>
+    <string name="mine_confirm">Позначити %1$s? Без акаунта змінити монету можна буде через %2$d години.</string>
+    <string name="mine_wait">Прибрати позначену монету можна через %1$d год %2$d хв.</string>
+    <string name="btn_mark">Позначити</string>
+    <string name="btn_site">На сайт</string>
+    <string name="cd_back">Назад</string>
+    <string name="about_need_token">Опис відкривається після безкоштовної реєстрації: введіть токен із сайту у вкладці «Профіль».</string>
+    <string name="btn_token">Ввести токен</string>
+    <string name="tags_title">З чим пов’язаний токен</string>
+    <string name="sector_born">%1$s · з %2$s року</string>
+    <string name="turnover_place">Місце за оборотом за 30 днів</string>
+    <string name="place_of">%1$d з %2$d</string>
+    <string name="chart_row">Графік ціни на TradingView</string>
+    <string name="coin_disclaimer">Опис, а не прогноз і не порада. Рішення — ваші.</string>
+
+    <string name="token_title">Токен із сайту</string>
+    <string name="token_text">Відкриває описи монет. Реєстрація безкоштовна, токен спрацьовує один раз і діє 10 хвилин.</string>
+    <string name="btn_connect">Підключити пристрій</string>
+    <string name="connecting">Підключаю…</string>
+    <string name="acc_email">Акаунт</string>
+    <string name="acc_tier">Тариф</string>
+    <string name="acc_device">Цей пристрій</string>
+    <string name="acc_left">Нових описів на сьогодні</string>
+    <string name="acc_left_of">%1$d з %2$d</string>
+
+    <string name="err_token">Токен неправильний, уже використаний або старший за 10 хвилин. Отримайте новий на сайті.</string>
+    <string name="err_other">Цей пристрій підключено до іншого акаунта. Відключіть його там на сайті, цей токен ще дійсний.</string>
+    <string name="err_devices">Уже підключено три пристрої. Відключіть зайвий на сайті, цей токен ще дійсний.</string>
+    <string name="err_binds">Забагато нових підключень за 30 днів. Спробуйте пізніше.</string>
+    <string name="err_device">Пристрій не підключено. Введіть новий токен у вкладці «Профіль».</string>
+    <string name="err_limit">Нові описи на сьогодні закінчилися. Ліміт оновиться через %1$d год %2$d хв.</string>
+    <string name="err_wait">Забагато запитів. Повторіть через %1$d с.</string>
+    <string name="err_coin">Опису цієї монети поки немає.</string>
+    <string name="err_server">Сервер не відповідає.</string>
+    <string name="err_offline">Немає зв’язку.</string>
+    <string name="err_key">Телефон не зміг створити захищений ключ.</string>
+    <string name="err_other_code">Щось пішло не так (%1$s).</string>
+
+    <string name="notices_title">Сповіщення</string>
+    <string name="notice_regime">Зміна режиму ринку</string>
+    <string name="notice_regime_text">Перевіряється кілька разів на день, може прийти із запізненням на кілька годин</string>
+    <string name="notices_off">Сповіщення вимкнено в налаштуваннях телефона. Натисніть, щоб відкрити їх.</string>
+
+    <string name="terms_title">Перед початком</string>
+    <string name="terms_text">• Hurstia вимірює ринок. Це не прогнози, не сигнали й не фінансова порада.\n\n• Криптовалюти дуже волатильні: можна втратити всі вкладені гроші. Рішення ви ухвалюєте самі.\n\n• Ми також торгуємо на крипторинку.</string>
+    <string name="terms_agree">Натискаючи «Приймаю», ви погоджуєтеся з <a href="https://hurstia.com/uk/terms">Умовами використання</a> та <a href="https://hurstia.com/uk/privacy">Політикою конфіденційності</a>.</string>
+    <string name="terms_docs"><a href="https://hurstia.com/uk/terms">Умови використання</a>\n\n<a href="https://hurstia.com/uk/privacy">Політика конфіденційності</a></string>
+    <string name="terms_accept">Приймаю</string>
+    <string name="terms_exit">Вийти</string>
+    <string name="row_terms">Умови та конфіденційність</string>
+</resources>

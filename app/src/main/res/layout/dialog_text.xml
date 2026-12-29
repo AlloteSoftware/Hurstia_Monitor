@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/tvDialog"
+        style="@style/Text"
+        android:layout_width="match_parent"
+        android:lineSpacingMultiplier="1.1"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="8dp"
+        android:textColorLink="@color/accent"
+        android:textSize="14sp"/>
+</ScrollView>

@@ -1,7 +1,9 @@
 package com.hurstia.monitor
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import androidx.activity.viewModels
@@ -9,7 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.hurstia.monitor.databinding.ActivityCoinBinding
 import com.hurstia.monitor.databinding.ItemTagBinding
 
-/** Карточка монеты: описание и метки (нужно подключённое устройство), место по обороту, график. */
+/** Карточка монеты: описание и метки (нужно подключённое устройство, кроме Coin.isOpen), место по обороту, ссылка на график. */
 class CoinActivity : AppCompatActivity() {
     private lateinit var b: ActivityCoinBinding
     private lateinit var id: String
@@ -27,39 +29,37 @@ class CoinActivity : AppCompatActivity() {
 
         b.head.tvTitle.text = Coin.plain(id)
         b.head.tvSub.text = intent.getStringExtra(NAME)
-        b.head.btnBack.visibility = View.VISIBLE
-        b.head.btnBack.setOnClickListener { finish() }
-        b.head.btnRight.visibility = View.VISIBLE
-        val click = View.OnClickListener { Mine.toggle(this, id) }
-        b.head.btnRight.setOnClickListener(click)
-        b.btnMine.setOnClickListener(click)
-        listOf(b.head.btnBack, b.head.btnRight, b.btnMine, b.btnToken).forEach { Fmt.press(it, 0.95f) }
-        listOf(b.head.btnBack, b.head.btnRight).forEach { it.foreground = Fmt.raisedFg(this, 17f, line = false) }
-        listOf(b.btnMine, b.btnToken).forEach { it.foreground = Fmt.raisedFg(this, 12f) }
-        Mine.list(this).observe(this) {
-            val on = Mine.has(this, id)
-            Ui.star(b.head.btnRight, on)
-            b.btnMine.setText(if (on) R.string.mine_remove else R.string.mine_add)
-        }
+        Ui.back(this, b.head)
+        b.head.imgStar.visibility = View.VISIBLE
+        b.head.boxTitle.setOnClickListener { Ui.toggleMine(this, id) }       // значок мал, поэтому нажимается весь заголовок
+        listOf(b.head.boxTitle, b.btnToken).forEach { Fmt.press(it, 0.95f) }
+        b.btnToken.foreground = Fmt.raisedFg(this, 12f)
+        val star = { Ui.star(b.head.imgStar, Mine.has(this, id), !Mine.has(this, id) && !Mine.canAdd(this, id)) }
+        Mine.list(this).observe(this) { star() }
+        Account.state.observe(this) { star() }
 
         val rank = intent.getIntExtra(RANK, 0)
         b.rowTurnover.root.visibility = if (rank == 0) View.GONE else View.VISIBLE
         b.rowTurnover.tvInfoName.setText(R.string.turnover_place)
-        b.rowTurnover.tvInfoValue.text = getString(R.string.of_100, rank)
+        b.rowTurnover.tvInfoValue.text = getString(R.string.place_of, rank, maxOf(rank, intent.getIntExtra(TOTAL, 0)))
 
-        // у TradingView нет тикеров иероглифами
-        b.rowChart.root.visibility = if (id.all { it.code < 128 }) View.VISIBLE else View.GONE
+        // график — ссылкой на их сайт: встроенный виджет в приложении с платными тарифами требует отдельного договора
+        val chart = Coin.chartUrl(id, getString(R.string.lang_tag))
+        b.rowChart.root.visibility = if (chart == null) View.GONE else View.VISIBLE
         b.sepChart.visibility = if (rank != 0 && b.rowChart.root.visibility == View.VISIBLE) View.VISIBLE else View.GONE
         b.cardMore.visibility = if (rank == 0 && b.rowChart.root.visibility == View.GONE) View.GONE else View.VISIBLE
         b.rowChart.tvName.setText(R.string.chart_row)
         b.rowChart.tvRowValue.text = ""
-        b.rowChart.root.setOnClickListener { startActivity(ChartActivity.intent(this, id)) }
+        b.rowChart.imgNext.setImageResource(R.drawable.ic_open)
+        b.rowChart.root.setOnClickListener {
+            val page = Uri.parse(chart ?: return@setOnClickListener)
+            try { startActivity(Intent(Intent.ACTION_VIEW, page)) } catch (e: ActivityNotFoundException) { /* нет браузера */ }
+        }
 
         b.btnToken.setOnClickListener {
-            startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.OPEN_PROFILE, true)
-                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+            startActivity(MainActivity.intent(this, MainActivity.PROFILE))
         }
-        b.tvAboutState.setOnClickListener { if (Account.now.bound) load() }
+        b.tvAboutState.setOnClickListener { if (canRead()) load() }
         vm.state.observe(this) { bind(it) }
         Account.state.observe(this) { bind(vm.state.value ?: CoinState()) }
     }
@@ -69,6 +69,8 @@ class CoinActivity : AppCompatActivity() {
         load()
     }
 
+    private fun canRead() = Account.now.bound || Coin.isOpen(id)
+
     private fun load() = vm.load(id, getString(R.string.lang_tag))
 
     private fun bind(s: CoinState) {
@@ -77,13 +79,13 @@ class CoinActivity : AppCompatActivity() {
         val note = when {
             a != null -> null
             s.loading -> getString(R.string.state_loading)
-            !Account.now.bound -> getString(R.string.about_need_token)
+            !canRead() -> getString(R.string.about_need_token)
             s.error != null -> Ui.error(this, s.error) + "\n" + getString(R.string.tap_retry)
             else -> null
         }
         b.tvAboutState.text = note
         b.tvAboutState.visibility = if (note == null) View.GONE else View.VISIBLE
-        b.btnToken.visibility = if (a == null && !s.loading && !Account.now.bound) View.VISIBLE else View.GONE
+        b.btnToken.visibility = if (a == null && !s.loading && !canRead()) View.VISIBLE else View.GONE
         if (a == null) return
 
         b.tvAbout.text = a.text
@@ -101,8 +103,9 @@ class CoinActivity : AppCompatActivity() {
         private const val ID = "id"
         private const val NAME = "name"
         private const val RANK = "rank"
+        private const val TOTAL = "total"
 
-        fun intent(ctx: Context, c: Coin, rank: Int?): Intent =
-            Intent(ctx, CoinActivity::class.java).putExtra(ID, c.id).putExtra(NAME, c.name).putExtra(RANK, rank ?: 0)
+        fun intent(ctx: Context, c: Coin, rank: Int?, total: Int): Intent =
+            Intent(ctx, CoinActivity::class.java).putExtra(ID, c.id).putExtra(NAME, c.name).putExtra(RANK, rank ?: 0).putExtra(TOTAL, total)
     }
 }

@@ -44,7 +44,7 @@ class Day(
     val majors: List<Major>,
     val limits: Limits?,
     val momentum: Momentum?,        // есть только в пакете за воскресенье
-    val turnover: Map<String, Int>, // монета (Coin.plain) → место по обороту за 30 дней, 1…100
+    val turnover: Map<String, Int>, // монета (Coin.plain) → место по обороту за 30 дней среди всех монет
 ) {
     /** Воскресенье, которым кончилась последняя посчитанная неделя. */
     val weekEnd: LocalDate get() = date.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
@@ -91,13 +91,19 @@ class Day(
                 momentum = o.optJSONObject("week")?.optJSONObject("momentum")?.takeIf { !it.isNull("value") }?.let { m ->
                     Momentum(m.getDouble("value"), m.optJSONObject("norm")?.takeIf { !it.isNull("mean") }?.getDouble("mean"))
                 },
-                turnover = o.optJSONObject("universe")?.optJSONArray("coins")?.let { a ->
-                    (0 until a.length()).associate { i ->
-                        val c = a.getJSONObject(i)
-                        Coin.plain(c.getString("symbol")) to c.getInt("turnover_rank")
-                    }
-                } ?: emptyMap(),
+                turnover = o.optJSONObject("universe")?.let { turnover(it) } ?: emptyMap(),
             )
+        }
+
+        /** d30 — все монеты по порядку (пакеты с xpost 1.22.22, сайт 1.50); в прежних есть только первые 100. */
+        private fun turnover(u: JSONObject): Map<String, Int> {
+            val place = LinkedHashMap<String, Int>()
+            val all = u.optJSONObject("turnover")?.optJSONArray("d30")?.strings()
+            all?.forEachIndexed { i, s -> place.putIfAbsent(Coin.plain(s), i + 1) }
+            if (all == null) u.optJSONArray("coins")?.let { a ->
+                for (i in 0 until a.length()) a.getJSONObject(i).let { place[Coin.plain(it.getString("symbol"))] = it.getInt("turnover_rank") }
+            }
+            return place
         }
 
         private fun metric(o: JSONObject) = Metric(o.getDouble("value"), o.str("word"))

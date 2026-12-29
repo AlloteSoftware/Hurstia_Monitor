@@ -14,11 +14,24 @@
     <string name="rank" translatable="false">#%1$d</string>
     <string name="lang_en" translatable="false">English</string>
     <string name="lang_ru" translatable="false">Русский</string>
+    <string name="lang_es" translatable="false">Español</string>
+    <string name="lang_fr" translatable="false">Français</string>
+    <string name="lang_tr" translatable="false">Türkçe</string>
+    <string name="lang_zh" translatable="false">中文</string>
+    <string name="lang_sr" translatable="false">Srpski</string>
+    <string name="lang_pt" translatable="false">Português (Brasil)</string>
+    <string name="lang_vi" translatable="false">Tiếng Việt</string>
+    <string name="lang_id" translatable="false">Bahasa Indonesia</string>
+    <string name="lang_ko" translatable="false">한국어</string>
+    <string name="lang_uk" translatable="false">Українська</string>
+    <string name="lang_de" translatable="false">Deutsch</string>
     <string name="about_copyright" translatable="false">Hurstia by Allote.Software © 2026</string>
     <string name="about_site" translatable="false">hurstia.com</string>
 
     <!-- язык этого файла: по нему пишутся даты -->
     <string name="lang_tag">en</string>
+    <!-- день и месяц; буквы как в java.time.DateTimeFormatter -->
+    <string name="date_pattern">d MMM</string>
 
     <string name="tab_market">Market</string>
     <string name="tab_coins">Coins</string>
@@ -63,6 +76,10 @@
     <string name="ph_lag_up">\u0020and are climbing this week</string>
     <string name="ph_lag_down">\u0020and are slipping this week</string>
 
+    <!-- между частями фразы и в её конце -->
+    <string name="ph_sep">;\u0020</string>
+    <string name="ph_end">.</string>
+
     <!-- Описания по нажатию; тексты из гайда сайта -->
     <string name="info_regime_title">Market regime</string>
     <string name="info_regime"><b>TRENDS DIVERGING</b> — fission ≥ 0.19 and unison ≤ 0.75: coins go their own way.\n\n<b>UNISON MARKET</b> — unison ≥ 0.80: everything moves together, picking individual coins matters less.\n\n<b>MIXED</b> — anything in between.\n\nOnce entered, a regime is kept until the readings pass a second, softer threshold: UNISON MARKET holds while unison ≥ 0.77, TRENDS DIVERGING while fission ≥ 0.17 and unison ≤ 0.77. The bar shows how close the nearest of these thresholds is.</string>
@@ -79,33 +96,42 @@
     <string name="soon_portfolio">How your coins behave together</string>
 
     <string name="row_language">Language</string>
-    <string name="row_not_shown">What we do not show</string>
     <string name="row_about">About</string>
     <string name="lang_system">System default</string>
     <string name="btn_cancel">Cancel</string>
     <string name="about_version">Version %1$s</string>
-    <string name="not_shown"><b>Forecasts and signals.</b> The app describes the market as it is now and does not say what to buy or sell.\n\n<b>A list of leaders.</b> The place describes the past 28 days. A list of the strongest coins would look like advice to buy them.\n\n<b>“This coin is better”.</b> The numbers do not rate coins, they only measure them.</string>
     <string name="disclaimer_short">Algorithmic measurement, not predictions. Not financial advice. Decisions are yours.</string>
     <string name="disclaimer">Hurstia publishes algorithmic measurements and statistics, not predictions or trade recommendations. Nothing here is financial advice. Trading decisions are yours. Crypto assets are highly volatile.</string>
 
     <!-- Монеты -->
     <string name="search_hint">ticker or name</string>
-    <string name="mine_title">My coins</string>
+    <string name="sort_hand">Manual</string>
+    <string name="hand_hint">Hold a tile and drag it to change the order</string>
+    <string name="pin_add">Pin to the top</string>
+    <string name="pin_remove">Unpin</string>
+    <string name="sort_launch">Launch</string>
+    <string name="sort_turnover">Turnover</string>
+    <string name="sort_mine">☆ Mine</string>
     <string name="mine_empty">Tap ☆ next to a coin to add it here</string>
-    <string name="all_coins">All coins · by turnover, then by name</string>
     <string name="not_found">Nothing found</string>
     <string name="tap_retry">Tap to try again</string>
     <string name="mine_add">Add to my coins</string>
     <string name="mine_remove">Remove from my coins</string>
+    <string name="mine_need_account">Without an account you can mark one coin, with a free account 4. BTC and ETH do not count. The rest is on the website.</string>
+    <string name="mine_full">Your plan’s limit: %1$d (BTC and ETH do not count). To add this coin, remove one of yours. The rest is on the website.</string>
+    <string name="mine_change">To choose another coin, remove the one you marked.</string>
+    <string name="mine_confirm">Mark %1$s? Without an account it can be changed after %2$d hours.</string>
+    <string name="mine_wait">The marked coin can be removed in %1$d h %2$d min.</string>
+    <string name="btn_mark">Mark</string>
+    <string name="btn_site">Website</string>
     <string name="cd_back">Back</string>
     <string name="about_need_token">The description opens after a free registration: enter a token from the site in the Profile tab.</string>
     <string name="btn_token">Enter a token</string>
     <string name="tags_title">What the token is tied to</string>
     <string name="sector_born">%1$s · since %2$s</string>
     <string name="turnover_place">Place by 30-day turnover</string>
-    <string name="of_100">%1$d of 100</string>
-    <string name="chart_row">Price chart · TradingView</string>
-    <string name="chart_failed">The chart did not load. Tap to try again.</string>
+    <string name="place_of">%1$d of %2$d</string>
+    <string name="chart_row">Price chart on TradingView</string>
     <string name="coin_disclaimer">A description, not a forecast or advice. Decisions are yours.</string>
 
     <!-- Аккаунт -->
@@ -132,4 +158,20 @@
     <string name="err_offline">No connection.</string>
     <string name="err_key">The phone could not create a protected key.</string>
     <string name="err_other_code">Something went wrong (%1$s).</string>
+
+    <!-- Уведомления -->
+    <string name="notices_title">Notifications</string>
+    <string name="notice_regime">Market regime change</string>
+    <string name="notice_regime_text">Checked a few times a day, may arrive a few hours late</string>
+    <string name="notices_off">Notifications are turned off in the phone settings. Tap to open them.</string>
+    <string name="notice_from_to" translatable="false">%1$s → %2$s</string>
+
+    <!-- Условия: окно первого запуска и строка «Профиля» -->
+    <string name="terms_title">Before you start</string>
+    <string name="terms_text">• Hurstia measures the market. These are not forecasts, signals or financial advice.\n\n• Crypto assets are highly volatile: you can lose all the money you put in. Decisions are yours.\n\n• We also trade on the crypto market.</string>
+    <string name="terms_agree">By tapping “Accept”, you agree to the <a href="https://hurstia.com/terms">Terms of Service</a> and the <a href="https://hurstia.com/privacy">Privacy Policy</a>.</string>
+    <string name="terms_docs"><a href="https://hurstia.com/terms">Terms of Service</a>\n\n<a href="https://hurstia.com/privacy">Privacy Policy</a></string>
+    <string name="terms_accept">Accept</string>
+    <string name="terms_exit">Exit</string>
+    <string name="row_terms">Terms and privacy</string>
 </resources>

@@ -6,12 +6,18 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.InsetDrawable
 import android.graphics.drawable.LayerDrawable
+import android.text.Spanned
+import android.text.method.LinkMovementMethod
+import android.text.style.URLSpan
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
+import com.hurstia.monitor.databinding.DialogGlassBinding
+import com.hurstia.monitor.databinding.DialogTextBinding
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -34,7 +40,10 @@ object Fmt {
 
     /** «27 дек.» на языке текстов приложения (а не телефона: у испанского телефона тексты английские). */
     fun date(ctx: Context, d: LocalDate): String =
-        DateTimeFormatter.ofPattern("d MMM", Locale.forLanguageTag(ctx.getString(R.string.lang_tag))).format(d)
+        DateTimeFormatter.ofPattern(ctx.getString(R.string.date_pattern), locale(ctx.getString(R.string.lang_tag))).format(d)
+
+    /** У «sr» месяцы были бы кириллицей. */
+    private fun locale(tag: String): Locale = Locale.forLanguageTag(if (tag == "sr") "sr-Latn" else tag)
 
     fun dp(ctx: Context, v: Float): Int = (v * ctx.resources.displayMetrics.density).toInt()
 
@@ -74,16 +83,42 @@ object Fmt {
         }
     }
 
-    /** Диалог «стекло» с рамкой, заголовок цветом акцента. Вызывать после show(). */
-    fun glass(d: AlertDialog) {
-        val ctx = d.context
+    /**
+     * Окно «стекло» с рамкой, заголовок цветом акцента, внизу выпуклые кнопки: слева [cancel] (если есть), справа [ok].
+     * [must] — закрыть можно только кнопкой.
+     */
+    fun dialog(ctx: Context, title: Int, body: View, ok: Int = android.R.string.ok, cancel: Int? = null, must: Boolean = false,
+               onCancel: () -> Unit = {}, onOk: () -> Unit = {}) {
+        val b = DialogGlassBinding.inflate(LayoutInflater.from(ctx))
+        b.boxBody.addView(body)
+        val d = AlertDialog.Builder(ctx).setTitle(title).setView(b.root).setCancelable(!must).show()
+        d.setCanceledOnTouchOutside(cancel == null)        // где есть выбор, случайное касание мимо окна его не сбросит
         ContextCompat.getDrawable(ctx, R.drawable.bg_dialog_glass)?.let {
             d.window?.setBackgroundDrawable(InsetDrawable(it, dp(ctx, 16f)))
         }
         d.findViewById<TextView>(androidx.appcompat.R.id.alertTitle)?.setTextColor(ContextCompat.getColor(ctx, R.color.accent))
+        fun button(v: TextView, text: Int?, click: () -> Unit) {
+            v.visibility = if (text == null) View.GONE else View.VISIBLE
+            if (text == null) return
+            v.setText(text)
+            v.foreground = raisedFg(ctx, 12f)
+            press(v, 0.95f)
+            v.setOnClickListener {
+                d.dismiss()
+                click()
+            }
+        }
+        button(b.btnCancel, cancel, onCancel)
+        button(b.btnOk, ok, onOk)
     }
 
-    fun info(ctx: Context, title: Int, text: CharSequence) {
-        glass(AlertDialog.Builder(ctx).setTitle(title).setMessage(text).setPositiveButton(android.R.string.ok, null).show())
+    /** Прокручиваемый текст для окна; ссылки в нём открываются в браузере. */
+    fun textBody(ctx: Context, text: CharSequence): View {
+        val b = DialogTextBinding.inflate(LayoutInflater.from(ctx))
+        b.tvDialog.text = text
+        if (text is Spanned && text.getSpans(0, text.length, URLSpan::class.java).isNotEmpty()) b.tvDialog.movementMethod = LinkMovementMethod.getInstance()
+        return b.root
     }
+
+    fun info(ctx: Context, title: Int, text: CharSequence) = dialog(ctx, title, textBody(ctx, text))
 }

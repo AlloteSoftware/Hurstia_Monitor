@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_tag">fr</string>
+    <string name="date_pattern">d MMM</string>
+
+    <string name="tab_market">Marché</string>
+    <string name="tab_coins">Cryptos</string>
+    <string name="tab_portfolio">Portefeuille</string>
+    <string name="tab_profile">Profil</string>
+
+    <string name="data_for">données du %1$s</string>
+    <string name="state_loading">Chargement…</string>
+    <string name="state_offline">Pas de connexion : données enregistrées du %1$s</string>
+    <string name="state_offline_empty">Pas de connexion. Tirez vers le bas pour réessayer.</string>
+    <string name="state_server">Le serveur ne répond pas : données enregistrées du %1$s</string>
+    <string name="state_server_empty">Le serveur ne répond pas. Tirez vers le bas pour réessayer.</string>
+    <string name="state_update">Cette version ne sait plus lire les nouvelles données. Mettez l’application à jour.</string>
+
+    <string name="regime_label">Régime · %1$s</string>
+    <string name="regime_day">jour %1$d</string>
+    <string name="threshold">seuil le plus proche : %1$s %2$s</string>
+    <string name="threshold_left">encore %1$s</string>
+    <string name="momentum_label">Le momentum fonctionne-t-il ? · semaine jusqu’au %1$s</string>
+    <string name="momentum_norm">Fortes contre faibles, valeur habituelle du régime : %1$s</string>
+    <string name="momentum_no_norm">Cryptos fortes contre faibles</string>
+    <string name="majors_title">Majeures · place par momentum dans le top 100 · variation sur 7 j</string>
+
+    <string name="ph_trends_diverging">Chaque crypto suit son propre chemin : ce que vous détenez compte plus que la direction du marché.</string>
+    <string name="ph_unison_market">La plupart des cryptos suivent le marché : sa direction compte plus que le choix des cryptos.</string>
+    <string name="ph_mixed">Pas de tendance nette : les cryptos suivent en partie le marché, en partie leur propre chemin.</string>
+    <string name="ph_pending">Passage à %1$s en cours de confirmation (%2$d/%3$d jours).</string>
+    <string name="ph_breadth_down">Sur 28 jours, la plupart des cryptos sont en baisse</string>
+    <string name="ph_breadth_balanced">Sur 28 jours, hausses et baisses s’équilibrent à peu près</string>
+    <string name="ph_breadth_up">Sur 28 jours, la plupart des cryptos sont en hausse</string>
+    <string name="ph_majors_strongest">les grandes cryptos sont parmi les plus fortes</string>
+    <string name="ph_majors_mid">les grandes cryptos sont en milieu de classement</string>
+    <string name="ph_majors_lag">les grandes cryptos sont derrière la plupart des autres</string>
+    <string name="ph_move_up">\u0020et ont gagné des places cette semaine</string>
+    <string name="ph_move_down">\u0020et ont perdu des places cette semaine</string>
+    <string name="ph_move_flat">, presque sans changement cette semaine</string>
+    <string name="ph_lag_up">, mais ont gagné des places cette semaine</string>
+    <string name="ph_lag_down">\u0020et ont perdu des places cette semaine</string>
+
+    <string name="ph_sep">\u0020;\u0020</string>
+    <string name="ph_end">.</string>
+
+    <string name="info_regime_title">Régime de marché</string>
+    <string name="info_regime"><b>TRENDS DIVERGING</b> — fission ≥ 0.19 et unison ≤ 0.75 : chacune suit son propre chemin.\n\n<b>UNISON MARKET</b> — unison ≥ 0.80 : tout bouge ensemble, le choix de cryptomonnaies compte moins.\n\n<b>MIXED</b> — entre les deux.\n\nUne fois activé, le régime se maintient jusqu’à ce que les mesures franchissent un second seuil, plus souple : UNISON MARKET tient tant que unison ≥ 0.77, TRENDS DIVERGING tant que fission ≥ 0.17 et unison ≤ 0.77. La barre montre à quel point le seuil le plus proche est près.</string>
+    <string name="info_breadth">Part des cryptomonnaies au momentum 28 jours positif.</string>
+    <string name="info_fission">À quel point les cryptos ont évolué différemment sur 28 jours : high — le marché s\'est scindé entre fortes et faibles, low — les cryptos évoluent de façon semblable.\n\nSous 0.14 : low ; 0.14–0.24 : near, proche d’un seuil de régime ; à partir de 0.24 : high.</string>
+    <string name="info_unison">À quel point elles évoluent avec le marché sur les 28 derniers jours (corrélation moyenne, de 0 à 1).\n\nSous 0.70 : low ; 0.70–0.80 : near, proche d’un seuil de régime ; à partir de 0.80 : high.</string>
+    <string name="info_breakaway">À quel point les leaders se sont détachés de la crypto typique sur 28 jours.\n\nlow : les leaders ne se détachent pas ; near : niveau habituel ; high : quelques cryptos ont pris une grande avance. Le mot compare la valeur du jour à la médiane des 365 derniers jours.\n\nCela décrit le marché maintenant, pas la suite.</string>
+    <string name="info_momentum_title">Le momentum fonctionne-t-il ?</string>
+    <string name="info_momentum">Les 20 cryptos les plus fortes du top 100 (par place à 28 jours) moins les 20 plus faibles : l’écart de leur rendement sur les 7 jours suivants. Au-dessus de zéro, les fortes sont restées plus fortes ; en dessous, les faibles ont fait mieux.\n\nÀ côté figure la valeur habituelle du régime actuel. Calcul une fois par semaine, erreurs incluses.</string>
+    <string name="info_majors_title">Majeures</string>
+    <string name="info_majors">La place parmi les 100 cryptos les plus liquides selon la variation du prix sur 28 jours : #1 est la plus forte, #100 la plus faible.\n\nÀ droite, l’évolution de la place sur 7 jours : +5, cinq places de mieux ; −2, deux de moins.\n\nC’est la position actuelle, pas une prévision.</string>
+
+    <string name="soon">Bientôt</string>
+    <string name="soon_portfolio">Comment vos cryptos évoluent ensemble</string>
+
+    <string name="row_language">Langue / Language</string>
+    <string name="row_about">À propos</string>
+    <string name="lang_system">Comme le système</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="disclaimer_short">Mesures algorithmiques, pas des prévisions ni un conseil financier. Les décisions vous appartiennent.</string>
+    <string name="disclaimer">Hurstia publie des mesures et des statistiques algorithmiques, pas des prévisions ni des recommandations d\'investissement. Rien ici ne constitue un conseil financier. Les décisions de trading vous appartiennent. Les cryptoactifs sont très volatils.</string>
+
+    <string name="search_hint">ticker ou nom</string>
+    <string name="sort_hand">Manuel</string>
+    <string name="hand_hint">Maintenez une tuile appuyée et faites-la glisser pour changer l’ordre</string>
+    <string name="pin_add">Épingler</string>
+    <string name="pin_remove">Détacher</string>
+    <string name="sort_launch">Lancement</string>
+    <string name="sort_turnover">Volume</string>
+    <string name="sort_mine">☆ Les miennes</string>
+    <string name="mine_empty">Touchez ☆ à côté d’une crypto pour l’ajouter ici</string>
+    <string name="not_found">Aucun résultat</string>
+    <string name="tap_retry">Touchez pour réessayer</string>
+    <string name="mine_add">Ajouter à mes cryptos</string>
+    <string name="mine_remove">Retirer de mes cryptos</string>
+    <string name="mine_need_account">Sans compte, vous pouvez marquer une crypto ; avec un compte gratuit, 4. BTC et ETH ne comptent pas. Le reste est sur le site.</string>
+    <string name="mine_full">Limite de votre offre : %1$d (BTC et ETH ne comptent pas). Pour ajouter cette crypto, retirez l’une des vôtres. Le reste est sur le site.</string>
+    <string name="mine_change">Pour en choisir une autre, retirez celle qui est marquée.</string>
+    <string name="mine_confirm">Marquer %1$s ? Sans compte, le changement sera possible dans %2$d heures.</string>
+    <string name="mine_wait">La crypto marquée pourra être retirée dans %1$d h %2$d min.</string>
+    <string name="btn_mark">Marquer</string>
+    <string name="btn_site">Site web</string>
+    <string name="cd_back">Retour</string>
+    <string name="about_need_token">La description s’ouvre après une inscription gratuite : saisissez le jeton du site dans l’onglet « Profil ».</string>
+    <string name="btn_token">Saisir un jeton</string>
+    <string name="tags_title">À quoi le token est lié</string>
+    <string name="sector_born">%1$s · depuis %2$s</string>
+    <string name="turnover_place">Place par volume sur 30 jours</string>
+    <string name="place_of">%1$d sur %2$d</string>
+    <string name="chart_row">Graphique du prix sur TradingView</string>
+    <string name="coin_disclaimer">Une description, pas une prévision ni un conseil. Les décisions vous appartiennent.</string>
+
+    <string name="token_title">Jeton du site</string>
+    <string name="token_text">Ouvre les descriptions des cryptos. L’inscription est gratuite ; le jeton ne sert qu’une fois et dure 10 minutes.</string>
+    <string name="btn_connect">Connecter cet appareil</string>
+    <string name="connecting">Connexion…</string>
+    <string name="acc_email">Compte</string>
+    <string name="acc_tier">Formule</string>
+    <string name="acc_device">Cet appareil</string>
+    <string name="acc_left">Nouvelles descriptions du jour</string>
+    <string name="acc_left_of">%1$d sur %2$d</string>
+
+    <string name="err_token">Le jeton est incorrect, déjà utilisé ou date de plus de 10 minutes. Demandez-en un nouveau sur le site.</string>
+    <string name="err_other">Cet appareil est connecté à un autre compte. Déconnectez-le de ce compte sur le site ; ce jeton reste valable.</string>
+    <string name="err_devices">Trois appareils sont déjà connectés. Déconnectez-en un sur le site ; ce jeton reste valable.</string>
+    <string name="err_binds">Trop de nouvelles connexions en 30 jours. Réessayez plus tard.</string>
+    <string name="err_device">Cet appareil n’est pas connecté. Saisissez un nouveau jeton dans l’onglet « Profil ».</string>
+    <string name="err_limit">La limite de nouvelles descriptions du jour est atteinte. Elle se renouvelle dans %1$d h %2$d min.</string>
+    <string name="err_wait">Trop de demandes. Réessayez dans %1$d s.</string>
+    <string name="err_coin">Il n’y a pas encore de description pour cette crypto.</string>
+    <string name="err_server">Le serveur ne répond pas.</string>
+    <string name="err_offline">Pas de connexion.</string>
+    <string name="err_key">Le téléphone n’a pas pu créer de clé protégée.</string>
+    <string name="err_other_code">Une erreur s’est produite (%1$s).</string>
+
+    <string name="notices_title">Notifications</string>
+    <string name="notice_regime">Changement de régime de marché</string>
+    <string name="notice_regime_text">Vérifié plusieurs fois par jour, peut arriver avec quelques heures de retard</string>
+    <string name="notices_off">Les notifications sont désactivées dans les réglages du téléphone. Touchez pour les ouvrir.</string>
+
+    <string name="terms_title">Avant de commencer</string>
+    <string name="terms_text">• Hurstia mesure le marché. Ce ne sont ni des prévisions, ni des signaux, ni un conseil financier.\n\n• Les cryptoactifs sont très volatils : vous pouvez perdre tout l’argent investi. Les décisions vous appartiennent.\n\n• Nous négocions aussi sur le marché crypto.</string>
+    <string name="terms_agree">En touchant « J’accepte », vous acceptez les <a href="https://hurstia.com/fr/terms">Conditions d’utilisation</a> et la <a href="https://hurstia.com/fr/privacy">Politique de confidentialité</a>.</string>
+    <string name="terms_docs"><a href="https://hurstia.com/fr/terms">Conditions d’utilisation</a>\n\n<a href="https://hurstia.com/fr/privacy">Politique de confidentialité</a></string>
+    <string name="terms_accept">J’accepte</string>
+    <string name="terms_exit">Quitter</string>
+    <string name="row_terms">Conditions et confidentialité</string>
+</resources>

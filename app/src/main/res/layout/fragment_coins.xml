@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- clipToPadding=false и поля у list: поднятая плитка чуть шире и не обрезается по бокам -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/page"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipToPadding="false"
     android:orientation="vertical"
     android:paddingStart="12dp"
     android:paddingTop="8dp"
     android:paddingEnd="12dp"
     android:paddingBottom="8dp">
+
+    <include
+        android:id="@+id/modes"
+        layout="@layout/item_sort"/>
 
     <EditText
         android:id="@+id/etSearch"
@@ -27,12 +33,89 @@
         android:gravity="center"
         android:padding="16dp"/>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/list"
+    <FrameLayout
+        android:id="@+id/boxPins"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="-12dp"
         android:layout_marginTop="8dp"
-        android:background="@drawable/bg_glass_panel"
-        android:overScrollMode="never"
-        android:visibility="gone"/>
+        android:layout_marginEnd="-12dp"
+        android:visibility="gone">
+
+        <com.hurstia.monitor.CoinList
+            android:id="@+id/pins"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"/>
+
+        <TextView
+            android:id="@+id/tvPinsBubble"
+            style="@style/Text"
+            android:layout_gravity="top|end"
+            android:layout_marginEnd="52dp"
+            android:background="@drawable/bg_dialog_glass"
+            android:gravity="center"
+            android:maxLines="1"
+            android:minWidth="52dp"
+            android:minHeight="44dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textColor="@color/accent"
+            android:textSize="18sp"
+            android:visibility="gone"/>
+
+        <com.hurstia.monitor.FastBar
+            android:id="@+id/pinsBar"
+            android:layout_width="34dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:importantForAccessibility="no"/>
+    </FrameLayout>
+
+    <!-- поля списка — место для ползунка у самого края -->
+    <FrameLayout
+        android:id="@+id/boxList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="-12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="-12dp"
+        android:layout_weight="1"
+        android:visibility="gone">
+
+        <com.hurstia.monitor.CoinList
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"/>
+
+        <TextView
+            android:id="@+id/tvBubble"
+            style="@style/Text"
+            android:layout_gravity="top|end"
+            android:layout_marginEnd="52dp"
+            android:background="@drawable/bg_dialog_glass"
+            android:gravity="center"
+            android:maxLines="1"
+            android:minWidth="52dp"
+            android:minHeight="44dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textColor="@color/accent"
+            android:textSize="18sp"
+            android:visibility="gone"/>
+
+        <com.hurstia.monitor.FastBar
+            android:id="@+id/bar"
+            android:layout_width="34dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:importantForAccessibility="no"/>
+    </FrameLayout>
 </LinearLayout>

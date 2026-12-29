@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_tag">de</string>
+    <string name="date_pattern">d. MMM</string>
+
+    <string name="tab_market">Markt</string>
+    <string name="tab_coins">Coins</string>
+    <string name="tab_portfolio">Portfolio</string>
+    <string name="tab_profile">Profil</string>
+
+    <string name="data_for">Daten vom %1$s</string>
+    <string name="state_loading">Wird geladen…</string>
+    <string name="state_offline">Keine Verbindung: gespeicherte Daten vom %1$s</string>
+    <string name="state_offline_empty">Keine Verbindung. Zum Wiederholen nach unten ziehen.</string>
+    <string name="state_server">Der Server antwortet nicht: gespeicherte Daten vom %1$s</string>
+    <string name="state_server_empty">Der Server antwortet nicht. Zum Wiederholen nach unten ziehen.</string>
+    <string name="state_update">Diese Version kann die neuen Daten nicht mehr lesen. Bitte aktualisieren Sie die App.</string>
+
+    <string name="regime_label">Regime · %1$s</string>
+    <string name="regime_day">Tag %1$d</string>
+    <string name="threshold">nächste Schwelle: %1$s %2$s</string>
+    <string name="threshold_left">noch %1$s</string>
+    <string name="momentum_label">Funktioniert Momentum? · Woche bis %1$s</string>
+    <string name="momentum_norm">Starke gegen schwache Coins, im Regime üblich: %1$s</string>
+    <string name="momentum_no_norm">Starke gegen schwache Coins</string>
+    <string name="majors_title">Majors · Momentum-Platz in den Top 100 · Änderung 7 T.</string>
+
+    <string name="ph_trends_diverging">Jeder Coin geht seinen eigenen Weg: Was Sie halten, zählt mehr als die Richtung des Marktes.</string>
+    <string name="ph_unison_market">Die meisten Coins laufen mit dem Markt: Seine Richtung zählt mehr als die Auswahl der Coins.</string>
+    <string name="ph_mixed">Kein klares Muster: Die Coins folgen teils dem Markt, teils gehen sie eigene Wege.</string>
+    <string name="ph_pending">Ein Wechsel zu %1$s wird gerade bestätigt (%2$d/%3$d Tage).</string>
+    <string name="ph_breadth_down">Über 28 Tage sind die meisten Coins im Minus</string>
+    <string name="ph_breadth_balanced">Über 28 Tage halten sich Gewinne und Verluste etwa die Waage</string>
+    <string name="ph_breadth_up">Über 28 Tage sind die meisten Coins im Plus</string>
+    <string name="ph_majors_strongest">die großen Coins gehören zu den stärksten</string>
+    <string name="ph_majors_mid">die großen Coins liegen im Mittelfeld</string>
+    <string name="ph_majors_lag">die großen Coins liegen hinter den meisten anderen</string>
+    <string name="ph_move_up">\u0020und sind diese Woche aufgestiegen</string>
+    <string name="ph_move_down">\u0020und sind diese Woche zurückgefallen</string>
+    <string name="ph_move_flat">, diese Woche kaum verändert</string>
+    <string name="ph_lag_up">, sind diese Woche aber aufgestiegen</string>
+    <string name="ph_lag_down">\u0020und sind diese Woche zurückgefallen</string>
+
+    <string name="ph_sep">;\u0020</string>
+    <string name="ph_end">.</string>
+
+    <string name="info_regime_title">Marktregime</string>
+    <string name="info_regime"><b>TRENDS DIVERGING</b> — fission ≥ 0.19 und unison ≤ 0.75: jeder Coin geht seinen eigenen Weg.\n\n<b>UNISON MARKET</b> — unison ≥ 0.80: alles bewegt sich gemeinsam, die Wahl einzelner Coins zählt weniger.\n\n<b>MIXED</b> — alles dazwischen.\n\nEin einmal begonnenes Regime hält, bis die Werte eine zweite, weichere Schwelle überschreiten: UNISON MARKET, solange unison ≥ 0.77, TRENDS DIVERGING, solange fission ≥ 0.17 und unison ≤ 0.77. Der Balken zeigt, wie nah die nächste dieser Schwellen ist.</string>
+    <string name="info_breadth">Anteil der Coins mit positivem 28-Tage-Momentum.</string>
+    <string name="info_fission">Wie unterschiedlich sich die Coins in 28 Tagen bewegt haben: high — der Markt hat sich in starke und schwache Coins gespalten, low — die Coins bewegen sich ähnlich.\n\nUnter 0.14: low; 0.14–0.24: near, nahe an einer Regime-Schwelle; ab 0.24: high.</string>
+    <string name="info_unison">Wie stark sich die Coins in den letzten 28 Tagen mit dem Markt bewegen (durchschnittliche Korrelation, von 0 bis 1).\n\nUnter 0.70: low; 0.70–0.80: near, nahe an einer Regime-Schwelle; ab 0.80: high.</string>
+    <string name="info_breakaway">Wie weit sich die Spitze in 28 Tagen vom typischen Coin abgesetzt hat.\n\nlow: Die Spitze setzt sich nicht ab; near: übliches Niveau; high: Einige Coins sind weit vorausgelaufen. Das Wort vergleicht den heutigen Wert mit dem Median der letzten 365 Tage.\n\nEs beschreibt den Markt jetzt, nicht was folgt.</string>
+    <string name="info_momentum_title">Funktioniert Momentum?</string>
+    <string name="info_momentum">Die 20 stärksten Top-100-Coins (nach 28-Tage-Platz) minus die 20 schwächsten: der Unterschied ihrer Rendite in den folgenden 7 Tagen. Über null blieben die starken stärker, unter null liefen die schwachen besser.\n\nDaneben steht der übliche Wert für das aktuelle Regime. Wird einmal pro Woche berechnet, Fehltreffer inklusive.</string>
+    <string name="info_majors_title">Majors</string>
+    <string name="info_majors">Der Platz unter den 100 liquidesten Coins nach der Preisänderung über 28 Tage: #1 ist der stärkste, #100 der schwächste.\n\nRechts steht die Änderung des Platzes in 7 Tagen: +5 heißt fünf Plätze höher, −2 zwei Plätze tiefer.\n\nDas ist der jetzige Stand, keine Prognose.</string>
+
+    <string name="soon">Demnächst</string>
+    <string name="soon_portfolio">Wie sich Ihre Coins gemeinsam bewegen</string>
+
+    <string name="row_language">Sprache / Language</string>
+    <string name="row_about">Über die App</string>
+    <string name="lang_system">Wie im System</string>
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="disclaimer_short">Algorithmische Messungen, keine Prognosen und keine Finanzberatung. Entscheidungen treffen Sie selbst.</string>
+    <string name="disclaimer">Hurstia veröffentlicht algorithmische Messungen und Statistiken, keine Prognosen oder Handelsempfehlungen. Nichts hier ist eine Finanzberatung. Handelsentscheidungen treffen Sie selbst. Krypto-Assets sind sehr volatil.</string>
+
+    <string name="search_hint">Ticker oder Name</string>
+    <string name="sort_hand">Manuell</string>
+    <string name="hand_hint">Kachel gedrückt halten und ziehen, um die Reihenfolge zu ändern</string>
+    <string name="pin_add">Anheften</string>
+    <string name="pin_remove">Lösen</string>
+    <string name="sort_launch">Start</string>
+    <string name="sort_turnover">Umsatz</string>
+    <string name="sort_mine">☆ Meine</string>
+    <string name="mine_empty">Tippen Sie auf ☆ neben einem Coin, um ihn hier hinzuzufügen</string>
+    <string name="not_found">Nichts gefunden</string>
+    <string name="tap_retry">Zum Wiederholen tippen</string>
+    <string name="mine_add">Zu meinen Coins hinzufügen</string>
+    <string name="mine_remove">Aus meinen Coins entfernen</string>
+    <string name="mine_need_account">Ohne Konto können Sie einen Coin markieren, mit einem kostenlosen Konto 4. BTC und ETH zählen nicht. Alles Weitere auf der Website.</string>
+    <string name="mine_full">Limit Ihres Tarifs: %1$d (BTC und ETH zählen nicht). Um diesen Coin hinzuzufügen, entfernen Sie einen anderen. Alles Weitere auf der Website.</string>
+    <string name="mine_change">Um einen anderen Coin zu wählen, entfernen Sie den markierten.</string>
+    <string name="mine_confirm">%1$s markieren? Ohne Konto lässt sich der Coin erst nach %2$d Stunden wechseln.</string>
+    <string name="mine_wait">Der markierte Coin lässt sich in %1$d Std. %2$d Min. entfernen.</string>
+    <string name="btn_mark">Markieren</string>
+    <string name="btn_site">Zur Website</string>
+    <string name="cd_back">Zurück</string>
+    <string name="about_need_token">Die Beschreibung öffnet sich nach einer kostenlosen Registrierung: Geben Sie das Token von der Website im Tab „Profil“ ein.</string>
+    <string name="btn_token">Token eingeben</string>
+    <string name="tags_title">Woran der Token hängt</string>
+    <string name="sector_born">%1$s · seit %2$s</string>
+    <string name="turnover_place">Platz nach 30-Tage-Umsatz</string>
+    <string name="place_of">%1$d von %2$d</string>
+    <string name="chart_row">Preischart auf TradingView</string>
+    <string name="coin_disclaimer">Eine Beschreibung, keine Prognose und kein Rat. Entscheidungen treffen Sie selbst.</string>
+
+    <string name="token_title">Token von der Website</string>
+    <string name="token_text">Öffnet die Beschreibungen der Coins. Die Registrierung ist kostenlos; das Token funktioniert nur einmal und gilt 10 Minuten.</string>
+    <string name="btn_connect">Dieses Gerät verbinden</string>
+    <string name="connecting">Wird verbunden…</string>
+    <string name="acc_email">Konto</string>
+    <string name="acc_tier">Tarif</string>
+    <string name="acc_device">Dieses Gerät</string>
+    <string name="acc_left">Neue Beschreibungen heute</string>
+    <string name="acc_left_of">%1$d von %2$d</string>
+
+    <string name="err_token">Das Token ist falsch, bereits benutzt oder älter als 10 Minuten. Fordern Sie auf der Website ein neues an.</string>
+    <string name="err_other">Dieses Gerät ist mit einem anderen Konto verbunden. Trennen Sie es dort auf der Website; dieses Token bleibt gültig.</string>
+    <string name="err_devices">Es sind bereits drei Geräte verbunden. Trennen Sie eines auf der Website; dieses Token bleibt gültig.</string>
+    <string name="err_binds">Zu viele neue Verbindungen in 30 Tagen. Versuchen Sie es später erneut.</string>
+    <string name="err_device">Dieses Gerät ist nicht verbunden. Geben Sie im Tab „Profil“ ein neues Token ein.</string>
+    <string name="err_limit">Das heutige Limit für neue Beschreibungen ist erreicht. Es erneuert sich in %1$d Std. %2$d Min.</string>
+    <string name="err_wait">Zu viele Anfragen. Versuchen Sie es in %1$d s erneut.</string>
+    <string name="err_coin">Für diesen Coin gibt es noch keine Beschreibung.</string>
+    <string name="err_server">Der Server antwortet nicht.</string>
+    <string name="err_offline">Keine Verbindung.</string>
+    <string name="err_key">Das Telefon konnte keinen geschützten Schlüssel erstellen.</string>
+    <string name="err_other_code">Etwas ist schiefgelaufen (%1$s).</string>
+
+    <string name="notices_title">Benachrichtigungen</string>
+    <string name="notice_regime">Wechsel des Marktregimes</string>
+    <string name="notice_regime_text">Wird mehrmals täglich geprüft, kann einige Stunden später ankommen</string>
+    <string name="notices_off">Benachrichtigungen sind in den Telefoneinstellungen ausgeschaltet. Zum Öffnen tippen.</string>
+
+    <string name="terms_title">Bevor Sie beginnen</string>
+    <string name="terms_text">• Hurstia misst den Markt. Das sind keine Prognosen, keine Signale und keine Finanzberatung.\n\n• Krypto-Assets sind sehr volatil: Sie können Ihr gesamtes eingesetztes Geld verlieren. Entscheidungen treffen Sie selbst.\n\n• Auch wir handeln am Kryptomarkt.</string>
+    <string name="terms_agree">Mit „Akzeptieren“ stimmen Sie den <a href="https://hurstia.com/de/terms">Nutzungsbedingungen</a> und der <a href="https://hurstia.com/de/privacy">Datenschutzerklärung</a> zu.</string>
+    <string name="terms_docs"><a href="https://hurstia.com/de/terms">Nutzungsbedingungen</a>\n\n<a href="https://hurstia.com/de/privacy">Datenschutzerklärung</a></string>
+    <string name="terms_accept">Akzeptieren</string>
+    <string name="terms_exit">Beenden</string>
+    <string name="row_terms">Bedingungen und Datenschutz</string>
+</resources>

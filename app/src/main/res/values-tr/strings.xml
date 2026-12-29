@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_tag">tr</string>
+    <string name="date_pattern">d MMM</string>
+
+    <string name="tab_market">Piyasa</string>
+    <string name="tab_coins">Coinler</string>
+    <string name="tab_portfolio">Portföy</string>
+    <string name="tab_profile">Profil</string>
+
+    <string name="data_for">%1$s verileri</string>
+    <string name="state_loading">Yükleniyor…</string>
+    <string name="state_offline">Bağlantı yok: kayıtlı veriler gösteriliyor (%1$s)</string>
+    <string name="state_offline_empty">Bağlantı yok. Yeniden denemek için aşağı çekin.</string>
+    <string name="state_server">Sunucu yanıt vermiyor: kayıtlı veriler gösteriliyor (%1$s)</string>
+    <string name="state_server_empty">Sunucu yanıt vermiyor. Yeniden denemek için aşağı çekin.</string>
+    <string name="state_update">Bu sürüm yeni verileri artık okuyamıyor. Lütfen uygulamayı güncelleyin.</string>
+
+    <string name="regime_label">Rejim · %1$s</string>
+    <string name="regime_day">%1$d. gün</string>
+    <string name="threshold">en yakın eşik: %1$s %2$s</string>
+    <string name="threshold_left">kalan %1$s</string>
+    <string name="momentum_label">Momentum çalışıyor mu? · hafta sonu: %1$s</string>
+    <string name="momentum_norm">Güçlüler ile zayıflar, bu rejimde olağan değer: %1$s</string>
+    <string name="momentum_no_norm">Güçlü coinler ile zayıf coinler</string>
+    <string name="majors_title">Büyükler · ilk 100’de momentum sırası · 7 günlük değişim</string>
+
+    <string name="ph_trends_diverging">Her coin kendi yoluna gidiyor: ne tuttuğunuz, piyasanın yönünden daha önemli.</string>
+    <string name="ph_unison_market">Coinlerin çoğu piyasayla birlikte hareket ediyor: piyasanın yönü, coin seçiminden daha önemli.</string>
+    <string name="ph_mixed">Net bir tablo yok: coinler kısmen piyasayı izliyor, kısmen kendi yoluna gidiyor.</string>
+    <string name="ph_pending">%1$s rejimine geçiş doğrulanıyor (%2$d/%3$d gün).</string>
+    <string name="ph_breadth_down">28 günde coinlerin çoğu düştü</string>
+    <string name="ph_breadth_balanced">28 günde yükselenler ve düşenler kabaca dengede</string>
+    <string name="ph_breadth_up">28 günde coinlerin çoğu yükseldi</string>
+    <string name="ph_majors_strongest">büyük coinler en güçlüler arasında</string>
+    <string name="ph_majors_mid">büyük coinler orta sıralarda</string>
+    <string name="ph_majors_lag">büyük coinler çoğunluğun gerisinde</string>
+    <string name="ph_move_up">\u0020ve bu hafta yükseldi</string>
+    <string name="ph_move_down">\u0020ve bu hafta geriledi</string>
+    <string name="ph_move_flat">, bu hafta neredeyse değişmedi</string>
+    <string name="ph_lag_up">, ama bu hafta yükseldi</string>
+    <string name="ph_lag_down">\u0020ve bu hafta geriledi</string>
+
+    <string name="ph_sep">;\u0020</string>
+    <string name="ph_end">.</string>
+
+    <string name="info_regime_title">Piyasa rejimi</string>
+    <string name="info_regime"><b>TRENDS DIVERGING</b> — fission ≥ 0.19 ve unison ≤ 0.75: coinler kendi yollarına gidiyor.\n\n<b>UNISON MARKET</b> — unison ≥ 0.80: her şey birlikte hareket ediyor, tek tek coin seçmek daha az önemli.\n\n<b>MIXED</b> — aradaki her şey.\n\nBaşlayan rejim, göstergeler ikinci ve daha yumuşak bir eşiği geçene kadar sürer: UNISON MARKET, unison ≥ 0.77 olduğu sürece; TRENDS DIVERGING, fission ≥ 0.17 ve unison ≤ 0.77 olduğu sürece. Çubuk, bu eşiklerden en yakınının ne kadar yakın olduğunu gösterir.</string>
+    <string name="info_breadth">28 günlük momentumu pozitif olan coinlerin payı.</string>
+    <string name="info_fission">Coinlerin 28 günde ne kadar farklı hareket ettiği: high — piyasa güçlüler ve zayıflar olarak bölündü, low — coinler benzer hareket ediyor.\n\n0.14 altı: low; 0.14–0.24: near, rejim eşiğine yakın; 0.24 ve üstü: high.</string>
+    <string name="info_unison">Coinlerin son 28 günde piyasayla ne kadar birlikte hareket ettiği (ortalama korelasyon, 0 ile 1 arası).\n\n0.70 altı: low; 0.70–0.80: near, rejim eşiğine yakın; 0.80 ve üstü: high.</string>
+    <string name="info_breakaway">Liderlerin 28 günde tipik coinden ne kadar uzaklaştığı.\n\nlow: liderler uzaklaşmıyor; near: olağan düzey; high: birkaç coin çok ileri gitti. Kelime, bugünkü değeri son 365 günün medyanıyla karşılaştırır.\n\nPiyasanın şimdiki durumunu anlatır, sonrasını değil.</string>
+    <string name="info_momentum_title">Momentum çalışıyor mu?</string>
+    <string name="info_momentum">İlk 100’ün en güçlü 20 coini (28 günlük sıraya göre) eksi en zayıf 20 coin: sonraki 7 gündeki getirilerinin farkı. Sıfırın üstünde güçlüler daha güçlü kaldı, sıfırın altında zayıflar daha iyi gitti.\n\nYanında mevcut rejimin olağan değeri durur. Haftada bir hesaplanır, ıskalar dahildir.</string>
+    <string name="info_majors_title">Büyükler</string>
+    <string name="info_majors">28 günlük fiyat değişimine göre en likit 100 coin arasındaki sıra: #1 en güçlü, #100 en zayıf.\n\nSağda sıranın 7 günlük değişimi: +5 beş sıra yukarı, −2 iki sıra aşağı.\n\nBu, coinin şu anki yeridir, tahmin değildir.</string>
+
+    <string name="soon">Yakında</string>
+    <string name="soon_portfolio">Coinleriniz birlikte nasıl hareket ediyor</string>
+
+    <string name="row_language">Dil / Language</string>
+    <string name="row_about">Uygulama hakkında</string>
+    <string name="lang_system">Sistemdeki gibi</string>
+    <string name="btn_cancel">Vazgeç</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="disclaimer_short">Algoritmik ölçümdür; tahmin ya da yatırım tavsiyesi değildir. Kararlar size aittir.</string>
+    <string name="disclaimer">Hurstia tahmin ya da işlem tavsiyesi değil, algoritmik ölçüm ve istatistik yayınlar. Buradaki hiçbir şey yatırım tavsiyesi değildir. İşlem kararları size aittir. Kripto varlıklar oldukça oynaktır.</string>
+
+    <string name="search_hint">sembol veya ad</string>
+    <string name="sort_hand">Elle</string>
+    <string name="hand_hint">Sırayı değiştirmek için bir karta basılı tutup sürükleyin</string>
+    <string name="pin_add">Sabitle</string>
+    <string name="pin_remove">Sabitlemeyi kaldır</string>
+    <string name="sort_launch">Çıkış</string>
+    <string name="sort_turnover">Hacim</string>
+    <string name="sort_mine">☆ Benim</string>
+    <string name="mine_empty">Buraya eklemek için coinin yanındaki ☆ simgesine dokunun</string>
+    <string name="not_found">Hiçbir şey bulunamadı</string>
+    <string name="tap_retry">Yeniden denemek için dokunun</string>
+    <string name="mine_add">Coinlerime ekle</string>
+    <string name="mine_remove">Coinlerimden çıkar</string>
+    <string name="mine_need_account">Hesapsız bir coin, ücretsiz hesapla 4 coin işaretleyebilirsiniz. BTC ve ETH sayılmaz. Gerisi sitede.</string>
+    <string name="mine_full">Tarifenizin sınırı: %1$d (BTC ve ETH sayılmaz). Bu coini eklemek için kendi coinlerinizden birini çıkarın. Gerisi sitede.</string>
+    <string name="mine_change">Başka bir coin seçmek için işaretli olanı çıkarın.</string>
+    <string name="mine_confirm">%1$s işaretlensin mi? Hesapsız olarak coin %2$d saat sonra değiştirilebilir.</string>
+    <string name="mine_wait">İşaretli coin %1$d sa %2$d dk sonra çıkarılabilir.</string>
+    <string name="btn_mark">İşaretle</string>
+    <string name="btn_site">Siteye git</string>
+    <string name="cd_back">Geri</string>
+    <string name="about_need_token">Açıklama ücretsiz kayıttan sonra açılır: sitedeki tokenı “Profil” sekmesine girin.</string>
+    <string name="btn_token">Token gir</string>
+    <string name="tags_title">Token neye bağlı</string>
+    <string name="sector_born">%1$s · %2$s yılından beri</string>
+    <string name="turnover_place">30 günlük hacme göre sıra</string>
+    <string name="place_of">%1$d / %2$d</string>
+    <string name="chart_row">TradingView’de fiyat grafiği</string>
+    <string name="coin_disclaimer">Bu bir açıklamadır; tahmin ya da tavsiye değildir. Kararlar size aittir.</string>
+
+    <string name="token_title">Siteden alınan token</string>
+    <string name="token_text">Coin açıklamalarını açar. Kayıt ücretsizdir; token bir kez çalışır ve 10 dakika geçerlidir.</string>
+    <string name="btn_connect">Bu cihazı bağla</string>
+    <string name="connecting">Bağlanıyor…</string>
+    <string name="acc_email">Hesap</string>
+    <string name="acc_tier">Plan</string>
+    <string name="acc_device">Bu cihaz</string>
+    <string name="acc_left">Bugün kalan yeni açıklama</string>
+    <string name="acc_left_of">%1$d / %2$d</string>
+
+    <string name="err_token">Token yanlış, kullanılmış veya 10 dakikadan eski. Siteden yenisini alın.</string>
+    <string name="err_other">Bu cihaz başka bir hesaba bağlı. Sitede o hesaptan bağlantısını kesin; bu token hâlâ geçerli.</string>
+    <string name="err_devices">Zaten üç cihaz bağlı. Sitede birinin bağlantısını kesin; bu token hâlâ geçerli.</string>
+    <string name="err_binds">30 günde çok fazla yeni bağlantı. Daha sonra deneyin.</string>
+    <string name="err_device">Bu cihaz bağlı değil. “Profil” sekmesine yeni bir token girin.</string>
+    <string name="err_limit">Bugünkü yeni açıklama sınırı doldu. %1$d sa %2$d dk sonra yenilenir.</string>
+    <string name="err_wait">Çok fazla istek. %1$d sn sonra yeniden deneyin.</string>
+    <string name="err_coin">Bu coinin açıklaması henüz yok.</string>
+    <string name="err_server">Sunucu yanıt vermiyor.</string>
+    <string name="err_offline">Bağlantı yok.</string>
+    <string name="err_key">Telefon korumalı bir anahtar oluşturamadı.</string>
+    <string name="err_other_code">Bir şeyler ters gitti (%1$s).</string>
+
+    <string name="notices_title">Bildirimler</string>
+    <string name="notice_regime">Piyasa rejimi değişikliği</string>
+    <string name="notice_regime_text">Günde birkaç kez kontrol edilir, birkaç saat gecikebilir</string>
+    <string name="notices_off">Bildirimler telefon ayarlarında kapalı. Açmak için dokunun.</string>
+
+    <string name="terms_title">Başlamadan önce</string>
+    <string name="terms_text">• Hurstia piyasayı ölçer. Bunlar tahmin, sinyal ya da yatırım tavsiyesi değildir.\n\n• Kripto varlıklar çok oynaktır: yatırdığınız paranın tamamını kaybedebilirsiniz. Kararlar size aittir.\n\n• Biz de kripto piyasasında işlem yapıyoruz.</string>
+    <string name="terms_agree">“Kabul ediyorum” düğmesine dokunarak <a href="https://hurstia.com/tr/terms">Kullanım Şartları</a>’nı ve <a href="https://hurstia.com/tr/privacy">Gizlilik Politikası</a>’nı kabul edersiniz.</string>
+    <string name="terms_docs"><a href="https://hurstia.com/tr/terms">Kullanım Şartları</a>\n\n<a href="https://hurstia.com/tr/privacy">Gizlilik Politikası</a></string>
+    <string name="terms_accept">Kabul ediyorum</string>
+    <string name="terms_exit">Çıkış</string>
+    <string name="row_terms">Şartlar ve gizlilik</string>
+</resources>

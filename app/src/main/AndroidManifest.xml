@@ -2,6 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Уведомления и проверка по расписанию: ждать сеть, пережить перезагрузку -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:allowBackup="false"
@@ -27,11 +31,11 @@
         <activity
             android:name=".CoinActivity"
             android:exported="false" />
-        <!-- Поворот без перезагрузки графика -->
-        <activity
-            android:name=".ChartActivity"
-            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
-            android:exported="false" />
+
+        <service
+            android:name=".CheckJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- AppCompat сам запоминает выбранный язык (нужно для Android < 13) -->
         <service

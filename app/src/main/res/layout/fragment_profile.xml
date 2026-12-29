@@ -93,6 +93,34 @@
                         layout="@layout/item_info"/>
             </LinearLayout>
 
+            <!-- Уведомления: строки по списку Notice добавляет ProfileFragment -->
+            <LinearLayout
+                android:id="@+id/boxNotices"
+                style="@style/Card"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp"
+                android:paddingBottom="0dp">
+
+                <TextView
+                    style="@style/Text.Label"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="14dp"
+                    android:text="@string/notices_title"/>
+
+                <TextView
+                    android:id="@+id/tvNoticesOff"
+                    style="@style/Text.Quiet"
+                    android:layout_width="match_parent"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:paddingStart="14dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="8dp"
+                    android:text="@string/notices_off"
+                    android:textColor="@color/accent"
+                    android:visibility="gone"/>
+            </LinearLayout>
+
             <LinearLayout
                 style="@style/Card"
                 android:paddingStart="0dp"
@@ -110,7 +138,7 @@
                     android:background="@color/sep"/>
 
                 <include
-                    android:id="@+id/rowNotShown"
+                    android:id="@+id/rowTerms"
                     layout="@layout/item_row"/>
 
                 <View

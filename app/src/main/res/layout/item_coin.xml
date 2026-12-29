@@ -1,47 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Плитка монеты: слева булавка, справа место по обороту (или дата запуска) и звёздочка. Фон ставит CoinsFragment -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="?android:attr/selectableItemBackground"
-    android:orientation="vertical">
+    android:layout_height="50dp"
+    android:layout_marginBottom="6dp"
+    android:background="@drawable/bg_glass_panel"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="2dp"
+    android:paddingEnd="2dp">
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/sep"/>
+    <ImageButton
+        android:id="@+id/btnPin"
+        android:layout_width="42dp"
+        android:layout_height="44dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/pin_add"
+        android:scaleType="center"
+        android:src="@drawable/ic_pin"
+        android:tint="@color/accent"/>
+
+    <TextView
+        android:id="@+id/tvTicker"
+        style="@style/Text"
+        android:maxLines="1"
+        android:textSize="14sp"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:id="@+id/tvName"
+        style="@style/Text.Label"
+        android:layout_width="0dp"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"/>
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="14dp"
-        android:paddingEnd="4dp">
+        android:id="@+id/boxSide"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:gravity="end"
+        android:orientation="vertical">
 
         <TextView
-            android:id="@+id/tvTicker"
+            android:id="@+id/tvSide"
             style="@style/Text"
             android:maxLines="1"
-            android:textSize="14sp"
-            android:textStyle="bold"/>
+            android:textSize="12sp"/>
 
         <TextView
-            android:id="@+id/tvName"
+            android:id="@+id/tvSideName"
             style="@style/Text.Label"
-            android:layout_width="0dp"
-            android:layout_marginStart="8dp"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="1"/>
-
-        <ImageButton
-            android:id="@+id/btnStar"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/mine_add"
-            android:scaleType="center"
-            android:src="@drawable/ic_star"
-            android:tint="@color/accent"/>
+            android:maxLines="1"
+            android:textSize="10sp"/>
     </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnStar"
+        android:layout_width="42dp"
+        android:layout_height="44dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/mine_add"
+        android:scaleType="center"
+        android:src="@drawable/ic_star"
+        android:tint="@color/accent"/>
 </LinearLayout>

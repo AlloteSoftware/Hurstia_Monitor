@@ -22,8 +22,8 @@ interface Signer {
     fun sign(data: ByteArray): ByteArray
 }
 
-/** Привязка устройства и запросы с подписью (hurstia_monitor.md §3.5). Вызывать не из главного потока. */
-class DeviceApi(private val signer: Signer, private val base: String = "https://hurstia.com") {
+/** Привязка устройства и запросы с подписью; без подписи — только открытые монеты (hurstia_monitor.md §3.5). Вызывать не из главного потока. */
+class DeviceApi(private val signer: Signer, private val base: String = SITE) {
     private val key = b64(signer.spki)
 
     /** Первые 32 знака sha256 открытого ключа: сервер считает так же. */
@@ -38,7 +38,7 @@ class DeviceApi(private val signer: Signer, private val base: String = "https://
         val body = JSONObject().put("token", t).put("name", name.take(60)).put("key", key).put("hw", hw)
             .put("sign", sign("HURSTIA1\nBIND\n$t\n$key\n$hw"))
         try {
-            call("POST", "/v1/device", emptyMap(), body.toString())
+            call(base, "POST", "/v1/device", emptyMap(), body.toString())
         } catch (e: ApiFail) {
             throw e
         } catch (e: IOException) {
@@ -49,12 +49,12 @@ class DeviceApi(private val signer: Signer, private val base: String = "https://
     fun me(): Me = Me.parse(get("/v1/me"))
 
     fun about(coin: String, lang: String): JSONObject =
-        get("/v1/about/" + URLEncoder.encode(coin, "UTF-8").replace("+", "%20") + "?lang=" + lang)
+        get(aboutPath(coin, lang))
 
     private fun get(path: String): JSONObject {
         fun once(): JSONObject {
             val t = (System.currentTimeMillis() / 1000 + clock).toString()
-            return call("GET", path, mapOf("X-Hurstia-Device" to id, "X-Hurstia-Time" to t,
+            return call(base, "GET", path, mapOf("X-Hurstia-Device" to id, "X-Hurstia-Time" to t,
                 "X-Hurstia-Sign" to sign("HURSTIA1\nGET\n$path\n$t\n$id")), null)
         }
         return try {
@@ -70,26 +70,35 @@ class DeviceApi(private val signer: Signer, private val base: String = "https://
 
     private fun b64(b: ByteArray) = Base64.getEncoder().encodeToString(b)
 
-    private fun call(method: String, path: String, headers: Map<String, String>, body: String?): JSONObject {
-        val c = URL(base + path).openConnection() as HttpURLConnection
-        try {
-            c.requestMethod = method
-            c.connectTimeout = 15_000
-            c.readTimeout = 20_000
-            c.useCaches = false
-            headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
-            if (body != null) {
-                c.doOutput = true
-                c.setRequestProperty("Content-Type", "application/json")
-                c.outputStream.use { it.write(body.toByteArray()) }
+    companion object {
+        private const val SITE = "https://hurstia.com"
+
+        /** Описание монеты, открытой всем (Coin.isOpen): без ключа и лимита. */
+        fun openAbout(coin: String, lang: String, base: String = SITE): JSONObject = call(base, "GET", aboutPath(coin, lang), emptyMap(), null)
+
+        private fun aboutPath(coin: String, lang: String) = "/v1/about/" + URLEncoder.encode(coin, "UTF-8").replace("+", "%20") + "?lang=" + lang
+
+        private fun call(base: String, method: String, path: String, headers: Map<String, String>, body: String?): JSONObject {
+            val c = URL(base + path).openConnection() as HttpURLConnection
+            try {
+                c.requestMethod = method
+                c.connectTimeout = 15_000
+                c.readTimeout = 20_000
+                c.useCaches = false
+                headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
+                if (body != null) {
+                    c.doOutput = true
+                    c.setRequestProperty("Content-Type", "application/json")
+                    c.outputStream.use { it.write(body.toByteArray()) }
+                }
+                val code = c.responseCode
+                val text = (if (code < 400) c.inputStream else c.errorStream)?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
+                val o = try { JSONObject(text) } catch (e: JSONException) { throw ApiFail(code, "server", JSONObject()) }
+                if (code != HttpURLConnection.HTTP_OK) throw ApiFail(code, o.optString("error", "server"), o)
+                return o
+            } finally {
+                c.disconnect()
             }
-            val code = c.responseCode
-            val text = (if (code < 400) c.inputStream else c.errorStream)?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
-            val o = try { JSONObject(text) } catch (e: JSONException) { throw ApiFail(code, "server", JSONObject()) }
-            if (code != HttpURLConnection.HTTP_OK) throw ApiFail(code, o.optString("error", "server"), o)
-            return o
-        } finally {
-            c.disconnect()
         }
     }
 }

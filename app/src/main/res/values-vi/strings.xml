@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_tag">vi</string>
+    <string name="date_pattern">d/M</string>
+
+    <string name="tab_market">Thị trường</string>
+    <string name="tab_coins">Coin</string>
+    <string name="tab_portfolio">Danh mục</string>
+    <string name="tab_profile">Hồ sơ</string>
+
+    <string name="data_for">dữ liệu ngày %1$s</string>
+    <string name="state_loading">Đang tải…</string>
+    <string name="state_offline">Không có kết nối: đang hiển thị dữ liệu đã lưu ngày %1$s</string>
+    <string name="state_offline_empty">Không có kết nối. Kéo xuống để thử lại.</string>
+    <string name="state_server">Máy chủ không phản hồi: đang hiển thị dữ liệu đã lưu ngày %1$s</string>
+    <string name="state_server_empty">Máy chủ không phản hồi. Kéo xuống để thử lại.</string>
+    <string name="state_update">Phiên bản này không còn đọc được dữ liệu mới. Vui lòng cập nhật ứng dụng.</string>
+
+    <string name="regime_label">Trạng thái · %1$s</string>
+    <string name="regime_day">ngày thứ %1$d</string>
+    <string name="threshold">ngưỡng gần nhất: %1$s %2$s</string>
+    <string name="threshold_left">còn %1$s</string>
+    <string name="momentum_label">Momentum có hiệu quả không · tuần đến %1$s</string>
+    <string name="momentum_norm">Mạnh so với yếu, mức thông thường của trạng thái: %1$s</string>
+    <string name="momentum_no_norm">Coin mạnh so với coin yếu</string>
+    <string name="majors_title">Coin lớn · hạng momentum trong top 100 · thay đổi 7 ngày</string>
+
+    <string name="ph_trends_diverging">Mỗi coin đi theo hướng riêng: bạn đang giữ coin nào quan trọng hơn hướng đi của thị trường.</string>
+    <string name="ph_unison_market">Phần lớn coin biến động cùng thị trường: hướng của thị trường quan trọng hơn việc chọn coin.</string>
+    <string name="ph_mixed">Chưa có quy luật rõ ràng: các coin một phần theo thị trường, một phần đi hướng riêng.</string>
+    <string name="ph_pending">Đang xác nhận việc chuyển sang %1$s (%2$d/%3$d ngày).</string>
+    <string name="ph_breadth_down">Trong 28 ngày, phần lớn coin giảm</string>
+    <string name="ph_breadth_balanced">Trong 28 ngày, số coin tăng và giảm gần như cân bằng</string>
+    <string name="ph_breadth_up">Trong 28 ngày, phần lớn coin tăng</string>
+    <string name="ph_majors_strongest">các coin lớn nằm trong nhóm mạnh nhất</string>
+    <string name="ph_majors_mid">các coin lớn ở giữa bảng</string>
+    <string name="ph_majors_lag">các coin lớn yếu hơn phần lớn coin khác</string>
+    <string name="ph_move_up">\u0020và tuần này đã tăng hạng</string>
+    <string name="ph_move_down">\u0020và tuần này đã tụt hạng</string>
+    <string name="ph_move_flat">, tuần này hầu như không đổi</string>
+    <string name="ph_lag_up">, nhưng tuần này đã tăng hạng</string>
+    <string name="ph_lag_down">\u0020và tuần này đã tụt hạng</string>
+
+    <string name="ph_sep">;\u0020</string>
+    <string name="ph_end">.</string>
+
+    <string name="info_regime_title">Trạng thái thị trường</string>
+    <string name="info_regime"><b>TRENDS DIVERGING</b> — fission ≥ 0.19 và unison ≤ 0.75: mỗi đồng coin đi theo hướng riêng.\n\n<b>UNISON MARKET</b> — unison ≥ 0.80: mọi thứ biến động cùng nhau, việc chọn từng đồng coin ít quan trọng hơn.\n\n<b>MIXED</b> — mọi trường hợp ở giữa.\n\nKhi đã bắt đầu, trạng thái được giữ cho đến khi chỉ số vượt qua ngưỡng thứ hai, mềm hơn: UNISON MARKET khi unison ≥ 0.77, TRENDS DIVERGING khi fission ≥ 0.17 và unison ≤ 0.77. Thanh hiển thị cho biết ngưỡng gần nhất đang ở gần đến mức nào.</string>
+    <string name="info_breadth">Tỷ lệ đồng coin có momentum 28 ngày dương.</string>
+    <string name="info_fission">Các đồng coin biến động khác nhau đến mức nào trong 28 ngày: high — thị trường tách thành nhóm mạnh và nhóm yếu, low — các coin biến động giống nhau.\n\nDưới 0.14: low; 0.14–0.24: near, gần ngưỡng trạng thái; từ 0.24: high.</string>
+    <string name="info_unison">Mức độ các đồng coin biến động cùng thị trường trong 28 ngày qua (tương quan trung bình, từ 0 đến 1).\n\nDưới 0.70: low; 0.70–0.80: near, gần ngưỡng trạng thái; từ 0.80: high.</string>
+    <string name="info_breakaway">Các coin dẫn đầu đã bứt xa coin điển hình đến mức nào trong 28 ngày.\n\nlow: các coin dẫn đầu không bứt ra; near: mức thông thường; high: một vài coin chạy rất xa phía trước. Từ này so giá trị hôm nay với trung vị của 365 ngày qua.\n\nNó mô tả thị trường lúc này, không phải điều sắp xảy ra.</string>
+    <string name="info_momentum_title">Momentum có hiệu quả không</string>
+    <string name="info_momentum">20 coin mạnh nhất top 100 (theo hạng 28 ngày) trừ 20 coin yếu nhất: chênh lệch lợi suất của chúng trong 7 ngày tiếp theo. Trên 0: coin mạnh vẫn mạnh hơn; dưới 0: coin yếu tốt hơn.\n\nBên cạnh là giá trị thông thường của trạng thái hiện tại. Tính mỗi tuần một lần, gồm cả những lần sai.</string>
+    <string name="info_majors_title">Coin lớn</string>
+    <string name="info_majors">Thứ hạng trong 100 coin có thanh khoản cao nhất theo mức thay đổi giá 28 ngày: #1 là mạnh nhất, #100 là yếu nhất.\n\nBên phải là thay đổi thứ hạng trong 7 ngày: +5 là tăng năm bậc, −2 là giảm hai bậc.\n\nĐây là vị trí hiện tại của coin, không phải dự báo.</string>
+
+    <string name="soon">Sắp có</string>
+    <string name="soon_portfolio">Các coin của bạn biến động cùng nhau ra sao</string>
+
+    <string name="row_language">Ngôn ngữ / Language</string>
+    <string name="row_about">Về ứng dụng</string>
+    <string name="lang_system">Theo hệ thống</string>
+    <string name="btn_cancel">Hủy</string>
+    <string name="about_version">Phiên bản %1$s</string>
+    <string name="disclaimer_short">Số đo bằng thuật toán, không phải dự báo hay lời khuyên tài chính. Quyết định là của bạn.</string>
+    <string name="disclaimer">Hurstia công bố số đo và thống kê bằng thuật toán, không phải dự báo hay khuyến nghị giao dịch. Không có nội dung nào ở đây là lời khuyên tài chính. Quyết định giao dịch là của bạn. Tài sản mã hóa biến động rất mạnh.</string>
+
+    <string name="search_hint">mã hoặc tên</string>
+    <string name="sort_hand">Thủ công</string>
+    <string name="hand_hint">Nhấn giữ một ô và kéo để đổi thứ tự</string>
+    <string name="pin_add">Ghim</string>
+    <string name="pin_remove">Bỏ ghim</string>
+    <string name="sort_launch">Ra mắt</string>
+    <string name="sort_turnover">Khối lượng</string>
+    <string name="sort_mine">☆ Của tôi</string>
+    <string name="mine_empty">Chạm ☆ bên cạnh coin để thêm vào đây</string>
+    <string name="not_found">Không tìm thấy</string>
+    <string name="tap_retry">Chạm để thử lại</string>
+    <string name="mine_add">Thêm vào coin của tôi</string>
+    <string name="mine_remove">Xóa khỏi coin của tôi</string>
+    <string name="mine_need_account">Không có tài khoản, bạn có thể đánh dấu một coin, với tài khoản miễn phí là 4. BTC và ETH không tính. Phần còn lại có trên trang web.</string>
+    <string name="mine_full">Giới hạn gói của bạn: %1$d (không tính BTC và ETH). Để thêm coin này, hãy bỏ một coin của bạn. Phần còn lại có trên trang web.</string>
+    <string name="mine_change">Để chọn coin khác, hãy bỏ coin đã đánh dấu.</string>
+    <string name="mine_confirm">Đánh dấu %1$s? Khi không có tài khoản, chỉ có thể đổi coin sau %2$d giờ.</string>
+    <string name="mine_wait">Có thể bỏ coin đã đánh dấu sau %1$d giờ %2$d phút.</string>
+    <string name="btn_mark">Đánh dấu</string>
+    <string name="btn_site">Trang web</string>
+    <string name="cd_back">Quay lại</string>
+    <string name="about_need_token">Phần mô tả mở ra sau khi đăng ký miễn phí: nhập token từ trang web trong tab “Hồ sơ”.</string>
+    <string name="btn_token">Nhập token</string>
+    <string name="tags_title">Token gắn với điều gì</string>
+    <string name="sector_born">%1$s · từ %2$s</string>
+    <string name="turnover_place">Hạng theo khối lượng 30 ngày</string>
+    <string name="place_of">%1$d trên %2$d</string>
+    <string name="chart_row">Biểu đồ giá trên TradingView</string>
+    <string name="coin_disclaimer">Đây là mô tả, không phải dự báo hay lời khuyên. Quyết định là của bạn.</string>
+
+    <string name="token_title">Token từ trang web</string>
+    <string name="token_text">Mở phần mô tả coin. Đăng ký miễn phí; token chỉ dùng được một lần và có hiệu lực 10 phút.</string>
+    <string name="btn_connect">Kết nối thiết bị này</string>
+    <string name="connecting">Đang kết nối…</string>
+    <string name="acc_email">Tài khoản</string>
+    <string name="acc_tier">Gói</string>
+    <string name="acc_device">Thiết bị này</string>
+    <string name="acc_left">Mô tả mới còn lại hôm nay</string>
+    <string name="acc_left_of">%1$d trên %2$d</string>
+
+    <string name="err_token">Token sai, đã được dùng hoặc quá 10 phút. Hãy lấy token mới trên trang web.</string>
+    <string name="err_other">Thiết bị này đang kết nối với tài khoản khác. Hãy ngắt kết nối ở tài khoản đó trên trang web; token này vẫn còn hiệu lực.</string>
+    <string name="err_devices">Đã có ba thiết bị kết nối. Hãy ngắt một thiết bị trên trang web; token này vẫn còn hiệu lực.</string>
+    <string name="err_binds">Quá nhiều kết nối mới trong 30 ngày. Hãy thử lại sau.</string>
+    <string name="err_device">Thiết bị này chưa được kết nối. Nhập token mới trong tab “Hồ sơ”.</string>
+    <string name="err_limit">Đã hết giới hạn mô tả mới hôm nay. Giới hạn làm mới sau %1$d giờ %2$d phút.</string>
+    <string name="err_wait">Quá nhiều yêu cầu. Thử lại sau %1$d giây.</string>
+    <string name="err_coin">Coin này chưa có mô tả.</string>
+    <string name="err_server">Máy chủ không phản hồi.</string>
+    <string name="err_offline">Không có kết nối.</string>
+    <string name="err_key">Điện thoại không tạo được khóa bảo vệ.</string>
+    <string name="err_other_code">Đã xảy ra lỗi (%1$s).</string>
+
+    <string name="notices_title">Thông báo</string>
+    <string name="notice_regime">Thay đổi trạng thái thị trường</string>
+    <string name="notice_regime_text">Kiểm tra vài lần mỗi ngày, có thể đến muộn vài giờ</string>
+    <string name="notices_off">Thông báo đang tắt trong cài đặt điện thoại. Chạm để mở cài đặt.</string>
+
+    <string name="terms_title">Trước khi bắt đầu</string>
+    <string name="terms_text">• Hurstia đo lường thị trường. Đây không phải dự báo, tín hiệu hay lời khuyên tài chính.\n\n• Tài sản mã hóa biến động rất mạnh: bạn có thể mất toàn bộ số tiền đã bỏ vào. Quyết định là của bạn.\n\n• Chúng tôi cũng giao dịch trên thị trường tiền mã hóa.</string>
+    <string name="terms_agree">Khi chạm “Đồng ý”, bạn chấp nhận <a href="https://hurstia.com/vi/terms">Điều khoản dịch vụ</a> và <a href="https://hurstia.com/vi/privacy">Chính sách quyền riêng tư</a>.</string>
+    <string name="terms_docs"><a href="https://hurstia.com/vi/terms">Điều khoản dịch vụ</a>\n\n<a href="https://hurstia.com/vi/privacy">Chính sách quyền riêng tư</a></string>
+    <string name="terms_accept">Đồng ý</string>
+    <string name="terms_exit">Thoát</string>
+    <string name="row_terms">Điều khoản và quyền riêng tư</string>
+</resources>

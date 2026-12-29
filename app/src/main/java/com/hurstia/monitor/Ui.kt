@@ -1,16 +1,20 @@
 package com.hurstia.monitor
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.graphics.Color
+import android.net.Uri
 import android.view.View
 import android.view.inputmethod.InputMethodManager
-import android.widget.ImageButton
+import android.widget.ImageView
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.hurstia.monitor.databinding.IncludeHeadBinding
 import org.json.JSONException
 import java.io.IOException
 import java.security.GeneralSecurityException
@@ -30,9 +34,64 @@ object Ui {
         }
     }
 
-    fun star(b: ImageButton, on: Boolean) {
+    /** «Назад» у обоих краёв заголовка. */
+    fun back(a: Activity, head: IncludeHeadBinding) = listOf(head.btnBack, head.btnBackRight).forEach {
+        it.visibility = View.VISIBLE
+        it.foreground = Fmt.raisedFg(a, 17f, line = false)
+        it.setOnClickListener { a.finish() }
+        Fmt.press(it, 0.95f)
+    }
+
+    /** [dim] — отметить нельзя, лимит занят: звёздочка тусклая, нажатие объясняет почему. */
+    fun star(b: ImageView, on: Boolean, dim: Boolean) {
         b.setImageResource(if (on) R.drawable.ic_star_on else R.drawable.ic_star)
+        b.imageAlpha = if (dim) 70 else 255
         b.contentDescription = b.context.getString(if (on) R.string.mine_remove else R.string.mine_add)
+    }
+
+    /** Звёздочка. Без аккаунта монета держится сутки, поэтому выбор подтверждается; где нельзя — окно с объяснением. */
+    fun toggleMine(a: Activity, id: String) {
+        val on = Mine.has(a, id)
+        when {
+            Coin.isOpen(id) -> Mine.toggle(a, id)
+            on -> if (Mine.hold(a) == null) Mine.toggle(a, id) else explain(a, R.string.mine_remove)
+            !Mine.canAdd(a, id) -> explain(a, R.string.mine_add)
+            Account.now.bound -> Mine.add(a, id)
+            else -> Fmt.dialog(a, R.string.mine_add, Fmt.textBody(a, a.getString(R.string.mine_confirm, Coin.plain(id), Coin.HOLD_HOURS)),
+                ok = R.string.btn_mark, cancel = R.string.btn_cancel) { if (!Mine.has(a, id) && Mine.canAdd(a, id)) Mine.add(a, id) }
+        }
+    }
+
+    private fun explain(a: Activity, title: Int) {
+        val left = Mine.hold(a)
+        val text = if (Account.now.bound) a.getString(R.string.mine_full, Mine.limit() ?: 0) else
+            (if (left == null) a.getString(R.string.mine_change) else a.getString(R.string.mine_wait, left / 60, left % 60)) +
+                "\n\n" + a.getString(R.string.mine_need_account)
+        Fmt.dialog(a, title, Fmt.textBody(a, text), ok = R.string.btn_site, cancel = R.string.btn_cancel) {
+            val tag = a.getString(R.string.lang_tag)
+            val page = Uri.parse("https://hurstia.com/" + if (tag == "en") "" else "$tag/")
+            try { a.startActivity(Intent(Intent.ACTION_VIEW, page)) } catch (e: ActivityNotFoundException) { /* нет браузера */ }
+        }
+    }
+
+    fun pin(b: ImageView, on: Boolean) {
+        b.setImageResource(if (on) R.drawable.ic_pin_on else R.drawable.ic_pin)
+        b.contentDescription = b.context.getString(if (on) R.string.pin_remove else R.string.pin_add)
+    }
+
+    fun regime(ctx: Context, code: String?): String? = when (code) {
+        "trends_diverging" -> ctx.getString(R.string.regime_trends_diverging)
+        "unison_market" -> ctx.getString(R.string.regime_unison_market)
+        "mixed" -> ctx.getString(R.string.regime_mixed)
+        else -> null
+    }
+
+    /** Что режим значит, одной фразой. */
+    fun regimePhrase(code: String?): Int? = when (code) {
+        "trends_diverging" -> R.string.ph_trends_diverging
+        "unison_market" -> R.string.ph_unison_market
+        "mixed" -> R.string.ph_mixed
+        else -> null
     }
 
     fun hideKeyboard(a: Activity) {

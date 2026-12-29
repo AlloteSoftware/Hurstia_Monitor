@@ -71,12 +71,17 @@ class Store(private val dir: File, private val base: String = "https://hurstia.c
     private fun write(path: String, etag: String, body: String) {
         val f = file(path)
         val tmp = File(dir, f.name + ".tmp")
-        try {
+        synchronized(lock) { try {
             dir.mkdirs()
             tmp.writeText(etag + "\n" + body)
             if (!tmp.renameTo(f)) tmp.delete()
         } catch (e: IOException) {
             tmp.delete()
-        }
+        } }
+    }
+
+    companion object {
+        const val TODAY = "/v1/today"
+        private val lock = Any()        // экран и проверка для уведомлений могут писать один файл
     }
 }

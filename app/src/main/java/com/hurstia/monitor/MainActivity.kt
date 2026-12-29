@@ -1,5 +1,6 @@
 package com.hurstia.monitor
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
@@ -37,12 +38,15 @@ class MainActivity : AppCompatActivity() {
             t.setOnClickListener { show(i) }
         }
         vm.market.observe(this) { head() }
-        show(savedInstanceState?.getInt(KEY_TAB) ?: if (intent.getBooleanExtra(OPEN_PROFILE, false)) PROFILE else MARKET)
+        show(savedInstanceState?.getInt(KEY_TAB) ?: intent.getIntExtra(OPEN, MARKET))
+        Lang.remember(this)
+        Notices.schedule(this)
+        Terms.ask(this)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (intent.getBooleanExtra(OPEN_PROFILE, false)) show(PROFILE)       // из карточки монеты: «Ввести токен»
+        if (intent.hasExtra(OPEN)) show(intent.getIntExtra(OPEN, MARKET))
     }
 
     override fun onResume() {
@@ -94,10 +98,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
-        const val OPEN_PROFILE = "profile"
+        const val MARKET = 0
+        const val COINS = 1
+        const val PROFILE = 3
+        private const val OPEN = "open"
         private const val KEY_TAB = "tab"
-        private const val MARKET = 0
-        private const val COINS = 1
-        private const val PROFILE = 3
+
+        /** Открыть вкладку в уже запущенном приложении или запустить его на ней: из карточки монеты, из уведомления. */
+        fun intent(ctx: Context, tab: Int): Intent = Intent(ctx, MainActivity::class.java).putExtra(OPEN, tab)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     }
 }

@@ -61,8 +61,10 @@ object Account {
         }
     }
 
-    fun fetchAbout(coin: String, lang: String): About = signed { api ->
-        val o = api.about(coin, lang)
+    /** Открытые монеты — без подписи: ключ не нужен, лимит не тратится. */
+    fun fetchAbout(coin: String, lang: String): About {
+        val open = Coin.isOpen(coin)
+        val o = if (open) DeviceApi.openAbout(coin, lang) else signed { it.about(coin, lang) }
         val a = About.parse(o)
         val f = file(coin, lang)
         val tmp = File(f.path + ".tmp")
@@ -73,8 +75,8 @@ object Account {
         } catch (e: IOException) {
             tmp.delete()                    // нет места — покажем без сохранения
         }
-        now.me?.let { set(AccountState(true, it.withLeft(a.left))) }
-        a
+        if (!open) now.me?.let { set(AccountState(true, it.withLeft(a.left))) }
+        return a
     }
 
     private fun <T> signed(run: (DeviceApi) -> T): T = try {

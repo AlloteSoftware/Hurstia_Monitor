@@ -23,6 +23,11 @@ class DayTest {
 
     private val lim = Limits(0.19, 0.17, 0.75, 0.80, 0.77)
 
+    @Test fun turnoverOfAllCoins() {
+        val d = Day.parse(sunday.replace("\"universe\":{", "\"universe\":{\"turnover\":{\"d30\":[\"BTC\",\"SCR\",\"1000BONK\",\"BONK\"]},"))
+        assertEquals(mapOf("BTC" to 1, "SCR" to 2, "BONK" to 3), d.turnover)          // полный список главнее первых 100
+    }
+
     @Test fun parsesSunday() {
         val d = Day.parse(sunday)
         assertEquals(LocalDate.of(2026, 12, 27), d.date)
@@ -63,5 +68,13 @@ class DayTest {
         assertFalse(toTrends.isUnison)
         assertEquals(0.005, toTrends.left, 1e-9)
         assertNull(Day.nearest("warming_up", 0.1, 0.1, lim))
+    }
+
+    @Test fun regimeChangeIsNoticedOnce() {
+        val d = Day.parse(sunday)
+        assertFalse(Notices.regimeChanged(null, null, d))                               // первый запуск — точка отсчёта
+        assertFalse(Notices.regimeChanged("trends_diverging", "2026-12-20", d))
+        assertTrue(Notices.regimeChanged("mixed", "2026-12-20", d))
+        assertFalse(Notices.regimeChanged("mixed", "2026-12-27", d))                    // этот день уже видели
     }
 }

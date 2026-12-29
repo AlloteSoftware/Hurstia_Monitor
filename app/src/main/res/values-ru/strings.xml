@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="lang_tag">ru</string>
+    <string name="date_pattern">d MMM</string>
 
     <string name="tab_market">Рынок</string>
     <string name="tab_coins">Монеты</string>
@@ -40,6 +41,9 @@
     <string name="ph_lag_up">, но за неделю поднялись</string>
     <string name="ph_lag_down">\u0020и за неделю опустились</string>
 
+    <string name="ph_sep">;\u0020</string>
+    <string name="ph_end">.</string>
+
     <string name="info_regime_title">Режим рынка</string>
     <string name="info_regime"><b>TRENDS DIVERGING</b> — fission ≥ 0.19 и unison ≤ 0.75: монеты идут каждая своим путём.\n\n<b>UNISON MARKET</b> — unison ≥ 0.80: всё ходит вместе, выбор отдельных монет значит меньше.\n\n<b>MIXED</b> — всё, что между.\n\nРежим включается по этим порогам и держится, пока показатели не пройдут второй, более мягкий порог: UNISON MARKET — пока unison ≥ 0.77, TRENDS DIVERGING — пока fission ≥ 0.17 и unison ≤ 0.77. Полоса показывает, насколько близко ближайший из этих порогов.</string>
     <string name="info_breadth">Доля монет с положительным 28-дневным моментумом.</string>
@@ -55,32 +59,41 @@
     <string name="soon_portfolio">Как ваши монеты ходят вместе</string>
 
     <string name="row_language">Язык / Language</string>
-    <string name="row_not_shown">Чего мы не показываем</string>
     <string name="row_about">О приложении</string>
     <string name="lang_system">Как в системе</string>
     <string name="btn_cancel">Отмена</string>
     <string name="about_version">Версия %1$s</string>
-    <string name="not_shown"><b>Прогнозы и сигналы.</b> Приложение описывает рынок таким, какой он сейчас, и не говорит, что купить или продать.\n\n<b>Список лидеров.</b> Место описывает прошедшие 28 дней. Список самых сильных монет выглядел бы советом их купить.\n\n<b>«Эта монета лучше».</b> Числа не оценивают монеты, а только измеряют.</string>
     <string name="disclaimer_short">Алгоритмические измерения, не прогнозы и не финансовый совет. Решения — ваши.</string>
     <string name="disclaimer">Hurstia публикует алгоритмические измерения и статистику, а не прогнозы или торговые рекомендации. Ничто здесь не является финансовым советом. Торговые решения вы принимаете сами. Криптоактивы очень волатильны.</string>
 
     <string name="search_hint">тикер или название</string>
-    <string name="mine_title">Мои монеты</string>
+    <string name="sort_hand">Вручную</string>
+    <string name="hand_hint">Удерживайте плитку и ведите её, чтобы изменить порядок</string>
+    <string name="pin_add">Закрепить наверху</string>
+    <string name="pin_remove">Открепить</string>
+    <string name="sort_launch">Запуск</string>
+    <string name="sort_turnover">Оборот</string>
+    <string name="sort_mine">☆ Мои</string>
     <string name="mine_empty">Нажмите ☆ у монеты, чтобы добавить её сюда</string>
-    <string name="all_coins">Все монеты · по обороту, дальше по алфавиту</string>
     <string name="not_found">Ничего не нашлось</string>
     <string name="tap_retry">Нажмите, чтобы повторить</string>
     <string name="mine_add">В мои монеты</string>
     <string name="mine_remove">Убрать из моих монет</string>
+    <string name="mine_need_account">Без аккаунта можно отметить одну монету, с бесплатным аккаунтом — 4. BTC и ETH не в счёт. Остальное можно узнать на сайте.</string>
+    <string name="mine_full">Лимит вашего тарифа: %1$d (BTC и ETH не в счёт). Чтобы добавить эту монету, уберите одну из своих. Остальное можно узнать на сайте.</string>
+    <string name="mine_change">Чтобы выбрать другую монету, уберите отмеченную.</string>
+    <string name="mine_confirm">Отметить %1$s? Без аккаунта сменить монету можно будет через %2$d часа.</string>
+    <string name="mine_wait">Снять отмеченную монету можно через %1$d ч %2$d мин.</string>
+    <string name="btn_mark">Отметить</string>
+    <string name="btn_site">На сайт</string>
     <string name="cd_back">Назад</string>
     <string name="about_need_token">Описание открывается после бесплатной регистрации: введите токен с сайта во вкладке «Профиль».</string>
     <string name="btn_token">Ввести токен</string>
     <string name="tags_title">С чем связан токен</string>
     <string name="sector_born">%1$s · с %2$s года</string>
     <string name="turnover_place">Место по обороту за 30 дней</string>
-    <string name="of_100">%1$d из 100</string>
-    <string name="chart_row">График цены · TradingView</string>
-    <string name="chart_failed">График не загрузился. Нажмите, чтобы повторить.</string>
+    <string name="place_of">%1$d из %2$d</string>
+    <string name="chart_row">График цены на TradingView</string>
     <string name="coin_disclaimer">Описание, а не прогноз и не совет. Решения — ваши.</string>
 
     <string name="token_title">Токен с сайта</string>
@@ -105,4 +118,17 @@
     <string name="err_offline">Нет связи.</string>
     <string name="err_key">Телефон не смог создать защищённый ключ.</string>
     <string name="err_other_code">Что-то пошло не так (%1$s).</string>
+
+    <string name="notices_title">Уведомления</string>
+    <string name="notice_regime">Смена режима рынка</string>
+    <string name="notice_regime_text">Проверяется несколько раз в день, может прийти с опозданием на несколько часов</string>
+    <string name="notices_off">Уведомления выключены в настройках телефона. Нажмите, чтобы их открыть.</string>
+
+    <string name="terms_title">Перед началом</string>
+    <string name="terms_text">• Hurstia измеряет рынок. Это не прогнозы, не сигналы и не финансовый совет.\n\n• Криптовалюты очень волатильны: можно потерять все вложенные деньги. Решения вы принимаете сами.\n\n• Мы также торгуем на крипторынке.</string>
+    <string name="terms_agree">Нажимая «Принимаю», вы соглашаетесь с <a href="https://hurstia.com/ru/terms">Условиями использования</a> и <a href="https://hurstia.com/ru/privacy">Политикой конфиденциальности</a>.</string>
+    <string name="terms_docs"><a href="https://hurstia.com/ru/terms">Условия использования</a>\n\n<a href="https://hurstia.com/ru/privacy">Политика конфиденциальности</a></string>
+    <string name="terms_accept">Принимаю</string>
+    <string name="terms_exit">Выйти</string>
+    <string name="row_terms">Условия и конфиденциальность</string>
 </resources>

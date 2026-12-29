@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_tag">es</string>
+    <string name="date_pattern">d MMM</string>
+
+    <string name="tab_market">Mercado</string>
+    <string name="tab_coins">Monedas</string>
+    <string name="tab_portfolio">Cartera</string>
+    <string name="tab_profile">Perfil</string>
+
+    <string name="data_for">datos del %1$s</string>
+    <string name="state_loading">Cargando…</string>
+    <string name="state_offline">Sin conexión: se muestran los datos guardados del %1$s</string>
+    <string name="state_offline_empty">Sin conexión. Deslice hacia abajo para reintentar.</string>
+    <string name="state_server">El servidor no responde: se muestran los datos guardados del %1$s</string>
+    <string name="state_server_empty">El servidor no responde. Deslice hacia abajo para reintentar.</string>
+    <string name="state_update">Esta versión ya no puede leer los datos nuevos. Actualice la app.</string>
+
+    <string name="regime_label">Régimen · %1$s</string>
+    <string name="regime_day">día %1$d</string>
+    <string name="threshold">umbral más cercano: %1$s %2$s</string>
+    <string name="threshold_left">faltan %1$s</string>
+    <string name="momentum_label">¿Funciona el momentum? · semana hasta el %1$s</string>
+    <string name="momentum_norm">Fuertes frente a débiles, lo habitual en este régimen: %1$s</string>
+    <string name="momentum_no_norm">Monedas fuertes frente a débiles</string>
+    <string name="majors_title">Principales · puesto por momentum en el top 100 · cambio en 7 d</string>
+
+    <string name="ph_trends_diverging">Cada moneda va por su lado: importa más qué monedas tiene que hacia dónde va el mercado.</string>
+    <string name="ph_unison_market">La mayoría de las monedas se mueve con el mercado: su dirección importa más que la elección de monedas.</string>
+    <string name="ph_mixed">Sin un patrón claro: las monedas en parte siguen al mercado y en parte van por su lado.</string>
+    <string name="ph_pending">Se está confirmando el paso a %1$s (%2$d/%3$d días).</string>
+    <string name="ph_breadth_down">En 28 días la mayoría de las monedas ha bajado</string>
+    <string name="ph_breadth_balanced">En 28 días hay más o menos tantas subidas como bajadas</string>
+    <string name="ph_breadth_up">En 28 días la mayoría de las monedas ha subido</string>
+    <string name="ph_majors_strongest">las monedas grandes están entre las más fuertes</string>
+    <string name="ph_majors_mid">las monedas grandes están en la mitad de la tabla</string>
+    <string name="ph_majors_lag">las monedas grandes van por detrás de la mayoría</string>
+    <string name="ph_move_up">\u0020y esta semana han subido puestos</string>
+    <string name="ph_move_down">\u0020y esta semana han perdido puestos</string>
+    <string name="ph_move_flat">, casi sin cambios esta semana</string>
+    <string name="ph_lag_up">, aunque esta semana han subido puestos</string>
+    <string name="ph_lag_down">\u0020y esta semana han perdido puestos</string>
+
+    <string name="ph_sep">;\u0020</string>
+    <string name="ph_end">.</string>
+
+    <string name="info_regime_title">Régimen de mercado</string>
+    <string name="info_regime"><b>TRENDS DIVERGING</b> — fission ≥ 0.19 y unison ≤ 0.75: cada moneda sigue su propio camino.\n\n<b>UNISON MARKET</b> — unison ≥ 0.80: todo se mueve junto y elegir monedas concretas importa menos.\n\n<b>MIXED</b> — todo lo intermedio.\n\nUna vez activado, el régimen se mantiene hasta que las lecturas cruzan un segundo umbral, más suave: UNISON MARKET, mientras unison ≥ 0.77; TRENDS DIVERGING, mientras fission ≥ 0.17 y unison ≤ 0.77. La barra muestra lo cerca que está el umbral más próximo.</string>
+    <string name="info_breadth">Proporción de monedas con momentum positivo a 28 días.</string>
+    <string name="info_fission">Qué tan distinto se movieron las monedas en 28 días: high — el mercado se dividió entre fuertes y débiles, low — las monedas se mueven parecido.\n\nMenos de 0.14: low; 0.14–0.24: near, cerca de un umbral de régimen; desde 0.24: high.</string>
+    <string name="info_unison">Cuánto se mueven las monedas junto con el mercado en los últimos 28 días (correlación media, de 0 a 1).\n\nMenos de 0.70: low; 0.70–0.80: near, cerca de un umbral de régimen; desde 0.80: high.</string>
+    <string name="info_breakaway">Cuánto se han alejado los líderes de la moneda típica en 28 días.\n\nlow: los líderes no se despegan; near: nivel habitual; high: unas pocas monedas se han escapado muy por delante. La palabra compara el valor de hoy con la mediana de los últimos 365 días.\n\nDescribe el mercado ahora, no lo que viene.</string>
+    <string name="info_momentum_title">¿Funciona el momentum?</string>
+    <string name="info_momentum">Las 20 monedas más fuertes del top 100 (por puesto a 28 días) menos las 20 más débiles: la diferencia de su rendimiento en los 7 días siguientes. Por encima de cero, las fuertes siguieron siendo más fuertes; por debajo, les fue mejor a las débiles.\n\nAl lado está el valor habitual del régimen actual. Se calcula una vez por semana, errores incluidos.</string>
+    <string name="info_majors_title">Principales</string>
+    <string name="info_majors">El puesto entre las 100 monedas más líquidas según el cambio de precio en 28 días: #1 es la más fuerte, #100 la más débil.\n\nA la derecha, el cambio de puesto en 7 días: +5, cinco puestos más arriba; −2, dos más abajo.\n\nEs dónde está la moneda ahora, no un pronóstico.</string>
+
+    <string name="soon">Próximamente</string>
+    <string name="soon_portfolio">Cómo se mueven juntas sus monedas</string>
+
+    <string name="row_language">Idioma / Language</string>
+    <string name="row_about">Acerca de</string>
+    <string name="lang_system">Como en el sistema</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="disclaimer_short">Mediciones algorítmicas, no predicciones ni asesoramiento financiero. Las decisiones son suyas.</string>
+    <string name="disclaimer">Hurstia publica mediciones y estadísticas algorítmicas, no predicciones ni recomendaciones de inversión. Nada de esto es asesoramiento financiero. Las decisiones de trading son suyas. Los criptoactivos son muy volátiles.</string>
+
+    <string name="search_hint">ticker o nombre</string>
+    <string name="sort_hand">Manual</string>
+    <string name="hand_hint">Mantenga pulsada una tarjeta y arrástrela para cambiar el orden</string>
+    <string name="pin_add">Fijar</string>
+    <string name="pin_remove">Dejar de fijar</string>
+    <string name="sort_launch">Lanzamiento</string>
+    <string name="sort_turnover">Volumen</string>
+    <string name="sort_mine">☆ Mías</string>
+    <string name="mine_empty">Toque ☆ junto a una moneda para añadirla aquí</string>
+    <string name="not_found">No se ha encontrado nada</string>
+    <string name="tap_retry">Toque para reintentar</string>
+    <string name="mine_add">Añadir a mis monedas</string>
+    <string name="mine_remove">Quitar de mis monedas</string>
+    <string name="mine_need_account">Sin cuenta puede marcar una moneda; con una cuenta gratuita, 4. BTC y ETH no cuentan. El resto, en el sitio web.</string>
+    <string name="mine_full">Límite de su plan: %1$d (BTC y ETH no cuentan). Para añadir esta moneda, quite una de las suyas. El resto, en el sitio web.</string>
+    <string name="mine_change">Para elegir otra moneda, quite la marcada.</string>
+    <string name="mine_confirm">¿Marcar %1$s? Sin cuenta, la moneda se podrá cambiar dentro de %2$d horas.</string>
+    <string name="mine_wait">La moneda marcada se podrá quitar dentro de %1$d h %2$d min.</string>
+    <string name="btn_mark">Marcar</string>
+    <string name="btn_site">Sitio web</string>
+    <string name="cd_back">Atrás</string>
+    <string name="about_need_token">La descripción se abre tras un registro gratuito: introduzca el token del sitio en la pestaña «Perfil».</string>
+    <string name="btn_token">Introducir token</string>
+    <string name="tags_title">A qué está ligado el token</string>
+    <string name="sector_born">%1$s · desde %2$s</string>
+    <string name="turnover_place">Puesto por volumen de 30 días</string>
+    <string name="place_of">%1$d de %2$d</string>
+    <string name="chart_row">Gráfico de precio en TradingView</string>
+    <string name="coin_disclaimer">Es una descripción, no un pronóstico ni un consejo. Las decisiones son suyas.</string>
+
+    <string name="token_title">Token del sitio</string>
+    <string name="token_text">Abre las descripciones de las monedas. El registro es gratuito; el token funciona una sola vez y dura 10 minutos.</string>
+    <string name="btn_connect">Conectar este dispositivo</string>
+    <string name="connecting">Conectando…</string>
+    <string name="acc_email">Cuenta</string>
+    <string name="acc_tier">Plan</string>
+    <string name="acc_device">Este dispositivo</string>
+    <string name="acc_left">Descripciones nuevas hoy</string>
+    <string name="acc_left_of">%1$d de %2$d</string>
+
+    <string name="err_token">El token es incorrecto, ya se ha usado o tiene más de 10 minutos. Obtenga uno nuevo en el sitio.</string>
+    <string name="err_other">Este dispositivo está conectado a otra cuenta. Desconéctelo allí, en el sitio; este token sigue siendo válido.</string>
+    <string name="err_devices">Ya hay tres dispositivos conectados. Desconecte uno en el sitio; este token sigue siendo válido.</string>
+    <string name="err_binds">Demasiadas conexiones nuevas en 30 días. Inténtelo más tarde.</string>
+    <string name="err_device">Este dispositivo no está conectado. Introduzca un token nuevo en la pestaña «Perfil».</string>
+    <string name="err_limit">Se ha agotado el límite de descripciones nuevas de hoy. Se renueva en %1$d h %2$d min.</string>
+    <string name="err_wait">Demasiadas solicitudes. Reintente en %1$d s.</string>
+    <string name="err_coin">Todavía no hay descripción de esta moneda.</string>
+    <string name="err_server">El servidor no responde.</string>
+    <string name="err_offline">Sin conexión.</string>
+    <string name="err_key">El teléfono no ha podido crear una clave protegida.</string>
+    <string name="err_other_code">Algo ha salido mal (%1$s).</string>
+
+    <string name="notices_title">Notificaciones</string>
+    <string name="notice_regime">Cambio de régimen de mercado</string>
+    <string name="notice_regime_text">Se comprueba varias veces al día, puede llegar con unas horas de retraso</string>
+    <string name="notices_off">Las notificaciones están desactivadas en los ajustes del teléfono. Toque para abrirlos.</string>
+
+    <string name="terms_title">Antes de empezar</string>
+    <string name="terms_text">• Hurstia mide el mercado. No son pronósticos, señales ni asesoramiento financiero.\n\n• Los criptoactivos son muy volátiles: puede perder todo el dinero invertido. Las decisiones son suyas.\n\n• Nosotros también operamos en el mercado cripto.</string>
+    <string name="terms_agree">Al tocar «Acepto», acepta los <a href="https://hurstia.com/es/terms">Términos del servicio</a> y la <a href="https://hurstia.com/es/privacy">Política de privacidad</a>.</string>
+    <string name="terms_docs"><a href="https://hurstia.com/es/terms">Términos del servicio</a>\n\n<a href="https://hurstia.com/es/privacy">Política de privacidad</a></string>
+    <string name="terms_accept">Acepto</string>
+    <string name="terms_exit">Salir</string>
+    <string name="row_terms">Términos y privacidad</string>
+</resources>

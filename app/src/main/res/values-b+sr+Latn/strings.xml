@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_tag">sr</string>
+    <string name="date_pattern">d. MMM</string>
+
+    <string name="tab_market">Tržište</string>
+    <string name="tab_coins">Novčići</string>
+    <string name="tab_portfolio">Portfolio</string>
+    <string name="tab_profile">Profil</string>
+
+    <string name="data_for">podaci za %1$s</string>
+    <string name="state_loading">Učitavanje…</string>
+    <string name="state_offline">Nema veze: prikazani su sačuvani podaci za %1$s</string>
+    <string name="state_offline_empty">Nema veze. Povucite nadole da pokušate ponovo.</string>
+    <string name="state_server">Server ne odgovara: prikazani su sačuvani podaci za %1$s</string>
+    <string name="state_server_empty">Server ne odgovara. Povucite nadole da pokušate ponovo.</string>
+    <string name="state_update">Ova verzija više ne može da čita nove podatke. Ažurirajte aplikaciju.</string>
+
+    <string name="regime_label">Režim · %1$s</string>
+    <string name="regime_day">dan %1$d</string>
+    <string name="threshold">najbliži prag: %1$s %2$s</string>
+    <string name="threshold_left">još %1$s</string>
+    <string name="momentum_label">Da li momentum radi · nedelja do %1$s</string>
+    <string name="momentum_norm">Jaki naspram slabih, uobičajeno za režim %1$s</string>
+    <string name="momentum_no_norm">Jaki novčići naspram slabih</string>
+    <string name="majors_title">Najveći · mesto po momentumu u top 100 · promena za 7 d</string>
+
+    <string name="ph_trends_diverging">Svaki novčić ide svojim putem: važnije je šta držite nego kuda ide tržište.</string>
+    <string name="ph_unison_market">Većina novčića se kreće sa tržištem: njegov smer je važniji od izbora novčića.</string>
+    <string name="ph_mixed">Nema jasne slike: novčići delom prate tržište, a delom idu svojim putem.</string>
+    <string name="ph_pending">Potvrđuje se prelazak u %1$s (%2$d/%3$d dana).</string>
+    <string name="ph_breadth_down">Za 28 dana većina novčića je u minusu</string>
+    <string name="ph_breadth_balanced">Za 28 dana rast i pad su približno izjednačeni</string>
+    <string name="ph_breadth_up">Za 28 dana većina novčića je u plusu</string>
+    <string name="ph_majors_strongest">veliki novčići su među najjačima</string>
+    <string name="ph_majors_mid">veliki novčići su u sredini liste</string>
+    <string name="ph_majors_lag">veliki novčići zaostaju za većinom</string>
+    <string name="ph_move_up">\u0020i ove nedelje su se popeli</string>
+    <string name="ph_move_down">\u0020i ove nedelje su pali na listi</string>
+    <string name="ph_move_flat">, ove nedelje skoro bez promene</string>
+    <string name="ph_lag_up">, ali su se ove nedelje popeli</string>
+    <string name="ph_lag_down">\u0020i ove nedelje su pali na listi</string>
+
+    <string name="ph_sep">;\u0020</string>
+    <string name="ph_end">.</string>
+
+    <string name="info_regime_title">Režim tržišta</string>
+    <string name="info_regime"><b>TRENDS DIVERGING</b> — fission ≥ 0.19 i unison ≤ 0.75: svaka ide svojim putem.\n\n<b>UNISON MARKET</b> — unison ≥ 0.80: sve se kreće zajedno, izbor pojedinačnih kriptovaluta manje znači.\n\n<b>MIXED</b> — sve između.\n\nKada jednom počne, režim traje dok pokazatelji ne pređu drugi, blaži prag: UNISON MARKET dok je unison ≥ 0.77, TRENDS DIVERGING dok je fission ≥ 0.17 i unison ≤ 0.77. Traka pokazuje koliko je blizu najbliži od tih pragova.</string>
+    <string name="info_breadth">Udeo kriptovaluta sa pozitivnim 28-dnevnim momentumom.</string>
+    <string name="info_fission">Koliko su se različito kretali novčići u 28 dana: high — tržište se podelilo na jake i slabe, low — novčići se kreću slično.\n\nIspod 0.14 — low, 0.14–0.24 — near (blizu praga režima), od 0.24 — high.</string>
+    <string name="info_unison">Koliko se kriptovalute kreću zajedno sa tržištem u poslednjih 28 dana (prosečna korelacija, od 0 do 1).\n\nIspod 0.70 — low, 0.70–0.80 — near (blizu praga režima), od 0.80 — high.</string>
+    <string name="info_breakaway">Koliko su se lideri odvojili od tipičnog novčića za 28 dana.\n\nlow — lideri se ne odvajaju, near — uobičajen nivo, high — nekoliko novčića je otrčalo daleko napred. Reč poredi današnju vrednost sa medijanom za poslednjih 365 dana.\n\nOpisuje tržište sada, a ne šta sledi.</string>
+    <string name="info_momentum_title">Da li momentum radi</string>
+    <string name="info_momentum">20 najjačih novčića top 100 (po 28-dnevnom mestu) minus 20 najslabijih: razlika njihovog prinosa u narednih 7 dana. Iznad nule — jaki su ostali jači, ispod nule — slabi su prošli bolje.\n\nPored je uobičajena vrednost za tekući režim. Računa se jednom nedeljno, promašaji su uključeni.</string>
+    <string name="info_majors_title">Najveći</string>
+    <string name="info_majors">Mesto među 100 najlikvidnijih novčića po promeni cene za 28 dana: #1 je najjači, #100 najslabiji.\n\nDesno je promena mesta za 7 dana: +5 — pet mesta više, −2 — dva niže.\n\nTo je gde je novčić sada, a ne prognoza.</string>
+
+    <string name="soon">Uskoro</string>
+    <string name="soon_portfolio">Kako se vaši novčići kreću zajedno</string>
+
+    <string name="row_language">Jezik / Language</string>
+    <string name="row_about">O aplikaciji</string>
+    <string name="lang_system">Kao u sistemu</string>
+    <string name="btn_cancel">Otkaži</string>
+    <string name="about_version">Verzija %1$s</string>
+    <string name="disclaimer_short">Algoritamska merenja, a ne prognoze ni finansijski savet. Odluke su vaše.</string>
+    <string name="disclaimer">Hurstia objavljuje algoritamska merenja i statistiku, a ne prognoze ni preporuke za trgovanje. Ništa ovde nije finansijski savet. Odluke o trgovanju donosite sami. Kripto imovina je veoma volatilna.</string>
+
+    <string name="search_hint">tiker ili naziv</string>
+    <string name="sort_hand">Ručno</string>
+    <string name="hand_hint">Zadržite pločicu i prevucite je da promenite redosled</string>
+    <string name="pin_add">Zakači</string>
+    <string name="pin_remove">Otkači</string>
+    <string name="sort_launch">Lansiranje</string>
+    <string name="sort_turnover">Promet</string>
+    <string name="sort_mine">☆ Moji</string>
+    <string name="mine_empty">Dodirnite ☆ pored novčića da ga dodate ovde</string>
+    <string name="not_found">Ništa nije pronađeno</string>
+    <string name="tap_retry">Dodirnite da pokušate ponovo</string>
+    <string name="mine_add">Dodaj u moje novčiće</string>
+    <string name="mine_remove">Ukloni iz mojih novčića</string>
+    <string name="mine_need_account">Bez naloga možete označiti jedan novčić, a sa besplatnim nalogom 4. BTC i ETH se ne računaju. Ostalo je na sajtu.</string>
+    <string name="mine_full">Limit vašeg paketa: %1$d (BTC i ETH se ne računaju). Da dodate ovaj novčić, uklonite jedan od svojih. Ostalo je na sajtu.</string>
+    <string name="mine_change">Da izaberete drugi novčić, uklonite označeni.</string>
+    <string name="mine_confirm">Označiti %1$s? Bez naloga novčić možete promeniti posle %2$d sata.</string>
+    <string name="mine_wait">Označeni novčić možete ukloniti za %1$d h %2$d min.</string>
+    <string name="btn_mark">Označi</string>
+    <string name="btn_site">Na sajt</string>
+    <string name="cd_back">Nazad</string>
+    <string name="about_need_token">Opis se otvara posle besplatne registracije: unesite token sa sajta u kartici „Profil“.</string>
+    <string name="btn_token">Unesi token</string>
+    <string name="tags_title">Sa čim je token povezan</string>
+    <string name="sector_born">%1$s · od %2$s.</string>
+    <string name="turnover_place">Mesto po prometu za 30 dana</string>
+    <string name="place_of">%1$d od %2$d</string>
+    <string name="chart_row">Grafikon cene na TradingView-u</string>
+    <string name="coin_disclaimer">Opis, a ne prognoza ni savet. Odluke su vaše.</string>
+
+    <string name="token_title">Token sa sajta</string>
+    <string name="token_text">Otvara opise novčića. Registracija je besplatna, token važi za jednu upotrebu i traje 10 minuta.</string>
+    <string name="btn_connect">Poveži ovaj uređaj</string>
+    <string name="connecting">Povezivanje…</string>
+    <string name="acc_email">Nalog</string>
+    <string name="acc_tier">Paket</string>
+    <string name="acc_device">Ovaj uređaj</string>
+    <string name="acc_left">Preostalo novih opisa danas</string>
+    <string name="acc_left_of">%1$d od %2$d</string>
+
+    <string name="err_token">Token je pogrešan, već iskorišćen ili stariji od 10 minuta. Uzmite novi na sajtu.</string>
+    <string name="err_other">Ovaj uređaj je povezan sa drugim nalogom. Isključite ga tamo na sajtu; ovaj token i dalje važi.</string>
+    <string name="err_devices">Već su povezana tri uređaja. Isključite jedan na sajtu; ovaj token i dalje važi.</string>
+    <string name="err_binds">Previše novih povezivanja za 30 dana. Pokušajte kasnije.</string>
+    <string name="err_device">Uređaj nije povezan. Unesite novi token u kartici „Profil“.</string>
+    <string name="err_limit">Današnji limit novih opisa je iskorišćen. Obnavlja se za %1$d h %2$d min.</string>
+    <string name="err_wait">Previše zahteva. Pokušajte ponovo za %1$d s.</string>
+    <string name="err_coin">Za ovaj novčić još nema opisa.</string>
+    <string name="err_server">Server ne odgovara.</string>
+    <string name="err_offline">Nema veze.</string>
+    <string name="err_key">Telefon nije uspeo da napravi zaštićeni ključ.</string>
+    <string name="err_other_code">Nešto nije u redu (%1$s).</string>
+
+    <string name="notices_title">Obaveštenja</string>
+    <string name="notice_regime">Promena režima tržišta</string>
+    <string name="notice_regime_text">Proverava se nekoliko puta dnevno, može da stigne sa nekoliko sati zakašnjenja</string>
+    <string name="notices_off">Obaveštenja su isključena u podešavanjima telefona. Dodirnite da ih otvorite.</string>
+
+    <string name="terms_title">Pre početka</string>
+    <string name="terms_text">• Hurstia meri tržište. To nisu prognoze, signali ni finansijski savet.\n\n• Kripto imovina je veoma volatilna: možete izgubiti sav uloženi novac. Odluke su vaše.\n\n• I mi trgujemo na kripto tržištu.</string>
+    <string name="terms_agree">Dodirom na „Prihvatam“ prihvatate <a href="https://hurstia.com/sr/terms">Uslove korišćenja</a> i <a href="https://hurstia.com/sr/privacy">Politiku privatnosti</a>.</string>
+    <string name="terms_docs"><a href="https://hurstia.com/sr/terms">Uslovi korišćenja</a>\n\n<a href="https://hurstia.com/sr/privacy">Politika privatnosti</a></string>
+    <string name="terms_accept">Prihvatam</string>
+    <string name="terms_exit">Izađi</string>
+    <string name="row_terms">Uslovi i privatnost</string>
+</resources>

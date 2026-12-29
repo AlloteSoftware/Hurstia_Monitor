@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_tag">zh</string>
+    <string name="date_pattern">M月d日</string>
+
+    <string name="tab_market">市场</string>
+    <string name="tab_coins">币种</string>
+    <string name="tab_portfolio">组合</string>
+    <string name="tab_profile">我的</string>
+
+    <string name="data_for">%1$s 数据</string>
+    <string name="state_loading">加载中…</string>
+    <string name="state_offline">无网络连接：显示 %1$s 的已保存数据</string>
+    <string name="state_offline_empty">无网络连接。下拉重试。</string>
+    <string name="state_server">服务器无响应：显示 %1$s 的已保存数据</string>
+    <string name="state_server_empty">服务器无响应。下拉重试。</string>
+    <string name="state_update">此版本已无法读取新数据，请更新应用。</string>
+
+    <string name="regime_label">市场状态 · %1$s</string>
+    <string name="regime_day">第 %1$d 天</string>
+    <string name="threshold">最近的阈值：%1$s %2$s</string>
+    <string name="threshold_left">还差 %1$s</string>
+    <string name="momentum_label">动量是否有效 · 截至 %1$s 的一周</string>
+    <string name="momentum_norm">强币对弱币，该状态下的常见值 %1$s</string>
+    <string name="momentum_no_norm">强币对弱币</string>
+    <string name="majors_title">主流币 · 前 100 中的动量排名 · 7 天变化</string>
+
+    <string name="ph_trends_diverging">各币种各走各的路：持有什么比市场走向更重要。</string>
+    <string name="ph_unison_market">多数币种与市场同步波动：市场方向比选币更重要。</string>
+    <string name="ph_mixed">没有明确规律：币种部分跟随市场，部分走自己的路。</string>
+    <string name="ph_pending">正在确认切换到 %1$s（%2$d/%3$d 天）。</string>
+    <string name="ph_breadth_down">28 天内多数币种下跌</string>
+    <string name="ph_breadth_balanced">28 天内涨跌大致各半</string>
+    <string name="ph_breadth_up">28 天内多数币种上涨</string>
+    <string name="ph_majors_strongest">大市值币种位居最强之列</string>
+    <string name="ph_majors_mid">大市值币种处于中游</string>
+    <string name="ph_majors_lag">大市值币种落后于多数币种</string>
+    <string name="ph_move_up">，本周排名上升</string>
+    <string name="ph_move_down">，本周排名下降</string>
+    <string name="ph_move_flat">，本周变化不大</string>
+    <string name="ph_lag_up">，但本周排名上升</string>
+    <string name="ph_lag_down">，本周排名下降</string>
+
+    <string name="ph_sep">；</string>
+    <string name="ph_end">。</string>
+
+    <string name="info_regime_title">市场状态</string>
+    <string name="info_regime"><b>TRENDS DIVERGING</b> — fission ≥ 0.19 且 unison ≤ 0.75：各币种各走各的路。\n\n<b>UNISON MARKET</b> — unison ≥ 0.80：整体同涨同跌，挑选个别币种的作用变小。\n\n<b>MIXED</b> — 介于两者之间。\n\n进入某一状态后，会一直保持，直到读数越过第二个更宽松的阈值：UNISON MARKET 在 unison ≥ 0.77 时保持，TRENDS DIVERGING 在 fission ≥ 0.17 且 unison ≤ 0.77 时保持。进度条显示距离最近的阈值有多近。</string>
+    <string name="info_breadth">28 天动量为正的币种占比。</string>
+    <string name="info_fission">过去 28 天各币走势的差异程度：high —— 市场分化为强币和弱币，low —— 各币走势相近。\n\n低于 0.14 为 low，0.14–0.24 为 near（接近状态阈值），0.24 及以上为 high。</string>
+    <string name="info_unison">过去 28 天币种与市场同步波动的程度（平均相关系数，0 到 1）。\n\n低于 0.70 为 low，0.70–0.80 为 near（接近状态阈值），0.80 及以上为 high。</string>
+    <string name="info_breakaway">28 天内领涨者与典型币种拉开了多大距离。\n\nlow：领涨者没有拉开；near：处于常见水平；high：少数币种远远跑在前面。该词把今天的值与过去 365 天的中位数相比较。\n\n它描述的是市场现在的状态，而不是接下来会怎样。</string>
+    <string name="info_momentum_title">动量是否有效</string>
+    <string name="info_momentum">前 100 中最强的 20 个币（按 28 天排名）减去最弱的 20 个：随后 7 天的收益之差。高于零，说明强币继续更强；低于零，说明弱币表现更好。\n\n旁边是当前状态下的常见值。每周计算一次，失误也包括在内。</string>
+    <string name="info_majors_title">主流币</string>
+    <string name="info_majors">按 28 天价格变化在流动性最高的 100 个币种中的排名：#1 最强，#100 最弱。\n\n右侧是 7 天内的排名变化：+5 表示上升五位，−2 表示下降两位。\n\n这是该币种现在的位置，而不是预测。</string>
+
+    <string name="soon">即将推出</string>
+    <string name="soon_portfolio">您的币种如何一起波动</string>
+
+    <string name="row_language">语言 / Language</string>
+    <string name="row_about">关于应用</string>
+    <string name="lang_system">跟随系统</string>
+    <string name="btn_cancel">取消</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="disclaimer_short">算法测量结果，并非预测，也不构成投资建议。决策由您自己做出。</string>
+    <string name="disclaimer">Hurstia 发布的是算法测量结果和统计数据，而非预测或交易建议。本页内容均不构成投资建议。交易决策由您自己做出。加密资产波动极大。</string>
+
+    <string name="search_hint">代码或名称</string>
+    <string name="sort_hand">手动</string>
+    <string name="hand_hint">长按卡片并拖动即可调整顺序</string>
+    <string name="pin_add">置顶</string>
+    <string name="pin_remove">取消置顶</string>
+    <string name="sort_launch">上线</string>
+    <string name="sort_turnover">成交额</string>
+    <string name="sort_mine">☆ 我的</string>
+    <string name="mine_empty">点按币种旁的 ☆ 即可添加到这里</string>
+    <string name="not_found">未找到结果</string>
+    <string name="tap_retry">点按重试</string>
+    <string name="mine_add">加入我的币种</string>
+    <string name="mine_remove">从我的币种中移除</string>
+    <string name="mine_need_account">没有账户可标记 1 个币种，免费账户可标记 4 个。BTC 和 ETH 不计入。其他信息请见网站。</string>
+    <string name="mine_full">您的套餐上限：%1$d 个（BTC 和 ETH 不计入）。要添加此币种，请先移除一个。其他信息请见网站。</string>
+    <string name="mine_change">要选择其他币种，请先移除已标记的。</string>
+    <string name="mine_confirm">标记 %1$s？没有账户时，%2$d 小时后才能更换币种。</string>
+    <string name="mine_wait">已标记的币种可在 %1$d 小时 %2$d 分钟后移除。</string>
+    <string name="btn_mark">标记</string>
+    <string name="btn_site">前往网站</string>
+    <string name="cd_back">返回</string>
+    <string name="about_need_token">免费注册后即可查看介绍：请在“我的”标签页输入网站上的令牌。</string>
+    <string name="btn_token">输入令牌</string>
+    <string name="tags_title">该代币与什么相关</string>
+    <string name="sector_born">%1$s · 始于 %2$s 年</string>
+    <string name="turnover_place">30 天成交额排名</string>
+    <string name="place_of">%1$d / %2$d</string>
+    <string name="chart_row">在 TradingView 查看价格图表</string>
+    <string name="coin_disclaimer">这是介绍，不是预测或建议。决策由您自己做出。</string>
+
+    <string name="token_title">网站令牌</string>
+    <string name="token_text">用于查看币种介绍。注册免费；令牌仅可使用一次，10 分钟内有效。</string>
+    <string name="btn_connect">连接此设备</string>
+    <string name="connecting">正在连接…</string>
+    <string name="acc_email">账户</string>
+    <string name="acc_tier">套餐</string>
+    <string name="acc_device">此设备</string>
+    <string name="acc_left">今日剩余新介绍</string>
+    <string name="acc_left_of">%1$d / %2$d</string>
+
+    <string name="err_token">令牌错误、已使用或已超过 10 分钟。请在网站上重新获取。</string>
+    <string name="err_other">此设备已连接到另一个账户。请在网站上从该账户断开；此令牌仍然有效。</string>
+    <string name="err_devices">已连接三台设备。请在网站上断开一台；此令牌仍然有效。</string>
+    <string name="err_binds">30 天内新连接过多，请稍后再试。</string>
+    <string name="err_device">此设备未连接。请在“我的”标签页输入新令牌。</string>
+    <string name="err_limit">今日的新介绍额度已用完，将在 %1$d 小时 %2$d 分钟后恢复。</string>
+    <string name="err_wait">请求过于频繁，请在 %1$d 秒后重试。</string>
+    <string name="err_coin">该币种暂无介绍。</string>
+    <string name="err_server">服务器无响应。</string>
+    <string name="err_offline">无网络连接。</string>
+    <string name="err_key">手机未能创建受保护的密钥。</string>
+    <string name="err_other_code">出现错误（%1$s）。</string>
+
+    <string name="notices_title">通知</string>
+    <string name="notice_regime">市场状态切换</string>
+    <string name="notice_regime_text">每天检查数次，可能会延迟几小时送达</string>
+    <string name="notices_off">手机设置中已关闭通知。点按打开设置。</string>
+
+    <string name="terms_title">开始之前</string>
+    <string name="terms_text">• Hurstia 对市场进行测量。这些不是预测、信号，也不构成投资建议。\n\n• 加密资产波动极大，您可能损失全部投入的资金。决策由您自己做出。\n\n• 我们自己也在加密市场进行交易。</string>
+    <string name="terms_agree">点按“接受”，即表示您同意<a href="https://hurstia.com/zh/terms">服务条款</a>和<a href="https://hurstia.com/zh/privacy">隐私政策</a>。</string>
+    <string name="terms_docs"><a href="https://hurstia.com/zh/terms">服务条款</a>\n\n<a href="https://hurstia.com/zh/privacy">隐私政策</a></string>
+    <string name="terms_accept">接受</string>
+    <string name="terms_exit">退出</string>
+    <string name="row_terms">条款与隐私</string>
+</resources>

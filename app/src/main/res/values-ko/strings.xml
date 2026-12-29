@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_tag">ko</string>
+    <string name="date_pattern">M월 d일</string>
+
+    <string name="tab_market">시장</string>
+    <string name="tab_coins">코인</string>
+    <string name="tab_portfolio">포트폴리오</string>
+    <string name="tab_profile">프로필</string>
+
+    <string name="data_for">%1$s 데이터</string>
+    <string name="state_loading">불러오는 중…</string>
+    <string name="state_offline">연결 없음: 저장된 %1$s 데이터를 표시합니다</string>
+    <string name="state_offline_empty">연결이 없습니다. 아래로 당겨 다시 시도하세요.</string>
+    <string name="state_server">서버가 응답하지 않음: 저장된 %1$s 데이터를 표시합니다</string>
+    <string name="state_server_empty">서버가 응답하지 않습니다. 아래로 당겨 다시 시도하세요.</string>
+    <string name="state_update">이 버전은 새 데이터를 읽을 수 없습니다. 앱을 업데이트해 주세요.</string>
+
+    <string name="regime_label">국면 · %1$s</string>
+    <string name="regime_day">%1$d일째</string>
+    <string name="threshold">가장 가까운 기준값: %1$s %2$s</string>
+    <string name="threshold_left">%1$s 남음</string>
+    <string name="momentum_label">모멘텀이 작동하는가 · %1$s까지의 한 주</string>
+    <string name="momentum_norm">강한 코인 대 약한 코인, 이 국면의 평소 값 %1$s</string>
+    <string name="momentum_no_norm">강한 코인 대 약한 코인</string>
+    <string name="majors_title">메이저 · 상위 100개 중 모멘텀 순위 · 7일 변화</string>
+
+    <string name="ph_trends_diverging">코인마다 제 갈 길을 갑니다. 시장의 방향보다 무엇을 보유했는지가 더 중요합니다.</string>
+    <string name="ph_unison_market">대부분의 코인이 시장과 함께 움직입니다. 코인 선택보다 시장의 방향이 더 중요합니다.</string>
+    <string name="ph_mixed">뚜렷한 흐름이 없습니다. 코인들이 일부는 시장을 따르고 일부는 따로 움직입니다.</string>
+    <string name="ph_pending">%1$s 전환을 확인하는 중입니다(%2$d/%3$d일).</string>
+    <string name="ph_breadth_down">28일 동안 대부분의 코인이 하락했습니다</string>
+    <string name="ph_breadth_balanced">28일 동안 상승과 하락이 대체로 비슷합니다</string>
+    <string name="ph_breadth_up">28일 동안 대부분의 코인이 상승했습니다</string>
+    <string name="ph_majors_strongest">대형 코인은 가장 강한 축에 속합니다</string>
+    <string name="ph_majors_mid">대형 코인은 중위권입니다</string>
+    <string name="ph_majors_lag">대형 코인은 대부분의 코인보다 약합니다</string>
+    <string name="ph_move_up">\u0020(이번 주 순위 상승)</string>
+    <string name="ph_move_down">\u0020(이번 주 순위 하락)</string>
+    <string name="ph_move_flat">\u0020(이번 주 거의 변화 없음)</string>
+    <string name="ph_lag_up">\u0020(이번 주 순위 상승)</string>
+    <string name="ph_lag_down">\u0020(이번 주 순위 하락)</string>
+
+    <string name="ph_sep">;\u0020</string>
+    <string name="ph_end">.</string>
+
+    <string name="info_regime_title">시장 국면</string>
+    <string name="info_regime"><b>TRENDS DIVERGING</b> — fission ≥ 0.19, unison ≤ 0.75: 코인마다 제 갈 길을 갑니다.\n\n<b>UNISON MARKET</b> — unison ≥ 0.80: 모두 함께 움직여 개별 코인 선택의 의미가 줄어듭니다.\n\n<b>MIXED</b> — 그 사이의 모든 경우.\n\n한번 시작된 국면은 수치가 두 번째의 더 완만한 기준값을 넘을 때까지 유지됩니다. UNISON MARKET은 unison ≥ 0.77인 동안, TRENDS DIVERGING은 fission ≥ 0.17이고 unison ≤ 0.77인 동안 유지됩니다. 막대는 가장 가까운 기준값에 얼마나 근접했는지 보여 줍니다.</string>
+    <string name="info_breadth">28일 모멘텀이 양수인 코인의 비율.</string>
+    <string name="info_fission">28일 동안 코인들이 얼마나 다르게 움직였는지: high — 시장이 강한 코인과 약한 코인으로 갈라짐, low — 코인들이 비슷하게 움직임.\n\n0.14 미만 — low, 0.14–0.24 — near(국면 기준값에 가까움), 0.24 이상 — high.</string>
+    <string name="info_unison">최근 28일 동안 코인들이 시장과 얼마나 함께 움직이는지(평균 상관계수, 0~1).\n\n0.70 미만 — low, 0.70–0.80 — near(국면 기준값에 가까움), 0.80 이상 — high.</string>
+    <string name="info_breakaway">28일 동안 선두 코인들이 일반적인 코인에서 얼마나 멀어졌는지 나타냅니다.\n\nlow — 선두가 벌어지지 않음, near — 평소 수준, high — 몇몇 코인이 멀리 앞서 달림. 이 단어는 오늘 값을 최근 365일 중앙값과 비교합니다.\n\n지금의 시장을 설명할 뿐, 다음에 일어날 일이 아닙니다.</string>
+    <string name="info_momentum_title">모멘텀이 작동하는가</string>
+    <string name="info_momentum">상위 100개 중 가장 강한 20개 코인(28일 순위 기준)에서 가장 약한 20개를 뺀 값으로, 이후 7일 수익률의 차이입니다. 0보다 크면 강한 코인이 계속 더 강했고, 0보다 작으면 약한 코인이 더 나았습니다.\n\n옆에는 현재 국면의 평소 값이 있습니다. 일주일에 한 번 계산하며 빗나간 경우도 포함합니다.</string>
+    <string name="info_majors_title">메이저</string>
+    <string name="info_majors">28일 가격 변화 기준으로 유동성이 가장 높은 100개 코인 중 순위입니다. #1이 가장 강하고 #100이 가장 약합니다.\n\n오른쪽은 7일간의 순위 변화입니다. +5는 다섯 계단 상승, −2는 두 계단 하락입니다.\n\n코인의 현재 위치일 뿐 예측이 아닙니다.</string>
+
+    <string name="soon">곧 공개</string>
+    <string name="soon_portfolio">보유 코인들이 함께 움직이는 방식</string>
+
+    <string name="row_language">언어 / Language</string>
+    <string name="row_about">앱 정보</string>
+    <string name="lang_system">시스템 설정 따름</string>
+    <string name="btn_cancel">취소</string>
+    <string name="about_version">버전 %1$s</string>
+    <string name="disclaimer_short">알고리즘 측정값이며 예측이나 투자 조언이 아닙니다. 결정은 본인이 내립니다.</string>
+    <string name="disclaimer">Hurstia는 예측이나 매매 추천이 아닌 알고리즘 측정값과 통계를 발표합니다. 여기의 어떤 내용도 투자 조언이 아닙니다. 매매 결정은 본인이 내립니다. 암호화폐 자산은 변동성이 매우 큽니다.</string>
+
+    <string name="search_hint">티커 또는 이름</string>
+    <string name="sort_hand">수동</string>
+    <string name="hand_hint">카드를 길게 누른 뒤 끌어서 순서를 바꾸세요</string>
+    <string name="pin_add">고정</string>
+    <string name="pin_remove">고정 해제</string>
+    <string name="sort_launch">출시</string>
+    <string name="sort_turnover">거래대금</string>
+    <string name="sort_mine">☆ 내 코인</string>
+    <string name="mine_empty">코인 옆의 ☆를 누르면 여기에 추가됩니다</string>
+    <string name="not_found">검색 결과가 없습니다</string>
+    <string name="tap_retry">눌러서 다시 시도</string>
+    <string name="mine_add">내 코인에 추가</string>
+    <string name="mine_remove">내 코인에서 제거</string>
+    <string name="mine_need_account">계정 없이는 코인 1개, 무료 계정으로는 4개를 표시할 수 있습니다. BTC와 ETH는 세지 않습니다. 자세한 내용은 사이트에서 확인하세요.</string>
+    <string name="mine_full">요금제 한도: %1$d개(BTC와 ETH 제외). 이 코인을 추가하려면 내 코인 중 하나를 빼세요. 자세한 내용은 사이트에서 확인하세요.</string>
+    <string name="mine_change">다른 코인을 고르려면 표시한 코인을 빼세요.</string>
+    <string name="mine_confirm">%1$s 코인을 표시할까요? 계정 없이는 %2$d시간 후에 바꿀 수 있습니다.</string>
+    <string name="mine_wait">표시한 코인은 %1$d시간 %2$d분 후에 뺄 수 있습니다.</string>
+    <string name="btn_mark">표시</string>
+    <string name="btn_site">사이트로</string>
+    <string name="cd_back">뒤로</string>
+    <string name="about_need_token">설명은 무료 가입 후 열립니다. 사이트에서 받은 토큰을 ‘프로필’ 탭에 입력하세요.</string>
+    <string name="btn_token">토큰 입력</string>
+    <string name="tags_title">토큰이 무엇과 연결되어 있는지</string>
+    <string name="sector_born">%1$s · %2$s년부터</string>
+    <string name="turnover_place">30일 거래대금 순위</string>
+    <string name="place_of">%2$d개 중 %1$d위</string>
+    <string name="chart_row">TradingView에서 가격 차트 보기</string>
+    <string name="coin_disclaimer">설명일 뿐 예측이나 조언이 아닙니다. 결정은 본인이 내립니다.</string>
+
+    <string name="token_title">사이트에서 받은 토큰</string>
+    <string name="token_text">코인 설명을 열어 줍니다. 가입은 무료이며, 토큰은 한 번만 쓸 수 있고 10분 동안 유효합니다.</string>
+    <string name="btn_connect">이 기기 연결</string>
+    <string name="connecting">연결하는 중…</string>
+    <string name="acc_email">계정</string>
+    <string name="acc_tier">요금제</string>
+    <string name="acc_device">이 기기</string>
+    <string name="acc_left">오늘 남은 새 설명</string>
+    <string name="acc_left_of">%2$d개 중 %1$d개</string>
+
+    <string name="err_token">토큰이 잘못되었거나 이미 사용되었거나 10분이 지났습니다. 사이트에서 새로 받아 주세요.</string>
+    <string name="err_other">이 기기는 다른 계정에 연결되어 있습니다. 사이트에서 그 계정의 연결을 해제하세요. 이 토큰은 아직 유효합니다.</string>
+    <string name="err_devices">이미 기기 세 대가 연결되어 있습니다. 사이트에서 한 대를 해제하세요. 이 토큰은 아직 유효합니다.</string>
+    <string name="err_binds">30일 동안 새 연결이 너무 많습니다. 나중에 다시 시도해 주세요.</string>
+    <string name="err_device">이 기기는 연결되어 있지 않습니다. ‘프로필’ 탭에 새 토큰을 입력하세요.</string>
+    <string name="err_limit">오늘의 새 설명 한도를 모두 사용했습니다. %1$d시간 %2$d분 후에 초기화됩니다.</string>
+    <string name="err_wait">요청이 너무 많습니다. %1$d초 후에 다시 시도하세요.</string>
+    <string name="err_coin">이 코인의 설명은 아직 없습니다.</string>
+    <string name="err_server">서버가 응답하지 않습니다.</string>
+    <string name="err_offline">연결이 없습니다.</string>
+    <string name="err_key">휴대전화에서 보호된 키를 만들지 못했습니다.</string>
+    <string name="err_other_code">문제가 발생했습니다(%1$s).</string>
+
+    <string name="notices_title">알림</string>
+    <string name="notice_regime">시장 국면 전환</string>
+    <string name="notice_regime_text">하루에 몇 번 확인하므로 몇 시간 늦게 올 수 있습니다</string>
+    <string name="notices_off">휴대전화 설정에서 알림이 꺼져 있습니다. 눌러서 설정을 여세요.</string>
+
+    <string name="terms_title">시작하기 전에</string>
+    <string name="terms_text">• Hurstia는 시장을 측정합니다. 예측이나 신호, 투자 조언이 아닙니다.\n\n• 암호화폐는 변동성이 매우 커서 투자한 돈을 모두 잃을 수 있습니다. 결정은 본인이 내립니다.\n\n• 저희도 암호화폐 시장에서 거래합니다.</string>
+    <string name="terms_agree">‘동의’를 누르면 <a href="https://hurstia.com/ko/terms">서비스 약관</a>과 <a href="https://hurstia.com/ko/privacy">개인정보 처리방침</a>에 동의하게 됩니다.</string>
+    <string name="terms_docs"><a href="https://hurstia.com/ko/terms">서비스 약관</a>\n\n<a href="https://hurstia.com/ko/privacy">개인정보 처리방침</a></string>
+    <string name="terms_accept">동의</string>
+    <string name="terms_exit">종료</string>
+    <string name="row_terms">약관 및 개인정보</string>
+</resources>

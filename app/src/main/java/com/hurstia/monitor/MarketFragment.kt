@@ -51,7 +51,7 @@ class MarketFragment : Fragment() {
 
         b.tvRegimeLabel.text = getString(R.string.regime_label, d.method)
         b.tvRegimeDay.text = getString(R.string.regime_day, d.regimeDays)
-        b.tvRegime.text = regimeName(d.regimeCode) ?: d.regimeName
+        b.tvRegime.text = Ui.regime(requireContext(), d.regimeCode) ?: d.regimeName
         val t = d.threshold
         b.boxThreshold.visibility = if (t == null) View.GONE else View.VISIBLE
         if (t != null) {
@@ -108,31 +108,19 @@ class MarketFragment : Fragment() {
         }
     }
 
-    private fun regimeName(code: String?): String? = when (code) {
-        "trends_diverging" -> getString(R.string.regime_trends_diverging)
-        "unison_market" -> getString(R.string.regime_unison_market)
-        "mixed" -> getString(R.string.regime_mixed)
-        else -> null
-    }
-
     /** Фраза на языке приложения по ключам пакета, те же правила, что phrase_render в xpost.py. Незнакомый ключ — английский текст с сервера. */
     private fun phrase(d: Day): String {
         val k = d.phrase ?: return d.phraseEn
         val parts = mutableListOf<String>()
-        if (k.regime != null) parts += getString(when (k.regime) {
-            "trends_diverging" -> R.string.ph_trends_diverging
-            "unison_market" -> R.string.ph_unison_market
-            "mixed" -> R.string.ph_mixed
-            else -> return d.phraseEn
-        })
-        if (k.pendingTo != null) parts += getString(R.string.ph_pending, regimeName(k.pendingTo) ?: return d.phraseEn, k.pendingDays, k.pendingOf)
+        if (k.regime != null) parts += getString(Ui.regimePhrase(k.regime) ?: return d.phraseEn)
+        if (k.pendingTo != null) parts += getString(R.string.ph_pending, Ui.regime(requireContext(), k.pendingTo) ?: return d.phraseEn, k.pendingDays, k.pendingOf)
         val breadth = getString(when (k.breadth) {
             "down" -> R.string.ph_breadth_down
             "balanced" -> R.string.ph_breadth_balanced
             "up" -> R.string.ph_breadth_up
             else -> return d.phraseEn
         })
-        val majors = if (k.majorsPos == null) "" else "; " + getString(when (k.majorsPos) {
+        val majors = if (k.majorsPos == null) "" else getString(R.string.ph_sep) + getString(when (k.majorsPos) {
             "strongest" -> R.string.ph_majors_strongest
             "mid" -> R.string.ph_majors_mid
             "lag" -> R.string.ph_majors_lag
@@ -145,7 +133,7 @@ class MarketFragment : Fragment() {
             "flat" -> R.string.ph_move_flat
             else -> return d.phraseEn
         })
-        parts += "$breadth$majors$move."
+        parts += breadth + majors + move + getString(R.string.ph_end)
         return parts.joinToString(" ")
     }
 }

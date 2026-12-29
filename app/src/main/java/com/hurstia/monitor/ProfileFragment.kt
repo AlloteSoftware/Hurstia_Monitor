@@ -1,19 +1,25 @@
 package com.hurstia.monitor
 
+import android.Manifest
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.hurstia.monitor.databinding.FragmentProfileBinding
 import com.hurstia.monitor.databinding.ItemInfoBinding
 import com.hurstia.monitor.databinding.ItemRowBinding
+import com.hurstia.monitor.databinding.ItemSwitchBinding
 
-/** «Профиль»: токен с сайта или, если устройство подключено, аккаунт; язык, о приложении. */
+/** «Профиль»: токен с сайта или, если устройство подключено, аккаунт; уведомления, язык, о приложении. */
 class ProfileFragment : Fragment() {
     private val vm: MainViewModel by activityViewModels()
+    private var bind: (() -> Unit)? = null      // обновить переключатели; null, пока вкладки нет на экране
+    private val askNotices = registerForActivityResult(ActivityResultContracts.RequestPermission()) { bind?.invoke() }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, state: Bundle?): View {
         val b = FragmentProfileBinding.inflate(inflater, container, false)
@@ -34,8 +40,9 @@ class ProfileFragment : Fragment() {
             b.tvConnectError.visibility = if (s.busy || s.error != null) View.VISIBLE else View.GONE
         }
 
+        notices(b)
         row(b.rowLanguage, R.string.row_language, Lang.label(requireContext())) { Lang.choose(requireContext()) }
-        row(b.rowNotShown, R.string.row_not_shown, "") { Fmt.info(requireContext(), R.string.row_not_shown, getText(R.string.not_shown)) }
+        row(b.rowTerms, R.string.row_terms, "") { Terms.show(requireContext()) }
         row(b.rowAbout, R.string.row_about, BuildConfig.VERSION_NAME) {
             Fmt.info(requireContext(), R.string.app_name, listOf(
                 getString(R.string.about_version, BuildConfig.VERSION_NAME),
@@ -49,6 +56,38 @@ class ProfileFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         vm.refreshAccount()
+        bind?.invoke()          // вернулись из настроек телефона
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        bind = null
+    }
+
+    private fun notices(b: FragmentProfileBinding) {
+        val ctx = requireContext()
+        val rows = Notice.entries.map { n ->
+            ItemSwitchBinding.inflate(layoutInflater, b.boxNotices, true).also { r ->
+                r.tvSwitch.setText(n.title)
+                r.tvSwitchText.setText(n.text)
+                r.root.setOnClickListener {
+                    val on = !r.swOn.isChecked
+                    Notices.set(ctx, n, on)
+                    // запретили раньше — Android молча откажет, и останется строка со ссылкой на настройки
+                    if (on && !Notices.allowed(ctx, n) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+                        askNotices.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    bind?.invoke()
+                }
+                if (BuildConfig.DEBUG) r.root.setOnLongClickListener { Notices.rehearse(ctx); true }
+            }
+        }
+        b.tvNoticesOff.setOnClickListener { startActivity(Notices.settings(ctx)) }
+        bind = {
+            Notice.entries.forEachIndexed { i, n -> rows[i].swOn.isChecked = Notices.wanted(ctx, n) && Notices.allowed(ctx, n) }
+            val off = Notice.entries.any { Notices.wanted(ctx, it) && !Notices.allowed(ctx, it) }
+            b.tvNoticesOff.visibility = if (off) View.VISIBLE else View.GONE
+        }
+        bind?.invoke()
     }
 
     override fun onHiddenChanged(hidden: Boolean) {

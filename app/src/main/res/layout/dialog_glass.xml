@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Содержимое любого окна поверх экрана: тело и внизу кнопки. Длинное тело сжимается, кнопки всегда видны. Собирает Fmt.dialog -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="8dp">
+
+    <FrameLayout
+        android:id="@+id/boxBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="14dp">
+
+        <TextView
+            android:id="@+id/btnCancel"
+            style="@style/DialogButton"
+            android:background="@drawable/bg_button_quiet"
+            android:textColor="@color/accent"/>
+
+        <TextView
+            android:id="@+id/btnOk"
+            style="@style/DialogButton"
+            android:background="@drawable/bg_button"
+            android:textColor="@color/on_accent"/>
+    </LinearLayout>
+</LinearLayout>
