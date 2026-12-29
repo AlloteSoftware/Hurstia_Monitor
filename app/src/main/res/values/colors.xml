@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Палитра из макета hurstia_monitor_market_v1.2.6; имена как в Terminal. 29.12: золото спокойнее, #C8A25A вместо #E3AF35.
+     Другой оттенок — accent, accent_dark и те же цифры в accent_line (40%) и sep (18%) -->
+<resources>
+    <color name="accent">#C8A25A</color>
+    <color name="accent_dark">#8A6C35</color>
+    <color name="accent_line">#66C8A25A</color>
+    <color name="on_accent">#1A140A</color>
+    <color name="sep">#2EC8A25A</color>
+
+    <color name="bg_dark">#0B0B0F</color>
+    <color name="bg_surface">#15151B</color>
+    <color name="bg_card_glass">#A6101015</color>
+    <color name="bg_bar_glass">#A60B0B0F</color>
+    <color name="track">#14FFFFFF</color>
+
+    <color name="text_primary">#D6D6DC</color>
+    <color name="text_secondary">#9A9AA4</color>
+    <color name="muted">#7C7C86</color>
+</resources>

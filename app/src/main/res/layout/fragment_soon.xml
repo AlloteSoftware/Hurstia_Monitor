@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Вкладка, которой пока нет -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="32dp">
+
+    <TextView
+        style="@style/Text.Value"
+        android:text="@string/soon"
+        android:textColor="@color/accent"/>
+
+    <TextView
+        style="@style/Text.Quiet"
+        android:gravity="center"
+        android:paddingTop="6dp"
+        android:text="@string/soon_portfolio"/>
+</LinearLayout>

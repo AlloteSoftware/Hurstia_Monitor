@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_tag">ru</string>
+
+    <string name="tab_market">Рынок</string>
+    <string name="tab_coins">Монеты</string>
+    <string name="tab_portfolio">Портфель</string>
+    <string name="tab_profile">Профиль</string>
+
+    <string name="data_for">данные за %1$s</string>
+    <string name="state_loading">Загрузка…</string>
+    <string name="state_offline">Нет связи: показаны сохранённые данные за %1$s</string>
+    <string name="state_offline_empty">Нет связи. Потяните вниз, чтобы повторить.</string>
+    <string name="state_server">Сервер не отвечает: показаны сохранённые данные за %1$s</string>
+    <string name="state_server_empty">Сервер не отвечает. Потяните вниз, чтобы повторить.</string>
+    <string name="state_update">Эта версия не умеет читать новые данные. Обновите приложение.</string>
+
+    <string name="regime_label">Режим · %1$s</string>
+    <string name="regime_day">день %1$d</string>
+    <string name="threshold">ближайший порог: %1$s %2$s</string>
+    <string name="threshold_left">осталось %1$s</string>
+    <string name="momentum_label">Работает ли моментум · неделя до %1$s</string>
+    <string name="momentum_norm">Сильные против слабых, обычно для режима %1$s</string>
+    <string name="momentum_no_norm">Сильные монеты против слабых</string>
+    <string name="majors_title">Мейджоры · место по моментуму в топ-100 · изменение за 7 дн</string>
+
+    <string name="ph_trends_diverging">Монеты идут каждая своим путём: что у вас в портфеле, важнее того, куда идёт рынок.</string>
+    <string name="ph_unison_market">Большинство монет ходит вместе с рынком: его направление важнее выбора монет.</string>
+    <string name="ph_mixed">Чёткой картины нет: монеты частью идут за рынком, частью своим путём.</string>
+    <string name="ph_pending">Подтверждается переход в %1$s (%2$d/%3$d дн).</string>
+    <string name="ph_breadth_down">За 28 дней большинство монет в минусе</string>
+    <string name="ph_breadth_balanced">За 28 дней растущих и падающих монет примерно поровну</string>
+    <string name="ph_breadth_up">За 28 дней большинство монет в плюсе</string>
+    <string name="ph_majors_strongest">крупные монеты среди самых сильных</string>
+    <string name="ph_majors_mid">крупные монеты в середине списка</string>
+    <string name="ph_majors_lag">крупные монеты слабее большинства</string>
+    <string name="ph_move_up">\u0020и за неделю поднялись</string>
+    <string name="ph_move_down">\u0020и за неделю опустились</string>
+    <string name="ph_move_flat">, за неделю почти без изменений</string>
+    <string name="ph_lag_up">, но за неделю поднялись</string>
+    <string name="ph_lag_down">\u0020и за неделю опустились</string>
+
+    <string name="info_regime_title">Режим рынка</string>
+    <string name="info_regime"><b>TRENDS DIVERGING</b> — fission ≥ 0.19 и unison ≤ 0.75: монеты идут каждая своим путём.\n\n<b>UNISON MARKET</b> — unison ≥ 0.80: всё ходит вместе, выбор отдельных монет значит меньше.\n\n<b>MIXED</b> — всё, что между.\n\nРежим включается по этим порогам и держится, пока показатели не пройдут второй, более мягкий порог: UNISON MARKET — пока unison ≥ 0.77, TRENDS DIVERGING — пока fission ≥ 0.17 и unison ≤ 0.77. Полоса показывает, насколько близко ближайший из этих порогов.</string>
+    <string name="info_breadth">Доля монет с положительным 28-дневным моментумом.</string>
+    <string name="info_fission">Насколько по-разному монеты сходили за 28 дней: high — рынок раскололся на сильных и слабых, low — монеты идут одинаково.\n\nНиже 0.14 — low, 0.14–0.24 — near (близко к порогу режима), от 0.24 — high.</string>
+    <string name="info_unison">Насколько монеты ходят вместе с рынком за последние 28 дней (средняя корреляция, от 0 до 1).\n\nНиже 0.70 — low, 0.70–0.80 — near (близко к порогу режима), от 0.80 — high.</string>
+    <string name="info_breakaway">Насколько лидеры оторвались от типичной монеты за 28 дней.\n\nlow — лидеры не отрываются, near — обычный уровень, high — несколько монет убежали далеко вперёд. Слово сравнивает сегодняшнее значение с медианой за последние 365 дней.\n\nЭто описание рынка сейчас, а не прогноз.</string>
+    <string name="info_momentum_title">Работает ли моментум</string>
+    <string name="info_momentum">20 самых сильных монет топ-100 (по 28-дневному месту) минус 20 самых слабых: разница их доходности за следующие 7 дней. Выше нуля — сильные остались сильнее, ниже нуля — лучше шли слабые.\n\nРядом — обычное значение для текущего режима. Считается раз в неделю, промахи включены.</string>
+    <string name="info_majors_title">Мейджоры</string>
+    <string name="info_majors">Место среди 100 самых ликвидных монет по изменению цены за 28 дней: #1 — сильнее всех, #100 — слабее всех.\n\nСправа — как место изменилось за 7 дней: +5 — поднялась на пять мест, −2 — опустилась на два.\n\nЭто то, где монета сейчас, а не прогноз.</string>
+
+    <string name="soon">Скоро</string>
+    <string name="soon_portfolio">Как ваши монеты ходят вместе</string>
+
+    <string name="row_language">Язык / Language</string>
+    <string name="row_not_shown">Чего мы не показываем</string>
+    <string name="row_about">О приложении</string>
+    <string name="lang_system">Как в системе</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="not_shown"><b>Прогнозы и сигналы.</b> Приложение описывает рынок таким, какой он сейчас, и не говорит, что купить или продать.\n\n<b>Список лидеров.</b> Место описывает прошедшие 28 дней. Список самых сильных монет выглядел бы советом их купить.\n\n<b>«Эта монета лучше».</b> Числа не оценивают монеты, а только измеряют.</string>
+    <string name="disclaimer_short">Алгоритмические измерения, не прогнозы и не финансовый совет. Решения — ваши.</string>
+    <string name="disclaimer">Hurstia публикует алгоритмические измерения и статистику, а не прогнозы или торговые рекомендации. Ничто здесь не является финансовым советом. Торговые решения вы принимаете сами. Криптоактивы очень волатильны.</string>
+
+    <string name="search_hint">тикер или название</string>
+    <string name="mine_title">Мои монеты</string>
+    <string name="mine_empty">Нажмите ☆ у монеты, чтобы добавить её сюда</string>
+    <string name="all_coins">Все монеты · по обороту, дальше по алфавиту</string>
+    <string name="not_found">Ничего не нашлось</string>
+    <string name="tap_retry">Нажмите, чтобы повторить</string>
+    <string name="mine_add">В мои монеты</string>
+    <string name="mine_remove">Убрать из моих монет</string>
+    <string name="cd_back">Назад</string>
+    <string name="about_need_token">Описание открывается после бесплатной регистрации: введите токен с сайта во вкладке «Профиль».</string>
+    <string name="btn_token">Ввести токен</string>
+    <string name="tags_title">С чем связан токен</string>
+    <string name="sector_born">%1$s · с %2$s года</string>
+    <string name="turnover_place">Место по обороту за 30 дней</string>
+    <string name="of_100">%1$d из 100</string>
+    <string name="chart_row">График цены · TradingView</string>
+    <string name="chart_failed">График не загрузился. Нажмите, чтобы повторить.</string>
+    <string name="coin_disclaimer">Описание, а не прогноз и не совет. Решения — ваши.</string>
+
+    <string name="token_title">Токен с сайта</string>
+    <string name="token_text">Открывает описания монет. Регистрация бесплатная, токен работает один раз и живёт 10 минут.</string>
+    <string name="btn_connect">Подключить устройство</string>
+    <string name="connecting">Подключаю…</string>
+    <string name="acc_email">Аккаунт</string>
+    <string name="acc_tier">Тариф</string>
+    <string name="acc_device">Это устройство</string>
+    <string name="acc_left">Новых описаний на сегодня</string>
+    <string name="acc_left_of">%1$d из %2$d</string>
+
+    <string name="err_token">Токен неверный, уже использован или старше 10 минут. Возьмите новый на сайте.</string>
+    <string name="err_other">Это устройство подключено к другому аккаунту. Отключите его там на сайте, этот токен ещё годится.</string>
+    <string name="err_devices">Уже подключено три устройства. Отключите лишнее на сайте, этот токен ещё годится.</string>
+    <string name="err_binds">Слишком много новых подключений за 30 дней. Попробуйте позже.</string>
+    <string name="err_device">Устройство не подключено. Введите новый токен во вкладке «Профиль».</string>
+    <string name="err_limit">Новые описания на сегодня закончились. Лимит обновится через %1$d ч %2$d мин.</string>
+    <string name="err_wait">Слишком часто. Повторите через %1$d с.</string>
+    <string name="err_coin">Описания этой монеты пока нет.</string>
+    <string name="err_server">Сервер не отвечает.</string>
+    <string name="err_offline">Нет связи.</string>
+    <string name="err_key">Телефон не смог создать защищённый ключ.</string>
+    <string name="err_other_code">Что-то пошло не так (%1$s).</string>
+</resources>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Фон на весь экран, под системные панели; отступы колонке column задаёт MainActivity -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_main"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_main_scrim"/>
+
+    <LinearLayout
+        android:id="@+id/column"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/head"
+            layout="@layout/include_head"/>
+
+        <FrameLayout
+            android:id="@+id/host"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/sep"/>
+
+        <LinearLayout
+            android:id="@+id/tabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/bg_bar_glass"
+            android:orientation="horizontal"
+            android:paddingStart="7dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="7dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                style="@style/Tab"
+                android:drawableTop="@drawable/ic_market"
+                android:text="@string/tab_market"/>
+
+            <TextView
+                style="@style/Tab"
+                android:drawableTop="@drawable/ic_coins"
+                android:text="@string/tab_coins"/>
+
+            <TextView
+                style="@style/Tab"
+                android:drawableTop="@drawable/ic_portfolio"
+                android:text="@string/tab_portfolio"/>
+
+            <TextView
+                style="@style/Tab"
+                android:drawableTop="@drawable/ic_profile"
+                android:text="@string/tab_profile"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

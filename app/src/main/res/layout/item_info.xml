@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Строка «название — значение», без нажатия -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="44dp"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp">
+
+    <TextView
+        android:id="@+id/tvInfoName"
+        style="@style/Text"
+        android:layout_marginEnd="12dp"/>
+
+    <TextView
+        android:id="@+id/tvInfoValue"
+        style="@style/Text.Quiet"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:ellipsize="middle"
+        android:gravity="end"
+        android:singleLine="true"/>
+</LinearLayout>

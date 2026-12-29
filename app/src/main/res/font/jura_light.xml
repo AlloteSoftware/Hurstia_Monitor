@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Jura Light 300 одним начертанием: для надписи HURSTIA (как на сайте) -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font android:font="@font/jura" android:fontStyle="normal" android:fontWeight="400"
+          android:fontVariationSettings="'wght' 300"/>
+</font-family>
