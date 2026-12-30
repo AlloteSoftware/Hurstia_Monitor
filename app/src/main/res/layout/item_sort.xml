@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
-    android:background="@drawable/bg_glass_panel"
+    android:background="@drawable/bg_head_panel"
     android:orientation="horizontal"
     android:padding="4dp">
 
@@ -18,7 +18,7 @@
         style="@style/Chip"
         android:drawableEnd="@drawable/ic_down"
         android:drawablePadding="2dp"
-        android:drawableTint="@color/tab_color"/>
+        android:drawableTint="@color/menu_color"/>
 
     <TextView
         android:id="@+id/btnMine"

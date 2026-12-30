@@ -16,7 +16,7 @@
         android:layout_marginStart="50dp"
         android:paddingTop="6dp"
         android:layout_marginEnd="50dp"
-        android:paddingBottom="6dp">
+        android:paddingBottom="2dp">
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -45,9 +45,12 @@
 
         <TextView
             android:id="@+id/tvSub"
-            style="@style/Text.Label"
+            style="@style/Text"
+            android:layout_marginTop="4dp"
             android:ellipsize="end"
-            android:maxLines="1"/>
+            android:maxLines="1"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"/>
     </LinearLayout>
 
     <ImageButton

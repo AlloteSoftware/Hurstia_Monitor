@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Подложка примечания: текст читается и поверх яркой части фона; без рамки — это не плитка -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/bg_note"/>
+    <corners android:radius="12dp"/>
+</shape>

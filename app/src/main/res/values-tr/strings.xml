@@ -87,7 +87,8 @@
     <string name="btn_mark">İşaretle</string>
     <string name="btn_site">Siteye git</string>
     <string name="cd_back">Geri</string>
-    <string name="about_need_token">Açıklama ücretsiz kayıttan sonra açılır: sitedeki tokenı “Profil” sekmesine girin.</string>
+    <string name="guest_end">%1$d coinin açıklamasını açtınız; hesapsız sınır budur. Ücretsiz hesapla tüm coinlerin açıklamaları açılır.</string>
+    <string name="guest_left">Hesapsız kalan açıklama: %1$d</string>
     <string name="btn_token">Token gir</string>
     <string name="tags_title">Token neye bağlı</string>
     <string name="sector_born">%1$s · %2$s yılından beri</string>

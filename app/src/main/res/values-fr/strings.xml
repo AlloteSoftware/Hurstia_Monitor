@@ -87,7 +87,8 @@
     <string name="btn_mark">Marquer</string>
     <string name="btn_site">Site web</string>
     <string name="cd_back">Retour</string>
-    <string name="about_need_token">La description s’ouvre après une inscription gratuite : saisissez le jeton du site dans l’onglet « Profil ».</string>
+    <string name="guest_end">Vous avez ouvert les descriptions de %1$d cryptos, la limite sans compte. Un compte gratuit ouvre les descriptions de toutes les cryptos.</string>
+    <string name="guest_left">Descriptions restantes sans compte : %1$d</string>
     <string name="btn_token">Saisir un jeton</string>
     <string name="tags_title">À quoi le token est lié</string>
     <string name="sector_born">%1$s · depuis %2$s</string>

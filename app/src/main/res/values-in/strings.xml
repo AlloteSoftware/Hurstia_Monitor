@@ -87,7 +87,8 @@
     <string name="btn_mark">Tandai</string>
     <string name="btn_site">Ke situs</string>
     <string name="cd_back">Kembali</string>
-    <string name="about_need_token">Deskripsi terbuka setelah pendaftaran gratis: masukkan token dari situs di tab “Profil”.</string>
+    <string name="guest_end">Anda telah membuka deskripsi %1$d koin, batas tanpa akun. Dengan akun gratis, deskripsi semua koin terbuka.</string>
+    <string name="guest_left">Sisa deskripsi tanpa akun: %1$d</string>
     <string name="btn_token">Masukkan token</string>
     <string name="tags_title">Token ini terkait dengan apa</string>
     <string name="sector_born">%1$s · sejak %2$s</string>

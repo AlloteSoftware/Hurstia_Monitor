@@ -67,11 +67,14 @@ object Ui {
         val text = if (Account.now.bound) a.getString(R.string.mine_full, Mine.limit() ?: 0) else
             (if (left == null) a.getString(R.string.mine_change) else a.getString(R.string.mine_wait, left / 60, left % 60)) +
                 "\n\n" + a.getString(R.string.mine_need_account)
-        Fmt.dialog(a, title, Fmt.textBody(a, text), ok = R.string.btn_site, cancel = R.string.btn_cancel) {
-            val tag = a.getString(R.string.lang_tag)
-            val page = Uri.parse("https://hurstia.com/" + if (tag == "en") "" else "$tag/")
-            try { a.startActivity(Intent(Intent.ACTION_VIEW, page)) } catch (e: ActivityNotFoundException) { /* нет браузера */ }
-        }
+        Fmt.dialog(a, title, Fmt.textBody(a, text), ok = R.string.btn_site, cancel = R.string.btn_cancel) { site(a) }
+    }
+
+    /** Сайт на языке приложения. */
+    fun site(a: Activity) {
+        val tag = a.getString(R.string.lang_tag)
+        val page = Uri.parse("https://hurstia.com/" + if (tag == "en") "" else "$tag/")
+        try { a.startActivity(Intent(Intent.ACTION_VIEW, page)) } catch (e: ActivityNotFoundException) { /* нет браузера */ }
     }
 
     fun pin(b: ImageView, on: Boolean) {

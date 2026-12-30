@@ -87,7 +87,8 @@
     <string name="btn_mark">Đánh dấu</string>
     <string name="btn_site">Trang web</string>
     <string name="cd_back">Quay lại</string>
-    <string name="about_need_token">Phần mô tả mở ra sau khi đăng ký miễn phí: nhập token từ trang web trong tab “Hồ sơ”.</string>
+    <string name="guest_end">Bạn đã mở mô tả của %1$d coin, giới hạn khi không có tài khoản. Tài khoản miễn phí mở mô tả của tất cả các coin.</string>
+    <string name="guest_left">Số mô tả còn lại khi không có tài khoản: %1$d</string>
     <string name="btn_token">Nhập token</string>
     <string name="tags_title">Token gắn với điều gì</string>
     <string name="sector_born">%1$s · từ %2$s</string>

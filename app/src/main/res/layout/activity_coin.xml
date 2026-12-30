@@ -50,6 +50,12 @@
                         android:lineSpacingMultiplier="1.15"/>
 
                     <TextView
+                        android:id="@+id/btnSite"
+                        style="@style/MainButton"
+                        android:text="@string/btn_site"
+                        android:visibility="gone"/>
+
+                    <TextView
                         android:id="@+id/btnToken"
                         style="@style/MainButton"
                         android:text="@string/btn_token"
@@ -84,6 +90,12 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"/>
+
+                        <TextView
+                            android:id="@+id/tvGuest"
+                            style="@style/Text.Label"
+                            android:layout_marginTop="12dp"
+                            android:visibility="gone"/>
                     </LinearLayout>
                 </LinearLayout>
 
@@ -111,10 +123,7 @@
                 </LinearLayout>
 
                 <TextView
-                    style="@style/Text.Label"
-                    android:layout_width="match_parent"
-                    android:gravity="center"
-                    android:paddingTop="10dp"
+                    style="@style/Note"
                     android:text="@string/coin_disclaimer"/>
             </LinearLayout>
         </ScrollView>

@@ -11,7 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.hurstia.monitor.databinding.ActivityCoinBinding
 import com.hurstia.monitor.databinding.ItemTagBinding
 
-/** Карточка монеты: описание и метки (нужно подключённое устройство, кроме Coin.isOpen), место по обороту, ссылка на график. */
+/** Карточка монеты: описание и метки (без аккаунта — у нескольких монет, счёт ведёт сервер), место по обороту, ссылка на график. */
 class CoinActivity : AppCompatActivity() {
     private lateinit var b: ActivityCoinBinding
     private lateinit var id: String
@@ -32,8 +32,9 @@ class CoinActivity : AppCompatActivity() {
         Ui.back(this, b.head)
         b.head.imgStar.visibility = View.VISIBLE
         b.head.boxTitle.setOnClickListener { Ui.toggleMine(this, id) }       // значок мал, поэтому нажимается весь заголовок
-        listOf(b.head.boxTitle, b.btnToken).forEach { Fmt.press(it, 0.95f) }
-        b.btnToken.foreground = Fmt.raisedFg(this, 12f)
+        listOf(b.head.boxTitle, b.btnSite, b.btnToken).forEach { Fmt.press(it, 0.95f) }
+        listOf(b.btnSite, b.btnToken).forEach { it.foreground = Fmt.raisedFg(this, 12f) }
+        b.btnSite.setOnClickListener { Ui.site(this) }
         val star = { Ui.star(b.head.imgStar, Mine.has(this, id), !Mine.has(this, id) && !Mine.canAdd(this, id)) }
         Mine.list(this).observe(this) { star() }
         Account.state.observe(this) { star() }
@@ -59,7 +60,7 @@ class CoinActivity : AppCompatActivity() {
         b.btnToken.setOnClickListener {
             startActivity(MainActivity.intent(this, MainActivity.PROFILE))
         }
-        b.tvAboutState.setOnClickListener { if (canRead()) load() }
+        b.tvAboutState.setOnClickListener { load() }
         vm.state.observe(this) { bind(it) }
         Account.state.observe(this) { bind(vm.state.value ?: CoinState()) }
     }
@@ -69,23 +70,26 @@ class CoinActivity : AppCompatActivity() {
         load()
     }
 
-    private fun canRead() = Account.now.bound || Coin.isOpen(id)
-
     private fun load() = vm.load(id, getString(R.string.lang_tag))
 
     private fun bind(s: CoinState) {
         val a = s.about
         b.boxAbout.visibility = if (a == null) View.GONE else View.VISIBLE
+        val end = (s.error as? ApiFail)?.takeIf { it.code == "guest" }          // без аккаунта монеты кончились
         val note = when {
             a != null -> null
             s.loading -> getString(R.string.state_loading)
-            !canRead() -> getString(R.string.about_need_token)
+            end != null -> getString(R.string.guest_end, end.body.optInt("limit"))
             s.error != null -> Ui.error(this, s.error) + "\n" + getString(R.string.tap_retry)
             else -> null
         }
         b.tvAboutState.text = note
         b.tvAboutState.visibility = if (note == null) View.GONE else View.VISIBLE
-        b.btnToken.visibility = if (a == null && !s.loading && !canRead()) View.VISIBLE else View.GONE
+        b.btnSite.visibility = if (a == null && end != null) View.VISIBLE else View.GONE
+        b.btnToken.visibility = b.btnSite.visibility
+        val left = if (Account.now.bound || Coin.isOpen(id)) null else Account.now.guestLeft
+        b.tvGuest.visibility = if (a == null || left == null) View.GONE else View.VISIBLE
+        b.tvGuest.text = getString(R.string.guest_left, left ?: 0)
         if (a == null) return
 
         b.tvAbout.text = a.text

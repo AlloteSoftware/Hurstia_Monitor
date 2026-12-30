@@ -16,13 +16,17 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import kotlin.math.roundToInt
 
-/** Список плиток. Плитки у края растворяются, если за ним есть ещё. */
+/** Список плиток. Остановился — встаёт ровно по краю плитки; плитка, которую край режет, растворяется. */
 class CoinList(ctx: Context, attrs: AttributeSet?) : RecyclerView(ctx, attrs) {
-    /** Закреплённые занимают не больше половины свободной высоты, дальше прокручиваются внутри себя. */
+    /** Закреплённые занимают не больше половины свободной высоты и всегда целое число плиток, дальше прокручиваются внутри себя. */
     var half = false
 
     /** Плитка поднята. Палец за краем списка считается стоящим на краю: область прокручивается, а плитка идёт вместе с ней. */
     var dragging = false
+        set(on) {
+            field = on
+            if (!on) post { settle() }
+        }
 
     private val fade = Fmt.dp(ctx, 28f)
 
@@ -31,16 +35,40 @@ class CoinList(ctx: Context, attrs: AttributeSet?) : RecyclerView(ctx, attrs) {
         setFadingEdgeLength(fade)
     }
 
-    // сила нарастает с прокруткой, а не скачком; поднятая плитка у края остаётся видна целиком
-    override fun getTopFadingEdgeStrength(): Float =
-        if (dragging) 0f else (computeVerticalScrollOffset().toFloat() / fade).coerceIn(0f, 1f)
+    /** Высота строки вместе с промежутком под ней. */
+    private fun step(v: View) = v.measuredHeight + (v.layoutParams as MarginLayoutParams).run { topMargin + bottomMargin }
 
-    override fun getBottomFadingEdgeStrength(): Float = if (dragging) 0f else
-        ((computeVerticalScrollRange() - computeVerticalScrollOffset() - computeVerticalScrollExtent()).toFloat() / fade).coerceIn(0f, 1f)
+    private fun edge(last: Boolean): View? = (layoutManager as? LinearLayoutManager)?.run {
+        findViewByPosition(if (last) findLastVisibleItemPosition() else findFirstVisibleItemPosition())
+    }
 
-    override fun onMeasure(w: Int, h: Int) =
-        super.onMeasure(w, if (half && MeasureSpec.getMode(h) != MeasureSpec.UNSPECIFIED)
-            MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(h) / 2, MeasureSpec.AT_MOST) else h)
+    /** Сила растворения: ноль, когда край списка совпал с краем плитки, поэтому на стыке списков рамки целые. */
+    private fun strength(cut: Int, step: Int): Float = if (dragging) 0f else (minOf(cut, step - cut).toFloat() / fade).coerceIn(0f, 1f)
+
+    override fun getTopFadingEdgeStrength(): Float = edge(false)?.let { strength(-it.top, step(it)) } ?: 0f
+
+    override fun getBottomFadingEdgeStrength(): Float = edge(true)?.let { strength(it.top + step(it) - height, step(it)) } ?: 0f
+
+    /** Довести до ближайшего края плитки; в самом конце списка — оставить как есть. */
+    fun settle() {
+        val v = edge(false) ?: return
+        val cut = -v.top
+        if (dragging || scrollState != SCROLL_STATE_IDLE || cut <= 0 || !canScrollVertically(1)) return
+        smoothScrollBy(0, if (cut * 2 < step(v)) -cut else step(v) - cut)
+    }
+
+    override fun onScrollStateChanged(state: Int) {
+        if (state == SCROLL_STATE_IDLE) post { settle() }
+    }
+
+    override fun onMeasure(w: Int, h: Int) {
+        if (!half || MeasureSpec.getMode(h) == MeasureSpec.UNSPECIFIED) return super.onMeasure(w, h)
+        val max = MeasureSpec.getSize(h) / 2
+        super.onMeasure(w, MeasureSpec.makeMeasureSpec(max, MeasureSpec.AT_MOST))
+        val step = getChildAt(0)?.let { step(it) } ?: return
+        if (measuredHeight < max || step <= 0) return                         // поместились все
+        super.onMeasure(w, MeasureSpec.makeMeasureSpec((max / step).coerceAtLeast(1) * step, MeasureSpec.AT_MOST))
+    }
 
     override fun dispatchTouchEvent(e: MotionEvent): Boolean {
         if (!dragging) return super.dispatchTouchEvent(e)
@@ -124,6 +152,7 @@ class FastBar(ctx: Context, attrs: AttributeSet?) : View(ctx, attrs) {
                 held = false
                 bubble?.visibility = GONE
                 follow()
+                (list as? CoinList)?.settle()
             }
         }
         invalidate()

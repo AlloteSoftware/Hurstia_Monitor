@@ -22,7 +22,7 @@ interface Signer {
     fun sign(data: ByteArray): ByteArray
 }
 
-/** Привязка устройства и запросы с подписью; без подписи — только открытые монеты (hurstia_monitor.md §3.5). Вызывать не из главного потока. */
+/** Привязка устройства и запросы с подписью; без аккаунта — описания нескольких монет (guestAbout), без подписи — только открытые монеты (hurstia_monitor.md §3.5). Вызывать не из главного потока. */
 class DeviceApi(private val signer: Signer, private val base: String = SITE) {
     private val key = b64(signer.spki)
 
@@ -51,12 +51,22 @@ class DeviceApi(private val signer: Signer, private val base: String = SITE) {
     fun about(coin: String, lang: String): JSONObject =
         get(aboutPath(coin, lang))
 
-    private fun get(path: String): JSONObject {
-        fun once(): JSONObject {
-            val t = (System.currentTimeMillis() / 1000 + clock).toString()
-            return call(base, "GET", path, mapOf("X-Hurstia-Device" to id, "X-Hurstia-Time" to t,
-                "X-Hurstia-Sign" to sign("HURSTIA1\nGET\n$path\n$t\n$id")), null)
+    /** Без аккаунта: сервер считает монеты по метке устройства [hw]; предел — отказ "guest". */
+    fun guestAbout(coin: String, lang: String, hw: String): JSONObject {
+        val path = aboutPath(coin, lang)
+        return timed { t ->
+            call(base, "GET", path, mapOf("X-Hurstia-Key" to key, "X-Hurstia-Hw" to hw, "X-Hurstia-Time" to t,
+                "X-Hurstia-Sign" to sign("HURSTIA1\nGUEST\n$path\n$t\n$key\n$hw")), null)
         }
+    }
+
+    private fun get(path: String): JSONObject = timed { t ->
+        call(base, "GET", path, mapOf("X-Hurstia-Device" to id, "X-Hurstia-Time" to t,
+            "X-Hurstia-Sign" to sign("HURSTIA1\nGET\n$path\n$t\n$id")), null)
+    }
+
+    private fun timed(ask: (String) -> JSONObject): JSONObject {
+        fun once() = ask((System.currentTimeMillis() / 1000 + clock).toString())
         return try {
             once()
         } catch (e: ApiFail) {

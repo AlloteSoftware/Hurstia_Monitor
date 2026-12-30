@@ -28,7 +28,7 @@ class CoinViewModel : ViewModel() {
                 val saved = withContext(Dispatchers.IO) { Account.savedAbout(coin, lang) }
                 old = saved?.first
                 if (saved != null) shown = lang
-                val ask = (Account.now.bound || Coin.isOpen(coin)) && (saved == null || saved.second)
+                val ask = saved == null || saved.second
                 live.value = CoinState(old, loading = old == null && ask)
                 if (ask) {
                     val fresh = withContext(Dispatchers.IO) { Account.fetchAbout(coin, lang) }

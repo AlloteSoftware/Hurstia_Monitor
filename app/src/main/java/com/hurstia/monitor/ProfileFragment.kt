@@ -55,7 +55,7 @@ class ProfileFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        vm.refreshAccount()
+        if (!isHidden) vm.refreshAccount()       // вкладка создаётся заранее; при показе обновит onHiddenChanged
         bind?.invoke()          // вернулись из настроек телефона
     }
 

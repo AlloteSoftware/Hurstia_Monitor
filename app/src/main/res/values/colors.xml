@@ -11,6 +11,8 @@
     <color name="bg_dark">#0B0B0F</color>
     <color name="bg_surface">#15151B</color>
     <color name="bg_card_glass">#A6101015</color>
+    <color name="bg_head_glass">#D91B1813</color>
+    <color name="bg_note">#BF0B0B0F</color>
     <color name="bg_bar_glass">#A60B0B0F</color>
     <color name="track">#14FFFFFF</color>
 

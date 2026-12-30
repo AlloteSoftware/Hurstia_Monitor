@@ -37,16 +37,16 @@
             android:layout_height="1dp"
             android:background="@color/sep"/>
 
-        <LinearLayout
+        <com.hurstia.monitor.MenuBar
             android:id="@+id/tabs"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/bg_bar_glass"
             android:orientation="horizontal"
             android:paddingStart="7dp"
-            android:paddingTop="8dp"
+            android:paddingTop="5dp"
             android:paddingEnd="7dp"
-            android:paddingBottom="8dp">
+            android:paddingBottom="5dp">
 
             <TextView
                 style="@style/Tab"
@@ -67,6 +67,6 @@
                 style="@style/Tab"
                 android:drawableTop="@drawable/ic_profile"
                 android:text="@string/tab_profile"/>
-        </LinearLayout>
+        </com.hurstia.monitor.MenuBar>
     </LinearLayout>
 </FrameLayout>

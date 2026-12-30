@@ -39,7 +39,8 @@
 
                 <LinearLayout
                     android:id="@+id/cardRegime"
-                    style="@style/Card">
+                    style="@style/Card"
+                    android:background="@drawable/bg_head_panel">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -200,12 +201,7 @@
                 </LinearLayout>
 
                 <TextView
-                    style="@style/Text.Label"
-                    android:layout_width="match_parent"
-                    android:gravity="center"
-                    android:paddingStart="6dp"
-                    android:paddingTop="10dp"
-                    android:paddingEnd="6dp"
+                    style="@style/Note"
                     android:text="@string/disclaimer_short"/>
             </LinearLayout>
         </LinearLayout>

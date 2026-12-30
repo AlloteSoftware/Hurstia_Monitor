@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Всегда тёмная тема, шрифт Jura (как Terminal), акцент — золото -->
     <style name="Theme.HurstiaMonitor" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/accent</item>
@@ -12,6 +12,9 @@
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="android:colorBackground">@color/bg_dark</item>
         <item name="android:windowBackground">@color/bg_dark</item>
+        <!-- Заставка Android 12+: просто тёмный экран без значка, из него проявляется фон (MainActivity) -->
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/bg_dark</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@android:color/transparent</item>
         <item name="android:textColorPrimary">@color/text_primary</item>
         <item name="android:textColorSecondary">@color/text_secondary</item>
         <item name="android:fontFamily">@font/jura_family</item>
@@ -109,6 +112,19 @@
         <item name="android:paddingBottom">10dp</item>
     </style>
 
+    <!-- «Не прогноз и не совет» внизу экрана -->
+    <style name="Note" parent="Text.Label">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:background">@drawable/bg_note</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
     <!-- Кнопка выбора порядка; ширина по тексту, лишнее место делится поровну -->
     <style name="Chip" parent="">
         <item name="android:layout_width">wrap_content</item>
@@ -119,7 +135,7 @@
         <item name="android:gravity">center</item>
         <item name="android:paddingStart">6dp</item>
         <item name="android:paddingEnd">6dp</item>
-        <item name="android:textColor">@color/tab_color</item>
+        <item name="android:textColor">@color/menu_color</item>
         <item name="android:textSize">12sp</item>
         <item name="android:maxLines">1</item>
         <item name="android:background">@drawable/bg_tab</item>
@@ -131,14 +147,14 @@
         <item name="android:layout_weight">1</item>
         <item name="android:layout_marginStart">3dp</item>
         <item name="android:layout_marginEnd">3dp</item>
-        <item name="android:paddingTop">6dp</item>
-        <item name="android:paddingBottom">6dp</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">4dp</item>
         <item name="android:gravity">center_horizontal</item>
-        <item name="android:drawablePadding">2dp</item>
-        <item name="android:drawableTint">@color/tab_color</item>
-        <item name="android:textColor">@color/tab_color</item>
-        <item name="android:textSize">11sp</item>
+        <item name="android:drawablePadding">@dimen/menu_gap</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:drawableTint">@color/menu_color</item>
+        <item name="android:textColor">@color/menu_color</item>
+        <item name="android:textSize">13sp</item>
         <item name="android:maxLines">1</item>
-        <item name="android:background">@drawable/bg_tab</item>
     </style>
 </resources>

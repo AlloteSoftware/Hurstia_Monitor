@@ -87,7 +87,8 @@
     <string name="btn_mark">Marcar</string>
     <string name="btn_site">Sitio web</string>
     <string name="cd_back">Atrás</string>
-    <string name="about_need_token">La descripción se abre tras un registro gratuito: introduzca el token del sitio en la pestaña «Perfil».</string>
+    <string name="guest_end">Ha abierto las descripciones de %1$d monedas, el límite sin cuenta. Con una cuenta gratuita se abren las descripciones de todas las monedas.</string>
+    <string name="guest_left">Descripciones restantes sin cuenta: %1$d</string>
     <string name="btn_token">Introducir token</string>
     <string name="tags_title">A qué está ligado el token</string>
     <string name="sector_born">%1$s · desde %2$s</string>

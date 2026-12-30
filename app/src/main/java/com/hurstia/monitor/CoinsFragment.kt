@@ -58,6 +58,7 @@ class CoinsFragment : Fragment() {
         for ((list, rows) in listOf(b.pins to top, b.list to adapter)) {
             list.layoutManager = LinearLayoutManager(ctx)
             list.adapter = rows
+            list.recycledViewPool.setMaxRecycledViews(COIN, 20)      // по умолчанию 5: остальные плитки экрана создавались бы заново при каждом обновлении
             ItemTouchHelper(CoinTouch(list, rows::movable, rows::sameGroup, rows::move, rows::lift, rows::drop)).attachToRecyclerView(list)
         }
         // плитки уступают ползунку место, поэтому он не попадает на звёздочку; ширина у обоих списков одна

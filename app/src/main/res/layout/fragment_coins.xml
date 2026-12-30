@@ -18,6 +18,7 @@
     <EditText
         android:id="@+id/etSearch"
         style="@style/Field"
+        android:background="@drawable/bg_head_panel"
         android:drawableStart="@drawable/ic_search"
         android:drawablePadding="8dp"
         android:drawableTint="@color/muted"

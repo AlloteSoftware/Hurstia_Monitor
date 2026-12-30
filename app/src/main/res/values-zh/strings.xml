@@ -87,7 +87,8 @@
     <string name="btn_mark">标记</string>
     <string name="btn_site">前往网站</string>
     <string name="cd_back">返回</string>
-    <string name="about_need_token">免费注册后即可查看介绍：请在“我的”标签页输入网站上的令牌。</string>
+    <string name="guest_end">您已打开 %1$d 个币种的介绍，这是无账户时的上限。免费账户可查看所有币种的介绍。</string>
+    <string name="guest_left">无账户剩余介绍数：%1$d</string>
     <string name="btn_token">输入令牌</string>
     <string name="tags_title">该代币与什么相关</string>
     <string name="sector_born">%1$s · 始于 %2$s 年</string>

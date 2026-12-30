@@ -87,7 +87,8 @@
     <string name="btn_mark">표시</string>
     <string name="btn_site">사이트로</string>
     <string name="cd_back">뒤로</string>
-    <string name="about_need_token">설명은 무료 가입 후 열립니다. 사이트에서 받은 토큰을 ‘프로필’ 탭에 입력하세요.</string>
+    <string name="guest_end">코인 %1$d개의 설명을 열었습니다. 계정 없이는 여기까지입니다. 무료 계정으로 모든 코인의 설명을 볼 수 있습니다.</string>
+    <string name="guest_left">계정 없이 남은 설명: %1$d</string>
     <string name="btn_token">토큰 입력</string>
     <string name="tags_title">토큰이 무엇과 연결되어 있는지</string>
     <string name="sector_born">%1$s · %2$s년부터</string>

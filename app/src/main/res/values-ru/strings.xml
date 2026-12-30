@@ -87,7 +87,8 @@
     <string name="btn_mark">Отметить</string>
     <string name="btn_site">На сайт</string>
     <string name="cd_back">Назад</string>
-    <string name="about_need_token">Описание открывается после бесплатной регистрации: введите токен с сайта во вкладке «Профиль».</string>
+    <string name="guest_end">Вы открыли описания %1$d монет — это предел без аккаунта. С бесплатным аккаунтом открываются описания всех монет.</string>
+    <string name="guest_left">Без аккаунта осталось описаний: %1$d</string>
     <string name="btn_token">Ввести токен</string>
     <string name="tags_title">С чем связан токен</string>
     <string name="sector_born">%1$s · с %2$s года</string>

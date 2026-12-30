@@ -87,7 +87,8 @@
     <string name="btn_mark">Označi</string>
     <string name="btn_site">Na sajt</string>
     <string name="cd_back">Nazad</string>
-    <string name="about_need_token">Opis se otvara posle besplatne registracije: unesite token sa sajta u kartici „Profil“.</string>
+    <string name="guest_end">Otvorili ste opise %1$d novčića, što je limit bez naloga. Sa besplatnim nalogom otvaraju se opisi svih novčića.</string>
+    <string name="guest_left">Preostalo opisa bez naloga: %1$d</string>
     <string name="btn_token">Unesi token</string>
     <string name="tags_title">Sa čim je token povezan</string>
     <string name="sector_born">%1$s · od %2$s.</string>

@@ -87,7 +87,8 @@
     <string name="btn_mark">Markieren</string>
     <string name="btn_site">Zur Website</string>
     <string name="cd_back">Zurück</string>
-    <string name="about_need_token">Die Beschreibung öffnet sich nach einer kostenlosen Registrierung: Geben Sie das Token von der Website im Tab „Profil“ ein.</string>
+    <string name="guest_end">Sie haben die Beschreibungen von %1$d Coins geöffnet, das Limit ohne Konto. Mit einem kostenlosen Konto öffnen sich die Beschreibungen aller Coins.</string>
+    <string name="guest_left">Verbleibende Beschreibungen ohne Konto: %1$d</string>
     <string name="btn_token">Token eingeben</string>
     <string name="tags_title">Woran der Token hängt</string>
     <string name="sector_born">%1$s · seit %2$s</string>

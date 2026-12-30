@@ -11,8 +11,8 @@ import org.json.JSONObject
 import java.io.File
 import java.io.IOException
 
-/** bound — устройство подключено к аккаунту; me — что известно об аккаунте с последнего ответа. */
-class AccountState(val bound: Boolean, val me: Me?)
+/** bound — устройство подключено к аккаунту; me — что известно об аккаунте с последнего ответа; guestLeft — сколько описаний осталось без аккаунта, null — ещё не открывали. */
+class AccountState(val bound: Boolean, val me: Me?, val guestLeft: Int?)
 
 /** Аккаунт на этом устройстве, один на всё приложение: привязка, тариф, описания монет с памятью на диске. */
 @SuppressLint("StaticFieldLeak")        // хранится только applicationContext
@@ -23,7 +23,7 @@ object Account {
     private val live = MutableLiveData<AccountState>()
     val state: LiveData<AccountState> get() = live
 
-    @Volatile var now = AccountState(false, null)
+    @Volatile var now = AccountState(false, null, null)
         private set
 
     private val prefs get() = app.getSharedPreferences("account", Context.MODE_PRIVATE)
@@ -33,23 +33,25 @@ object Account {
         app = ctx.applicationContext
         now = AccountState(prefs.getBoolean("bound", false), prefs.getString("me", null)?.let {
             try { Me.parse(JSONObject(it)) } catch (e: Exception) { null }
-        })
+        }, prefs.getInt("guest_left", -1).takeIf { it >= 0 })
         live.value = now
     }
 
     // ── дальше — не из главного потока ──
 
-    @SuppressLint("HardwareIds")            // метка «одно устройство — один аккаунт», hurstia_monitor.md §3.6
+    /** Метка устройства: одно устройство — один аккаунт, без аккаунта — счёт описаний (hurstia_monitor.md §3.6). */
+    @SuppressLint("HardwareIds")
+    private fun mark() = Settings.Secure.getString(app.contentResolver, Settings.Secure.ANDROID_ID).orEmpty()
+
     fun bind(token: String) {
-        val hw = Settings.Secure.getString(app.contentResolver, Settings.Secure.ANDROID_ID).orEmpty()
         val maker = Build.MANUFACTURER.replaceFirstChar { it.uppercase() }
         val name = if (Build.MODEL.startsWith(maker, ignoreCase = true)) Build.MODEL else "$maker ${Build.MODEL}"
-        api(create = true).bind(token, name, hw)
-        set(AccountState(true, null))
+        api(create = true).bind(token, name, mark())
+        set(AccountState(true, null, now.guestLeft))
         try { refresh() } catch (e: IOException) { /* привязка прошла, подробности подтянутся позже */ }
     }
 
-    fun refresh() = signed { set(AccountState(true, it.me())) }
+    fun refresh() = signed { set(AccountState(true, it.me(), now.guestLeft)) }
 
     /** Сохранённое описание и просится ли оно на обновление; null — ещё не открывали. */
     fun savedAbout(coin: String, lang: String): Pair<About, Boolean>? {
@@ -64,7 +66,8 @@ object Account {
     /** Открытые монеты — без подписи: ключ не нужен, лимит не тратится. */
     fun fetchAbout(coin: String, lang: String): About {
         val open = Coin.isOpen(coin)
-        val o = if (open) DeviceApi.openAbout(coin, lang) else signed { it.about(coin, lang) }
+        val bound = now.bound
+        val o = if (open) DeviceApi.openAbout(coin, lang) else if (bound) signed { it.about(coin, lang) } else guest(coin, lang)
         val a = About.parse(o)
         val f = file(coin, lang)
         val tmp = File(f.path + ".tmp")
@@ -75,14 +78,22 @@ object Account {
         } catch (e: IOException) {
             tmp.delete()                    // нет места — покажем без сохранения
         }
-        if (!open) now.me?.let { set(AccountState(true, it.withLeft(a.left))) }
+        if (!open && bound) now.me?.let { set(AccountState(true, it.withLeft(a.left), now.guestLeft)) }
+        if (!open && !bound && !now.bound) set(AccountState(false, null, a.left))
         return a
+    }
+
+    private fun guest(coin: String, lang: String): JSONObject = try {
+        api(create = true).guestAbout(coin, lang, mark())
+    } catch (e: ApiFail) {
+        if (e.code == "guest" && !now.bound) set(AccountState(false, null, 0))
+        throw e
     }
 
     private fun <T> signed(run: (DeviceApi) -> T): T = try {
         run(api(create = false))
     } catch (e: ApiFail) {
-        if (e.code == "device") set(AccountState(false, null))      // отключили на сайте: снова нужен токен
+        if (e.code == "device") set(AccountState(false, null, now.guestLeft))      // отключили на сайте: снова нужен токен
         throw e
     }
 
@@ -95,6 +106,7 @@ object Account {
         prefs.edit {
             putBoolean("bound", s.bound)
             putString("me", s.me?.json())
+            putInt("guest_left", s.guestLeft ?: -1)
         }
         live.postValue(s)
     }
