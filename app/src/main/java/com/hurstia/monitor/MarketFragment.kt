@@ -12,7 +12,7 @@ import com.hurstia.monitor.databinding.ItemMajorBinding
 import com.hurstia.monitor.databinding.ItemTileBinding
 import kotlin.math.roundToInt
 
-/** «Рынок»: режим, четыре показателя, фраза, итог недели, мейджоры. Нажатие на карточку — что это значит. */
+/** «Рынок»: режим с фразой, четыре показателя, крупные монеты, прошлые лидеры. Нажатие на карточку — что это значит. */
 class MarketFragment : Fragment() {
     private val vm: MainViewModel by activityViewModels()
 
@@ -60,20 +60,22 @@ class MarketFragment : Fragment() {
             b.tvDistance.text = getString(R.string.threshold_left, Fmt.num(t.left))
         }
 
-        tile(b.tileBreadth, R.string.breadth, "${d.breadthPct}%", d.breadthWord)
-        tile(b.tileFission, R.string.fission, Fmt.num(d.fission.value), d.fission.word)
-        tile(b.tileUnison, R.string.unison, Fmt.num(d.unison.value), d.unison.word)
-        tile(b.tileBreakaway, R.string.breakaway, d.breakaway?.let { Fmt.num(it.value) } ?: getString(R.string.dash), d.breakaway?.word)
+        tile(b.tileBreadth, R.string.breadth, "${d.breadthPct}%", say(d.breadthWord ?: "near".takeIf { d.limits != null }, R.string.say_breadth_low, R.string.say_breadth_mid, R.string.say_breadth_high))
+        tile(b.tileFission, R.string.fission, Fmt.num(d.fission.value), say(d.fission.word, R.string.say_fission_low, R.string.say_fission_mid, R.string.say_fission_high))
+        tile(b.tileUnison, R.string.unison, Fmt.num(d.unison.value), say(d.unison.word, R.string.say_unison_low, R.string.say_unison_mid, R.string.say_unison_high))
+        tile(b.tileBreakaway, R.string.breakaway, d.breakaway?.let { Fmt.num(it.value) } ?: getString(R.string.dash),
+            say(d.breakaway?.word, R.string.say_breakaway_low, R.string.say_breakaway_mid, R.string.say_breakaway_high))
 
-        b.tvPhrase.text = phrase(d)
+        b.tvPhrase.text = phrase(d, s.groups)
 
         val m = s.momentum
         val end = s.weekEnd
         b.cardMomentum.visibility = if (m == null || end == null) View.GONE else View.VISIBLE
         if (m != null && end != null) {
             b.tvMomentumLabel.text = getString(R.string.momentum_label, Fmt.date(requireContext(), end))
-            b.tvMomentumNorm.text = if (m.norm == null) getString(R.string.momentum_no_norm) else getString(R.string.momentum_norm, Fmt.pctSigned(m.norm))
-            b.tvMomentum.text = Fmt.pctSigned(m.value)
+            val fact = getString(if (m.value < 0) R.string.mo_behind else R.string.mo_ahead, Fmt.pct(m.value))
+            val norm = m.norm?.let { getString(if (it < 0) R.string.mo_norm_behind else R.string.mo_norm_ahead, Fmt.pct(it)) }
+            b.tvMomentum.text = listOfNotNull(fact, norm).joinToString(" ")
         }
 
         b.listMajors.removeAllViews()
@@ -85,15 +87,18 @@ class MarketFragment : Fragment() {
         }
     }
 
-    private fun tile(t: ItemTileBinding, name: Int, value: String, word: String?) {
+    private fun tile(t: ItemTileBinding, name: Int, value: String, say: String) {
         t.tvLabel.setText(name)
         t.tvValue.text = value
-        t.tvWord.text = when (word) {
-            "low" -> getString(R.string.word_low)
-            "near" -> getString(R.string.word_near)
-            "high" -> getString(R.string.word_high)
-            else -> ""
-        }
+        t.tvSay.text = say
+    }
+
+    /** Слово сервера → ответ для человека; незнакомое слово — пусто. */
+    private fun say(word: String?, low: Int, mid: Int, high: Int): String = when (word) {
+        "low" -> getString(low)
+        "near" -> getString(mid)
+        "high" -> getString(high)
+        else -> ""
     }
 
     /** Строка над карточками; null — всё в порядке, показывать нечего. */
@@ -108,32 +113,24 @@ class MarketFragment : Fragment() {
         }
     }
 
-    /** Фраза на языке приложения по ключам пакета, те же правила, что phrase_render в xpost.py. Незнакомый ключ — английский текст с сервера. */
-    private fun phrase(d: Day): String {
-        val k = d.phrase ?: return d.phraseEn
-        val parts = mutableListOf<String>()
-        if (k.regime != null) parts += getString(Ui.regimePhrase(k.regime) ?: return d.phraseEn)
-        if (k.pendingTo != null) parts += getString(R.string.ph_pending, Ui.regime(requireContext(), k.pendingTo) ?: return d.phraseEn, k.pendingDays, k.pendingOf)
-        val breadth = getString(when (k.breadth) {
-            "down" -> R.string.ph_breadth_down
-            "balanced" -> R.string.ph_breadth_balanced
-            "up" -> R.string.ph_breadth_up
-            else -> return d.phraseEn
-        })
-        val majors = if (k.majorsPos == null) "" else getString(R.string.ph_sep) + getString(when (k.majorsPos) {
-            "strongest" -> R.string.ph_majors_strongest
-            "mid" -> R.string.ph_majors_mid
-            "lag" -> R.string.ph_majors_lag
-            else -> return d.phraseEn
-        })
-        val lag = k.majorsPos == "lag"
-        val move = if (k.majorsPos == null || k.majorsMove == null) "" else getString(when (k.majorsMove) {
-            "up" -> if (lag) R.string.ph_lag_up else R.string.ph_move_up
-            "down" -> if (lag) R.string.ph_lag_down else R.string.ph_move_down
-            "flat" -> R.string.ph_move_flat
-            else -> return d.phraseEn
-        })
-        parts += breadth + majors + move + getString(R.string.ph_end)
-        return parts.joinToString(" ")
+    /** Факты под режимом, каждый с новой строки. Незнакомый режим — английский текст с сервера. */
+    private fun phrase(d: Day, g: Groups?): String {
+        val regime = getString(Ui.regimePhrase(d.regimeCode) ?: return d.phraseEn)
+        val out = mutableListOf<String>()
+        // в UNISON MARKET почти всё идёт вместе: группы там ничего не объясняют
+        if (g == null || d.regimeCode != "trends_diverging") out += regime
+        if (g != null && d.regimeCode != "unison_market") {
+            out += when (g.count) {
+                1 -> getString(R.string.gr_one)
+                in 2..4 -> getString(R.string.gr_few, g.count)
+                else -> getString(R.string.gr_many, g.count)
+            }
+            out += getString(R.string.gr_top, g.top.joinToString(", "))
+            if (d.regimeCode == "trends_diverging") out += getString(R.string.gr_rest)
+        }
+        d.pending?.let { p -> Ui.regime(requireContext(), p.to)?.let { out += getString(R.string.ph_pending, it, p.days, p.of) } }
+        out += getString(R.string.ph_breadth, d.breadthPct)
+        d.majors.find { it.symbol == "BTC" }?.rank?.let { out += getString(R.string.ph_btc, it) }
+        return out.joinToString("\n")
     }
 }

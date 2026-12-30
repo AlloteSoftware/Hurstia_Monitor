@@ -30,11 +30,8 @@ object Fmt {
 
     fun num(v: Double): String = String.format(Locale.US, "%.2f", v)
 
-    /** Доля → проценты со знаком: 0.0167 → +1.7%. */
-    fun pctSigned(v: Double): String {
-        val s = String.format(Locale.US, "%.1f", abs(v) * 100)
-        return if (s == "0.0") "0.0%" else (if (v < 0) MINUS else "+") + s + "%"
-    }
+    /** Доля → проценты без знака: −0.1504 → 15.0%. */
+    fun pct(v: Double): String = String.format(Locale.US, "%.1f%%", abs(v) * 100)
 
     fun intSigned(v: Int): String = if (v == 0) "0" else (if (v < 0) MINUS else "+") + abs(v)
 

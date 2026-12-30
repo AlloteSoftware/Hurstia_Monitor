@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Показатель: название, число и слово low / near / high -->
+<!-- Показатель: название, число и что оно значит сейчас -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="0dp"
     android:layout_height="wrap_content"
@@ -15,20 +15,13 @@
         android:id="@+id/tvLabel"
         style="@style/Text.Label"/>
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/tvValue"
+        style="@style/Text.Value"/>
+
+    <TextView
+        android:id="@+id/tvSay"
+        style="@style/Text.Label"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/tvValue"
-            style="@style/Text.Value"
-            android:layout_width="0dp"
-            android:layout_weight="1"/>
-
-        <TextView
-            android:id="@+id/tvWord"
-            style="@style/Text.Label"
-            android:textColor="@color/accent"/>
-    </LinearLayout>
+        android:textColor="@color/accent"/>
 </LinearLayout>

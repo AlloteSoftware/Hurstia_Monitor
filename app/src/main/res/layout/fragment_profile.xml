@@ -151,6 +151,21 @@
                     layout="@layout/item_row"/>
             </LinearLayout>
 
+            <!-- Только в отладочной сборке (BuildConfig.DEBUG): снять ограничения режима без аккаунта -->
+            <LinearLayout
+                android:id="@+id/boxTest"
+                style="@style/Card"
+                android:paddingStart="0dp"
+                android:paddingTop="0dp"
+                android:paddingEnd="0dp"
+                android:paddingBottom="0dp"
+                android:visibility="gone">
+
+                <include
+                    android:id="@+id/rowTest"
+                    layout="@layout/item_row"/>
+            </LinearLayout>
+
         <TextView
             style="@style/Note"
             android:text="@string/disclaimer"/>

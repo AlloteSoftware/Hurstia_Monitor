@@ -28,6 +28,10 @@
     <string name="about_copyright" translatable="false">Hurstia by Allote.Software © 2026</string>
     <string name="about_site" translatable="false">hurstia.com</string>
 
+    <!-- строка есть только в отладочной сборке -->
+    <string name="test_reset" translatable="false">Тест: сбросить ограничения</string>
+    <string name="test_done" translatable="false">Удержание монеты снято</string>
+
     <!-- язык этого файла: по нему пишутся даты -->
     <string name="lang_tag">en</string>
     <!-- день и месяц; буквы как в java.time.DateTimeFormatter -->
@@ -50,47 +54,52 @@
     <string name="regime_day">day %1$d</string>
     <string name="threshold">nearest threshold: %1$s %2$s</string>
     <string name="threshold_left">%1$s away</string>
-    <string name="momentum_label">Does momentum work · week to %1$s</string>
-    <string name="momentum_norm">Strong vs weak, usual for the regime %1$s</string>
-    <string name="momentum_no_norm">Strong vs weak coins</string>
-    <string name="majors_title">Majors · momentum place in top 100 · change 7d</string>
+    <string name="momentum_label">Past leaders · week to %1$s</string>
+    <string name="majors_title">Large coins · place by price growth · change 7d</string>
+    <string name="mo_ahead">The 20 coins that had grown the most did better than the 20 worst over the week, by %1$s.</string>
+    <string name="mo_behind">The 20 coins that had grown the most fell behind the 20 worst over the week, by %1$s.</string>
+    <string name="mo_norm_ahead">Usually they are ahead by %1$s.</string>
+    <string name="mo_norm_behind">Usually they are behind by %1$s.</string>
 
-    <string name="word_low" translatable="false">low</string>
-    <string name="word_near" translatable="false">near</string>
-    <string name="word_high" translatable="false">high</string>
+    <!-- Под числом на плитке: ответ словами; mid — между порогами -->
+    <string name="say_breadth_low">most coins are down</string>
+    <string name="say_breadth_mid">about half are up</string>
+    <string name="say_breadth_high">most coins are up</string>
+    <string name="say_fission_low">moving alike</string>
+    <string name="say_fission_mid">moderately apart</string>
+    <string name="say_fission_high">far apart</string>
+    <string name="say_unison_low">each on its own</string>
+    <string name="say_unison_mid">partly together</string>
+    <string name="say_unison_high">moving together</string>
+    <string name="say_breakaway_low">leaders close to the rest</string>
+    <string name="say_breakaway_mid">leaders ahead as usual</string>
+    <string name="say_breakaway_high">leaders far ahead</string>
 
     <!-- Фраза-расшифровка: собирается по ключам пакета дня -->
-    <string name="ph_trends_diverging">Coins are moving on their own: what you hold matters more than where the market goes.</string>
+    <!-- Группы монет из недельного пакета; few — 2–4 в русском, украинском и сербском -->
+    <string name="gr_one">There is one group of coins moving together right now.</string>
+    <string name="gr_few">There are %1$d groups of coins moving together right now.</string>
+    <string name="gr_many">There are %1$d groups of coins moving together right now.</string>
+    <string name="gr_top">The largest includes %1$s.</string>
+    <string name="gr_rest">Coins outside the groups move on their own.</string>
+    <string name="ph_breadth">Of the TOP 100 coins, %1$d are up in price over 28 days.</string>
+    <string name="ph_btc">Bitcoin’s place by price growth: %1$d of 100.</string>
+    <string name="ph_trends_diverging">Coins are moving in different directions right now.</string>
     <string name="ph_unison_market">Most coins move together with the market: its direction matters more than coin choice.</string>
     <string name="ph_mixed">No clear pattern: coins partly follow the market, partly go their own way.</string>
     <string name="ph_pending">A switch to %1$s is being confirmed (%2$d/%3$d days).</string>
-    <string name="ph_breadth_down">Most coins are down over 28 days</string>
-    <string name="ph_breadth_balanced">Gains and losses are roughly balanced over 28 days</string>
-    <string name="ph_breadth_up">Most coins are up over 28 days</string>
-    <string name="ph_majors_strongest">large caps are among the strongest coins</string>
-    <string name="ph_majors_mid">large caps are mid-pack</string>
-    <string name="ph_majors_lag">large caps lag most coins</string>
-    <string name="ph_move_up">\u0020and climbing this week</string>
-    <string name="ph_move_down">\u0020and slipping this week</string>
-    <string name="ph_move_flat">, little changed this week</string>
-    <string name="ph_lag_up">\u0020and are climbing this week</string>
-    <string name="ph_lag_down">\u0020and are slipping this week</string>
-
-    <!-- между частями фразы и в её конце -->
-    <string name="ph_sep">;\u0020</string>
-    <string name="ph_end">.</string>
 
     <!-- Описания по нажатию; тексты из гайда сайта -->
     <string name="info_regime_title">Market regime</string>
-    <string name="info_regime"><b>TRENDS DIVERGING</b> — fission ≥ 0.19 and unison ≤ 0.75: coins go their own way.\n\n<b>UNISON MARKET</b> — unison ≥ 0.80: everything moves together, picking individual coins matters less.\n\n<b>MIXED</b> — anything in between.\n\nOnce entered, a regime is kept until the readings pass a second, softer threshold: UNISON MARKET holds while unison ≥ 0.77, TRENDS DIVERGING while fission ≥ 0.17 and unison ≤ 0.77. The bar shows how close the nearest of these thresholds is.</string>
-    <string name="info_breadth">Share of coins with positive 28-day momentum.</string>
-    <string name="info_fission">How differently the coins have moved over 28 days: high — the market has split into strong and weak coins, low — coins move alike.\n\nBelow 0.14 — low, 0.14–0.24 — near a regime threshold, from 0.24 — high.</string>
-    <string name="info_unison">How much coins move together with the market over the last 28 days (average correlation, from 0 to 1).\n\nBelow 0.70 — low, 0.70–0.80 — near a regime threshold, from 0.80 — high.</string>
-    <string name="info_breakaway">How far the leaders have pulled away from the typical coin over 28 days.\n\nlow — leaders are not pulling away, near — about the usual level, high — a few coins have run far ahead. The word compares today with the median of the past 365 days.\n\nIt describes the market now, not what comes next.</string>
-    <string name="info_momentum_title">Does momentum work</string>
-    <string name="info_momentum">The 20 strongest top-100 coins (by 28-day place) minus the 20 weakest: the difference in their return over the next 7 days. Above zero — the strong stayed stronger, below zero — the weak did better.\n\nNext to it is the usual figure for the current regime. Counted once a week, misses included.</string>
-    <string name="info_majors_title">Majors</string>
-    <string name="info_majors">The place among the 100 most liquid coins by price change over 28 days: #1 — the strongest, #100 — the weakest.\n\nOn the right is the change of the place over 7 days: +5 — up five places, −2 — down two.\n\nThis is where a coin stands now, not a forecast.</string>
+    <string name="info_regime">Shows how coins move right now: together or each on its own.\n\n<b>TRENDS DIVERGING</b> — coins go their own way.\n\n<b>UNISON MARKET</b> — everything moves together, picking individual coins matters less.\n\n<b>MIXED</b> — anything in between.\n\nGroups are coins that moved together over the past 40 days once the overall market move is taken out. Updated once a week.\n\nIt describes the market now, not what comes next.\n\nStarts at:\nTRENDS DIVERGING: fission ≥ 0.19, unison ≤ 0.75\nUNISON MARKET: unison ≥ 0.80\n\nOnce entered, a regime is kept until the readings pass a second, softer threshold: UNISON MARKET holds while unison ≥ 0.77, TRENDS DIVERGING while fission ≥ 0.17 and unison ≤ 0.77. The bar shows how close the nearest of these thresholds is.</string>
+    <string name="info_breadth">How many of the TOP 100 coins are up in price over 28 days.\n\n40 of 100 or fewer — <b>most coins are down</b>, 60 or more — <b>most coins are up</b>, in between — <b>about half are up</b>.\n\nThe latest day is not counted.</string>
+    <string name="info_fission">How differently the coins have moved over 28 days: <b>far apart</b> — the market has split into strong and weak coins, <b>moving alike</b> — coins move alike.\n\nBelow 0.14 — <b>moving alike</b>, 0.14–0.24 — <b>moderately apart</b> (close to a regime threshold), from 0.24 — <b>far apart</b>.\n\nThe latest day is not counted.</string>
+    <string name="info_unison">How much coins move together with the market over the last 28 days (average correlation, from 0 to 1).\n\nBelow 0.70 — <b>each on its own</b>, 0.70–0.80 — <b>partly together</b> (close to a regime threshold), from 0.80 — <b>moving together</b>.</string>
+    <string name="info_breakaway">How far the leaders have pulled away from the typical coin over 28 days.\n\n<b>leaders close to the rest</b> — leaders are not pulling away, <b>leaders ahead as usual</b> — about the typical level, <b>leaders far ahead</b> — a few coins have run far ahead. The word compares today with the median of the past 365 days.\n\nIt describes the market now, not what comes next.</string>
+    <string name="info_momentum_title">Past leaders</string>
+    <string name="info_momentum">The 20 strongest top-100 coins (by 28-day place) minus the 20 weakest: the difference in their return over the next 7 days. Above zero — the strong stayed stronger, below zero — the weak did better.\n\nNext to it is the usual figure for the current regime. Counted once a week, misses included.\n\nTraders call this momentum.</string>
+    <string name="info_majors_title">Large coins</string>
+    <string name="info_majors">The place among the 100 most liquid coins by price change over 28 days: #1 — the strongest, #100 — the weakest.\n\nOn the right is the change of the place over 7 days: +5 — up five places, −2 — down two.\n\nThis is where a coin stands now, not a forecast.\n\nThe latest day is not counted.</string>
 
     <string name="soon">Soon</string>
     <string name="soon_portfolio">How your coins behave together</string>
@@ -143,6 +152,9 @@
     <string name="connecting">Connecting…</string>
     <string name="acc_email">Account</string>
     <string name="acc_tier">Plan</string>
+    <!-- тарифы без цен: цены в приложении не показываем -->
+    <string name="tier_5">My coins</string>
+    <string name="tier_10">Whole market</string>
     <string name="acc_device">This device</string>
     <string name="acc_left">New descriptions left today</string>
     <string name="acc_left_of">%1$d of %2$d</string>

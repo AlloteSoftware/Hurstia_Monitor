@@ -17,10 +17,11 @@ import java.time.LocalDate
 
 enum class Problem { OFFLINE, SERVER, UPDATE }
 
-/** Что показать на «Рынке»: day — последние данные (сохранённые или свежие), momentum — за неделю до weekEnd. */
+/** Что показать на «Рынке»: day — последние данные (сохранённые или свежие), momentum — за неделю до weekEnd, groups — на её конец. */
 data class MarketState(
     val day: Day? = null,
     val momentum: Momentum? = null,
+    val groups: Groups? = null,
     val weekEnd: LocalDate? = null,
     val loading: Boolean = false,
     val problem: Problem? = null,
@@ -75,25 +76,24 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Моментум есть только в пакете за воскресенье: если сегодняшний не такой, берём прошлое воскресенье. Не вышло — карточки нет. */
+    /** Итог недели и группы есть только в пакете за воскресенье: если сегодняшний не такой, берём прошлое воскресенье. Не вышло — их на экране нет. */
     private suspend fun week(day: Day, savedOnly: Boolean) {
         val end = day.weekEnd
-        var m = day.momentum.takeIf { day.date == end }
-        if (m == null && day.date != end && end >= FIRST_DAY) {
+        var w = day.takeIf { day.date == end }
+        if (w == null && end >= FIRST_DAY) {
             val path = "/v1/day/$end"
-            m = withContext(Dispatchers.IO) {
+            w = withContext(Dispatchers.IO) {
                 // прошедший день не правится: один раз получили — больше не спрашиваем
                 val old = store.saved(path, Day::parse)
-                val pack = if (old != null || savedOnly) old else try {
+                if (old != null || savedOnly) old else try {
                     store.fetch(path, Day::parse).also { store.forgetDays(path) }
                 } catch (e: Exception) {
                     null
                 }
-                pack?.momentum
             }
         }
         // неделя та же, а получить её сейчас не удалось — прежнее значение остаётся
-        if (m != null || now().weekEnd != end) state.value = now().copy(momentum = m, weekEnd = end)
+        if (w != null || now().weekEnd != end) state.value = now().copy(momentum = w?.momentum, groups = w?.groups, weekEnd = end)
     }
 
     // ── монеты ──

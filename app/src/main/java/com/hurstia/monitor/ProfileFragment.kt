@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -50,7 +51,18 @@ class ProfileFragment : Fragment() {
                 getString(R.string.about_copyright),
             ).joinToString("\n"))
         }
+        if (BuildConfig.DEBUG) test(b)
         return b.root
+    }
+
+    /** Проверка режима без аккаунта, чтобы не ждать сутки. В версии для людей строки нет, поэтому текст не в переводах. */
+    private fun test(b: FragmentProfileBinding) {
+        b.boxTest.visibility = View.VISIBLE
+        row(b.rowTest, R.string.test_reset, "") {
+            Mine.release(requireContext())
+            Account.forgetGuestLeft()
+            Toast.makeText(requireContext(), R.string.test_done, Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onResume() {
@@ -108,9 +120,15 @@ class ProfileFragment : Fragment() {
         val dash = getString(R.string.dash)
         val me = s.me
         info(b.infoEmail, R.string.acc_email, me?.email ?: dash)
-        info(b.infoTier, R.string.acc_tier, me?.tier?.replaceFirstChar { it.uppercase() } ?: dash)
+        info(b.infoTier, R.string.acc_tier, me?.let { tier(it.tier) } ?: dash)
         info(b.infoDevice, R.string.acc_device, me?.device ?: dash)
         info(b.infoLeft, R.string.acc_left, if (me == null) dash else getString(R.string.acc_left_of, me.aboutLeft, me.aboutDay))
+    }
+
+    private fun tier(code: String): String = when (code) {
+        "5" -> getString(R.string.tier_5)
+        "10" -> getString(R.string.tier_10)
+        else -> code.replaceFirstChar { it.uppercase() }
     }
 
     private fun info(r: ItemInfoBinding, name: Int, value: String) {

@@ -66,6 +66,9 @@ object Mine : Saved("mine") {
         if (!Coin.isOpen(id)) prefs(ctx).edit { putLong("since", if (Account.now.bound) 0 else System.currentTimeMillis()) }
         toggle(ctx, id)
     }
+
+    /** Только для отладочной сборки: монета остаётся, снять её можно сразу. */
+    fun release(ctx: Context) = prefs(ctx).edit { putLong("since", 0) }
 }
 
 /** Закреплённые — булавка: стоят над остальными при любой сортировке. */

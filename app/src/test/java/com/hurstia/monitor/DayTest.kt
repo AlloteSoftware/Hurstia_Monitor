@@ -19,7 +19,8 @@ class DayTest {
        "universe":{"size":100,"coins":[{"symbol":"BTC","turnover_rank":1},{"symbol":"1000PEPE","turnover_rank":9}]},
        "thresholds":{"fission_word":[0.14,0.24],"unison_word":[0.7,0.8],"breadth_word":[0.4,0.6],
         "regime":{"fission_entry":0.19,"unison_entry_low":0.75,"unison_entry_high":0.8,"unison_exit":0.77,"fission_exit":0.17,"mode":"hyst"}},
-       "week":{"momentum":{"value":-0.1504,"top_n":20,"days":7,"norm":{"mean":0.0167,"pos":0.5768,"weeks":121}}}}"""
+       "week":{"momentum":{"value":-0.1504,"top_n":20,"days":7,"norm":{"mean":0.0167,"pos":0.5768,"weeks":121}},
+        "groups":{"window_days":40,"rows":[{"name":"DeFi+L2","share":0.05,"delta_7d_pp":null,"coins":["OP","LDO"]},{"name":"Majors","share":0.78,"delta_7d_pp":-1.55,"coins":["BTC","ETH"]}],"hidden":2,"moves":[]}}}"""
 
     private val lim = Limits(0.19, 0.17, 0.75, 0.80, 0.77)
 
@@ -39,13 +40,25 @@ class DayTest {
         assertEquals(75, d.majors[0].rank)
         assertEquals(9, d.turnover["PEPE"])
         assertNull(d.majors[1].delta7)
-        assertEquals("lag", d.phrase!!.majorsPos)
-        assertNull(d.phrase!!.pendingTo)
+        assertNull(d.pending)
+        assertEquals(4, d.groups!!.count)                                               // две в списке и две мелкие
+        assertEquals(listOf("BTC", "ETH"), d.groups!!.top)                              // самая большая — по доле, а не первая
+    }
+
+    @Test fun groupsMayBeMissing() {
+        assertNull(Day.parse(sunday.replace("\"groups\":{", "\"groups\":null,\"x\":{")).groups)
+        assertNull(Day.parse(sunday.replace(Regex("\"rows\":\\[.*?}],\"hidden\":2"), "\"rows\":[],\"hidden\":0")).groups)
+    }
+
+    @Test fun pendingIsRead() {
+        val p = Day.parse(sunday.replace("\"pending\":null,\"breadth\":\"bal", "\"pending\":{\"to\":\"mixed\",\"n\":2,\"of\":3},\"breadth\":\"bal")).pending!!
+        assertEquals("mixed 2 3", "${p.to} ${p.days} ${p.of}")
     }
 
     @Test fun parsesWeekday() {
         val d = Day.parse(sunday.replace("2026-12-27\"", "2026-12-30\"").replace("\"week\"", "\"other\""))
         assertNull(d.momentum)
+        assertNull(d.groups)
         assertEquals(LocalDate.of(2026, 12, 27), d.weekEnd)
     }
 

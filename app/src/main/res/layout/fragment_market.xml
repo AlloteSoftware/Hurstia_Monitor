@@ -68,6 +68,13 @@
                         android:textSize="20sp"
                         android:textStyle="bold"/>
 
+                    <TextView
+                        android:id="@+id/tvPhrase"
+                        style="@style/Text"
+                        android:layout_width="match_parent"
+                        android:lineSpacingExtra="3dp"
+                        android:layout_marginBottom="10dp"/>
+
                     <LinearLayout
                         android:id="@+id/boxThreshold"
                         android:layout_width="match_parent"
@@ -113,13 +120,13 @@
                 android:id="@+id/tileBreadth"
                 layout="@layout/item_tile"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"/>
             <include
                 android:id="@+id/tileFission"
                 layout="@layout/item_tile"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"/>
                 </LinearLayout>
@@ -135,50 +142,15 @@
                 android:id="@+id/tileUnison"
                 layout="@layout/item_tile"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"/>
             <include
                 android:id="@+id/tileBreakaway"
                 layout="@layout/item_tile"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"/>
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tvPhrase"
-                    style="@style/Text.Quiet"
-                    android:layout_width="match_parent"
-                    android:paddingStart="4dp"
-                    android:paddingTop="8dp"
-                    android:paddingEnd="4dp"/>
-
-                <LinearLayout
-                    android:id="@+id/cardMomentum"
-                    style="@style/Card"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvMomentumLabel"
-                            style="@style/Text.Label"/>
-
-                        <TextView
-                            android:id="@+id/tvMomentumNorm"
-                            style="@style/Text.Quiet"/>
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/tvMomentum"
-                        style="@style/Text.Value"
-                        android:layout_marginStart="8dp"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -198,6 +170,21 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardMomentum"
+                    style="@style/Card">
+
+                    <TextView
+                        android:id="@+id/tvMomentumLabel"
+                        style="@style/Text.Label"
+                        android:layout_marginBottom="4dp"/>
+
+                    <TextView
+                        android:id="@+id/tvMomentum"
+                        style="@style/Text"
+                        android:layout_width="match_parent"/>
                 </LinearLayout>
 
                 <TextView

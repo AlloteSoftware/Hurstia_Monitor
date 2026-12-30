@@ -19,8 +19,11 @@ class Major(val symbol: String, val rank: Int?, val delta7: Int?)
 /** Итог недели: сильные минус слабые; norm — обычное значение для режима (доли, 0.017 = 1.7%). */
 class Momentum(val value: Double, val norm: Double?)
 
-class PhraseKeys(val regime: String?, val breadth: String?, val majorsPos: String?, val majorsMove: String?,
-                 val pendingTo: String?, val pendingDays: Int, val pendingOf: Int)
+/** Режим [to] ждёт подтверждения: [days] дней из [of]. */
+class Pending(val to: String, val days: Int, val of: Int)
+
+/** Группы монет, которые ходят вместе (раз в неделю): сколько их и главные монеты самой большой. */
+class Groups(val count: Int, val top: List<String>)
 
 class Limits(val fissionEntry: Double, val fissionExit: Double,
              val unisonEntryLow: Double, val unisonEntryHigh: Double, val unisonExit: Double)
@@ -39,11 +42,12 @@ class Day(
     val fission: Metric,
     val unison: Metric,
     val breakaway: Metric?,
-    val phrase: PhraseKeys?,
+    val pending: Pending?,
     val phraseEn: String,
     val majors: List<Major>,
     val limits: Limits?,
-    val momentum: Momentum?,        // есть только в пакете за воскресенье
+    val momentum: Momentum?,        // есть только в пакете за воскресенье, как и groups
+    val groups: Groups?,
     val turnover: Map<String, Int>, // монета (Coin.plain) → место по обороту за 30 дней среди всех монет
 ) {
     /** Воскресенье, которым кончилась последняя посчитанная неделя. */
@@ -78,7 +82,9 @@ class Day(
                 fission = metric(ix.getJSONObject("fission")),
                 unison = metric(ix.getJSONObject("unison")),
                 breakaway = ix.optJSONObject("breakaway")?.takeIf { !it.isNull("value") }?.let { metric(it) },
-                phrase = o.optJSONObject("phrase")?.optJSONObject("keys")?.let { phrase(it) },
+                pending = o.optJSONObject("phrase")?.optJSONObject("keys")?.optJSONObject("pending")?.let { p ->
+                    p.str("to")?.let { Pending(it, p.optInt("n"), p.optInt("of")) }
+                },
                 phraseEn = o.optJSONObject("phrase")?.str("text_en") ?: "",
                 majors = (0 until mj.length()).map { i ->
                     val m = mj.getJSONObject(i)
@@ -91,6 +97,7 @@ class Day(
                 momentum = o.optJSONObject("week")?.optJSONObject("momentum")?.takeIf { !it.isNull("value") }?.let { m ->
                     Momentum(m.getDouble("value"), m.optJSONObject("norm")?.takeIf { !it.isNull("mean") }?.getDouble("mean"))
                 },
+                groups = o.optJSONObject("week")?.optJSONObject("groups")?.let { groups(it) },
                 turnover = o.optJSONObject("universe")?.let { turnover(it) } ?: emptyMap(),
             )
         }
@@ -108,10 +115,12 @@ class Day(
 
         private fun metric(o: JSONObject) = Metric(o.getDouble("value"), o.str("word"))
 
-        private fun phrase(k: JSONObject): PhraseKeys {
-            val p = k.optJSONObject("pending")
-            return PhraseKeys(k.str("regime"), k.str("breadth"), k.str("majors_pos"), k.str("majors_move"),
-                p?.str("to"), p?.optInt("n") ?: 0, p?.optInt("of") ?: 0)
+        /** hidden — мелкие группы, которых нет в rows. Самая большая — по доле оборота, порядок строк не важен. */
+        private fun groups(o: JSONObject): Groups? {
+            val a = o.optJSONArray("rows") ?: return null
+            val rows = (0 until a.length()).map { a.getJSONObject(it) }.filter { it.optString("name") != "none" }
+            val top = rows.maxByOrNull { it.optDouble("share", 0.0) }?.optJSONArray("coins")?.strings().orEmpty()
+            return if (top.isEmpty()) null else Groups(rows.size + o.optInt("hidden"), top)
         }
 
         private fun JSONObject.str(name: String): String? = if (isNull(name)) null else getString(name)
